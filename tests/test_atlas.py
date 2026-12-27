@@ -363,6 +363,9 @@ class NoNavegador(unittest.TestCase):
 
     def abre(self, rota=""):
         self.p.goto(f"{self.url}#/{rota}")
+        self.desenhou()
+
+    def desenhou(self):
         # trocar só o # não recarrega: espera o hashchange passar e a página se desenhar
         self.p.evaluate("new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r))))")
 
@@ -385,6 +388,7 @@ class NoNavegador(unittest.TestCase):
         self.abre("arvore/P0003")
         antes = self.p.locator(".no").count()
         self.p.locator(".no.foco .sobe").click()
+        self.desenhou()
         self.assertLess(self.p.locator(".no").count(), antes)
         self.abre("arvore/P0002")
         self.assertIn("Hipótese", self.p.locator(".no.duvida").inner_text())
@@ -395,6 +399,7 @@ class NoNavegador(unittest.TestCase):
         self.abre("tempo")
         self.p.locator("summary").first.click()
         self.p.select_option("[name=tipo]", "migracao")
+        self.desenhou()
         self.assertIn("tipo=migracao", self.p.url)
         self.assertEqual(self.p.locator(".assentos > li").count(), 2)
 
@@ -425,7 +430,7 @@ class NoNavegador(unittest.TestCase):
         self.abre("historia/N0002/2")
         antes = self.p.locator(".fundo").first.get_attribute("style")
         self.p.locator(".recorte").first.click()
-        self.p.locator("#conteudo", has_text="Hemeroteca Inventada").wait_for()
+        self.p.locator("#conteudo h1", has_text="O naufrágio do Quimera").wait_for()
         self.assertTrue(self.p.url.endswith("documento/D0013"))
         texto = self.p.inner_text("#conteudo")
         for parte in ("O naufrágio do Quimera", "17 de julho de 1908", "Jornal inventado", "MIT", "Hemeroteca Inventada"):
