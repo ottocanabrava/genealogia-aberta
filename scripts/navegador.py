@@ -249,10 +249,10 @@ def executar(arq, pl, continua=lambda: True, perfil=None, cdp=None, ver=False, p
     from playwright.sync_api import Error, sync_playwright
 
     arq, r, inicio = Path(arq), pl["roteiro"], datetime.datetime.now()
-    pasta = arq / "research-log/runs" / f"{inicio:%Y%m%d-%H%M%S}_{r['fonte']}_{pl['pessoa'].split()[0]}"
+    pasta = arq / "research-log/runs" / f"{inicio:%Y%m%d-%H%M%S-%f}_{r['fonte']}_{pl['pessoa'].split()[0]}"
     pasta.mkdir(parents=True)
     reg = {"inicio": inicio.isoformat(timespec="seconds"), "nivel": 3 if pl["sessao_autenticada"] else 2, **{k: pl[k] for k in ("fonte", "pessoa", "navegador", "sites")}, "roteiro": r, "consultas": []}
-    destino = arq / "documents/originals" / f"{inicio:%Y-%m-%d-%H%M%S}_{r['fonte']}_{pl['pessoa'].split()[0]}"
+    destino = arq / "documents/originals" / f"{inicio:%Y-%m-%d-%H%M%S-%f}_{r['fonte']}_{pl['pessoa'].split()[0]}"
     termos = [(t, False) for t in pl["termos"]]
     if r.get("controle"):  # um nome que com certeza está lá; se não voltar, o zero não vale
         termos.insert(0, (r["controle"], True))
