@@ -2,7 +2,7 @@
 
 Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não edite à mão. A ficha completa de cada fonte, com restrições e notas, está lá.
 
-99 fontes. Os cartórios de registro civil do país estão em [registry-offices.csv](registry-offices.csv): use `fontes.py cartorios --municipio NOME`.
+101 fontes. Os cartórios de registro civil do país estão em [registry-offices.csv](registry-offices.csv): use `fontes.py cartorios --municipio NOME`.
 
 "Não verificada" quer dizer que ninguém testou a pesquisa. O endereço pode até abrir. "?" é o que não se sabe.
 
@@ -11,11 +11,11 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | Procuro | Use |
 |---|---|
 | nascimento | PUB0001, PUB0002, PUB0020, PUB0021, PUB0028, PUB0076, PUB0079, PUB0080, PUB0084, PUB0085 |
-| casamento | PUB0001, PUB0002, PUB0020, PUB0025, PUB0026, PUB0027, PUB0028, PUB0076, PUB0080, PUB0084, PUB0085 |
+| casamento | PUB0001, PUB0002, PUB0020, PUB0025, PUB0026, PUB0027, PUB0028, PUB0076, PUB0080, PUB0084, PUB0085, PUB0101 |
 | obito | PUB0001, PUB0002, PUB0007, PUB0008, PUB0020, PUB0025, PUB0026, PUB0027, PUB0028, PUB0076, PUB0079, PUB0080, PUB0084, PUB0085 |
-| batismo | PUB0001, PUB0025, PUB0026, PUB0027 |
+| batismo | PUB0001, PUB0025, PUB0026, PUB0027, PUB0101 |
 | imigracao | PUB0001, PUB0016, PUB0017, PUB0020, PUB0021, PUB0023, PUB0025, PUB0026, PUB0027, PUB0029, PUB0030, PUB0031, PUB0087, PUB0095 |
-| judicial | PUB0001, PUB0011, PUB0012, PUB0013, PUB0016, PUB0017, PUB0018, PUB0020, PUB0021, PUB0025, PUB0058, PUB0084 |
+| judicial | PUB0001, PUB0011, PUB0012, PUB0013, PUB0016, PUB0017, PUB0018, PUB0020, PUB0021, PUB0025, PUB0058, PUB0084, PUB0100 |
 | notarial | PUB0001, PUB0011, PUB0012, PUB0013, PUB0017, PUB0021, PUB0084, PUB0089 |
 
 | Estado | Fontes próprias |
@@ -27,8 +27,8 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | PR | PUB0071, PUB0088 |
 | RJ | PUB0021, PUB0033, PUB0053, PUB0059, PUB0074, PUB0079, PUB0085, PUB0095 |
 | RS | PUB0083, PUB0084 |
-| SE | PUB0013, PUB0038 |
-| SP | PUB0009, PUB0017, PUB0018, PUB0022, PUB0036, PUB0037, PUB0071, PUB0076, PUB0077, PUB0078, PUB0082, PUB0086, PUB0094 |
+| SE | PUB0013, PUB0038, PUB0101 |
+| SP | PUB0009, PUB0017, PUB0018, PUB0022, PUB0036, PUB0037, PUB0071, PUB0076, PUB0077, PUB0078, PUB0082, PUB0086, PUB0094, PUB0100 |
 
 | Instituição | Fontes |
 |---|---|
@@ -39,7 +39,7 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | cartorio | PUB0076, PUB0077, PUB0078 |
 | central registro civil | PUB0002, PUB0003, PUB0080, PUB0081, PUB0083, PUB0089 |
 | instituicao religiosa | PUB0009, PUB0010, PUB0090, PUB0091, PUB0092, PUB0093 |
-| outra | PUB0006, PUB0018, PUB0019, PUB0023, PUB0030, PUB0034, PUB0039, PUB0048, PUB0050, PUB0051, PUB0055, PUB0060, PUB0062, PUB0066, PUB0072, PUB0073, PUB0075 |
+| outra | PUB0006, PUB0018, PUB0019, PUB0023, PUB0030, PUB0034, PUB0039, PUB0048, PUB0050, PUB0051, PUB0055, PUB0060, PUB0062, PUB0066, PUB0072, PUB0073, PUB0075, PUB0100, PUB0101 |
 | plataforma privada | PUB0001, PUB0007, PUB0008, PUB0036, PUB0037, PUB0043 |
 | tribunal | PUB0004, PUB0012, PUB0013, PUB0014, PUB0056, PUB0058, PUB0079, PUB0082 |
 | universidade | PUB0005, PUB0031, PUB0038, PUB0044, PUB0049, PUB0057, PUB0064, PUB0067, PUB0069, PUB0074, PUB0097 |
@@ -122,8 +122,9 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | PUB0035 | [Internet Archive](https://archive.org/advancedsearch.php) | vários países | todos | pesquisa no site | sim | não | não | funciona |
 | PUB0036 | [Acervo Folha](https://acervo.folha.com.br) | São Paulo | 1921 em diante | pesquisa no site | sim | sim | sim | não verificada |
 | PUB0037 | [Acervo Estadão](https://acervo.estadao.com.br) | São Paulo | 1875 em diante | pesquisa no site | sim | sim | sim | não verificada |
-| PUB0038 | [Jornais de Sergipe](https://jornaisdesergipe.ufs.br) | SE | séculos 19 e 20 | imagens para folhear, sem busca por nome | não | não | não | não verificada |
+| PUB0038 | [Jornais de Sergipe](https://jornaisdesergipe.ufs.br) | SE | séculos 19 e 20 | imagens para folhear, sem busca por nome | não | não | não | funciona |
 | PUB0039 | [Companhia Editora de Pernambuco, acervo](https://acervo.cepe.com.br/) | Recife | séculos 19 a 21 | pesquisa no site | em parte | ? | ? | não verificada |
+| PUB0100 | [Diário Oficial de São Paulo, busca por palavra](https://www.imprensaoficial.com.br/DO/BuscaDO2001_11_2.aspx) | SP | busca por palavra de 2001 em diante; edições antigas por data | pesquisa no site | sim | não | não | funciona |
 
 ## Livros e pesquisa acadêmica
 
@@ -142,6 +143,7 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | PUB0050 | [Colégio Brasileiro de Genealogia](https://cbg.org.br) | Brasil | séculos 16 a 20 | pesquisa no site | em parte | em parte | em parte | não verificada |
 | PUB0051 | [ASBRAP](https://www.asbrap.org.br) | Brasil | séculos 16 a 20 | pesquisa no site | em parte | não | em parte | funciona |
 | PUB0097 | [Repositório da UFMG](https://repositorio.ufmg.br/server/api/discover/search/objects?query=) | MG | teses recentes sobre todas as épocas | pesquisa no site | em parte | não | não | funciona |
+| PUB0101 | [Edise, livros digitais gratuitos](https://iose.se.gov.br/edise) | SE | livros recentes sobre os séculos 18 a 20 | pesquisa no site | não | não | não | funciona |
 
 ## Registros profissionais e militares
 

@@ -8,7 +8,8 @@ description: Investiga uma pessoa, um parentesco ou uma história de família se
 3. Antes de perguntar algo à pessoa, procure no arquivo e na árvore, com grafias.
 4. Escolha as fontes pelo catálogo: `python3 scripts/fontes.py buscar`. O buscador geral entra depois.
 5. Registre cada busca com `python3 scripts/ga.py registrar ARQUIVO searches`.
-6. Passe a conclusão pelo [revisor](../../agents/revisor-independente.md) antes de mudar a árvore.
-7. Termine com `ga.py validar` em zero erros e o [relatório](../../templates/relatorio.md).
+6. Achou nome de rua, praça ou escola? Descubra quem é o homenageado e procure a lei que deu o nome (câmara municipal, arquivo, jornal). Veja também se algum parente virou nome de rua. Nome igual é pista, não prova.
+7. Passe a conclusão pelo [revisor](../../agents/revisor-independente.md) antes de mudar a árvore.
+8. Termine com `ga.py validar` em zero erros e o [relatório](../../templates/relatorio.md).
 
 Gente viva não se pesquisa. CAPTCHA, login e pagamento são da pessoa. Nada de commit, push ou publicação sem o sim dela.
