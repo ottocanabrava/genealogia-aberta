@@ -22,6 +22,7 @@ import shutil
 import sys
 from collections import defaultdict
 from pathlib import Path
+from urllib.parse import quote
 
 import ga
 
@@ -41,6 +42,7 @@ PERIODOS = [
 ]
 CONFIG = {"titulo": str, "subtitulo": str, "apresentacao": str, "origem": str, "sobrenomes": list, "partida": str, "capa": str, "cores": dict, "periodos": list}
 IMAGENS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"}
+EM_TEXTO = {".txt", ".md", ".csv", ".json", ".xml", ".html", ".htm", ".svg", ".ged", ".gedcom"}
 FIRME = {"fato_documentado", "relato_familiar", "evidencia_indireta", "inferencia"}
 
 
@@ -304,6 +306,14 @@ def biografias(arq, d, para):
 
 # ---------- imagens e arquivos ----------
 
+def texto_do_arquivo(p):
+    b = p.read_bytes()
+    try:
+        return b.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return b.decode("latin-1")
+
+
 def tem_metadados(p):
     with open(p, "rb") as f:
         return p.suffix.lower() in {".jpg", ".jpeg"} and b"Exif\0\0" in f.read(1 << 17)
@@ -326,11 +336,11 @@ def levar_arquivos(arq, d, originais, saida, para, unico):
             avisos.append(f"{doc['id']}: a foto leva metadados da câmera, talvez com o local")
         doc["formato"] = "imagem" if ext in IMAGENS else "pdf" if ext == ".pdf" else "texto" if ext in {".txt", ".md"} else "outro"
         if doc["formato"] == "texto":
-            doc["conteudo"] = p.read_text("utf-8", "replace")[:20000]
+            doc["conteudo"] = texto_do_arquivo(p)[:20000]
         if unico:
             doc["url"] = dados_uri(p)
         elif para == "pesquisador":
-            doc["url"] = Path(os.path.relpath(p.resolve(), saida)).as_posix()
+            doc["url"] = quote(Path(os.path.relpath(p.resolve(), saida)).as_posix())
         else:
             (saida / "midia").mkdir(exist_ok=True)
             shutil.copyfile(p, saida / "midia" / f"{doc['id']}{ext}")
@@ -348,6 +358,11 @@ def levar_arquivos(arq, d, originais, saida, para, unico):
 def montar(arq, para):
     dados, conf = carregar(arq), configuracao(arq)
     d, fora = recortar(dados, para)
+    if para != "pesquisador":  # a ficha pode estar limpa e o arquivo, não
+        caminho = {x["id"]: Path(arq) / x["arquivo"] for x in dados["documents"]}
+        citam = {x["id"] for x in d["documents"] if caminho[x["id"]].suffix.lower() in EM_TEXTO and d["_cita_reservada"](texto_do_arquivo(caminho[x["id"]]), x.get("pessoas", []))}
+        d["documents"] = [x for x in d["documents"] if x["id"] not in citam]
+        fora += [f"documents/{i}" for i in sorted(citam)]
     d["bios"], bios_fora = biografias(arq, d, para)
     cita = d.pop("_cita_reservada", lambda _: False)
     for k in ("titulo", "subtitulo", "apresentacao", "origem"):
@@ -445,7 +460,7 @@ def readme(arq):
     ga.indices(arq)
     sub = c.get("subtitulo", "Uma investigação sobre nossas origens, trajetórias e histórias.")
     if doc_capa and Path(doc_capa["arquivo"]).suffix.lower() in IMAGENS:
-        capa = doc_capa["arquivo"].replace(" ", "%20")
+        capa = quote(doc_capa["arquivo"])
     else:
         capa = "indexes/capa.svg"
         (arq / capa).write_text(capa_svg(c["titulo"], sub, c["cores"]), "utf-8")
@@ -471,7 +486,7 @@ def readme(arq):
     if d["documents"]:
         portas.append("- [Documentos e fotografias](indexes/documentos.md)")
     portas += [f"- História guiada: **{texto_md(h['titulo'])}**, no Atlas" for h in d["narratives"]]
-    portas += [f"- Para ler: [{texto_md(b['titulo'])}](family-book/chapters/{b['id'].replace(' ', '%20')}.md)" for b in d["bios"]]
+    portas += [f"- Para ler: [{texto_md(b['titulo'])}](family-book/chapters/{quote(b['id'])}.md)" for b in d["bios"]]
     L += ["## Por onde entrar", "", *portas, ""]
     abertas = [q["pergunta"] for q in d["questions"] if q.get("situacao", "aberta") == "aberta"][:5]
     if abertas:
@@ -543,7 +558,7 @@ def sugestoes(dados):
             grupos["pessoa", p].append(e)
         for o in {o for p in e["pessoas"] for o in gente[p].get("profissoes", [])}:
             grupos["oficio", o].append(e)
-        for s in {gente[p]["nome"].split()[-1] for p in e["pessoas"]}:
+        for s in {s for p in e["pessoas"] for s in sobrenomes_de(gente[p]["nome"], [])}:
             grupos["sobrenome", s].append(e)
         if e.get("tipo") == "migracao" and e.get("lugar") and e.get("lugar_de"):
             grupos["migracao", e["id"]] = [x for x in provados if set(x["pessoas"]) & set(e["pessoas"])]
@@ -574,9 +589,9 @@ def rascunho(dados, chave):
         a = ga.ano(e["data"])
         if ultimo and a - ultimo > 15:
             etapas.append({"titulo": f"Entre {ultimo} e {a}", "voz": "lacuna", "aprovada": False, "texto": f"Entre {ultimo} e {a}, este arquivo não tem registro ligado a esta história."})
-        ultimo = a
+        novo_ano, ultimo = a != ultimo, a
         for c in dados["events"]:
-            if c.get("tipo") == "contexto" and c.get("fontes") and ga.ano(c["data"]) == a:
+            if novo_ano and c.get("tipo") == "contexto" and c.get("fontes") and ga.ano(c["data"]) == a:
                 etapas.append({"titulo": "Enquanto isso", "voz": "contexto", "aprovada": False, "texto": f"{data_br(c['data'])}: {c['descricao']}.", "fontes": c["fontes"]})
         provas = [prova[i] for i in e["evidencias"]]
         dito = next((p["palavras_exatas"] for p in provas if p.get("palavras_exatas")), None)

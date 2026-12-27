@@ -27,7 +27,7 @@ O corte acontece ao gerar. O que ficou de fora não está escondido na página: 
 
 Para mudar, ponha `"acesso": "publico"`, `"familia"` ou `"pesquisador"` no registro. Buscas e notas não mudam. Num capítulo do livro, escreva na linha da situação: `> Situação: pronto. Pessoas: P0001. Acesso: publico.`
 
-Registro que cita uma pessoa viva pelo nome completo também sai, mesmo marcado. O programa lista o que cortou. Leia as páginas antes de mandar: apelido ele não reconhece.
+Registro que cita uma pessoa viva pelo nome completo também sai, mesmo marcado. Vale também para o que está escrito dentro de arquivo de texto. O programa lista o que cortou. Leia as páginas antes de mandar: apelido ele não reconhece, e o que está dentro de PDF, imagem, áudio ou Word ele não lê.
 
 ## Aparência
 Fica em `atlas.json`, na raiz do arquivo da família. Tudo é opcional.

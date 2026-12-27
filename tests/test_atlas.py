@@ -71,6 +71,21 @@ class Privacidade(Caso):
             self.assertNotIn("030", [b["id"] for b in d["bios"]])
             self.assertNotIn("contado por", pagina.read_text("utf-8"))
 
+    def test_arquivo_de_texto_que_cita_pessoa_viva_fica_de_fora(self):
+        ga.registrar(self.arq, "people", {"nome": "Inês Jatobá", "vivo": True})
+        for cod in ("utf-8", "latin-1"):
+            p = self.arq / f"documents/originals/conversa #1 {cod}.txt"
+            p.write_text("Contado por Inês Jatobá no porto", cod)
+            doc = ga.registrar(self.arq, "documents", {"arquivo": p.relative_to(self.arq).as_posix(), "sha256": ga.sha(p), "titulo": "Conversa", "acesso": "publico"})
+            for para in ("familia", "publico"):
+                pagina, fora, _ = atlas.gerar(self.arq, para)
+                self.assertIn(f"documents/{doc}", fora)
+                self.assertNotIn("Contado por", pagina.read_text("utf-8"))
+                self.assertEqual(list((pagina.parent / "midia").glob(f"{doc}*")), [])
+        ficha = dados_de(self.gera())["documents"][-1]
+        self.assertIn("Inês Jatobá", ficha["conteudo"])
+        self.assertTrue(ficha["url"].endswith("conversa%20%231%20latin-1.txt"), ficha["url"])
+
     def test_etapa_com_pessoa_viva_cai_e_rascunho_nao_sai(self):
         h = ga.ler(self.arq)[0]["narratives"][0]
         h["etapas"][0]["pessoas"], h["etapas"][1]["aprovada"] = [self.viva], False
@@ -225,6 +240,16 @@ class Historias(Caso):
         for ruim in ("0", "9,9", "a"):
             with self.assertRaises(SystemExit):
                 atlas.etapas(self.arq, n, ordem=ruim)
+
+    def test_contexto_do_ano_entra_uma_vez_e_filho_nao_e_sobrenome(self):
+        dados = ga.ler(self.arq)[0]
+        dados["people"][1]["nome"] = "Bento Curió Filho"
+        base = {"pessoas": ["P0002"], "nivel": "fato_documentado", "evidencias": ["E0002"]}
+        dados["events"] = [{"id": f"T900{i}", "data": f"1900-0{i}", "descricao": f"Fato {i}", **base} for i in (1, 2, 3)]
+        dados["events"].append({"id": "T9009", "data": "1900", "descricao": "Seca", "tipo": "contexto", "nivel": "fato_documentado", "fontes": ["F0001"]})
+        self.assertEqual([x["voz"] for x in atlas.rascunho(dados, "pessoa:P0002")["etapas"]].count("contexto"), 1)
+        self.assertIn("sobrenome:Curió", atlas.sugestoes(dados))
+        self.assertNotIn("sobrenome:Filho", atlas.sugestoes(dados))
 
     def test_etapa_documentada_pede_prova(self):
         h = ga.ler(self.arq)[0]["narratives"][0]
