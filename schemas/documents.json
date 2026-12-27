@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "documents",
+  "description": "Arquivo guardado. O original nunca muda: o hash prova.",
+  "x-prefixo": "D",
+  "type": "object",
+  "required": [
+    "id",
+    "arquivo",
+    "sha256",
+    "titulo"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^D\\d{4,}$"
+    },
+    "arquivo": {
+      "type": "string"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "titulo": {
+      "type": "string"
+    },
+    "data": {
+      "type": "string",
+      "pattern": "^[~<>]?\\d{4}(-\\d{2}(-\\d{2})?)?$"
+    },
+    "tipo": {
+      "type": "string"
+    },
+    "pessoas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-ref": "people"
+      }
+    },
+    "fonte": {
+      "type": "string",
+      "x-ref": "sources"
+    },
+    "lido": {
+      "type": "string",
+      "enum": [
+        "imagem",
+        "transcricao_automatica",
+        "indice",
+        "livro",
+        "nao_lido"
+      ]
+    },
+    "nomes_originais": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "duplicatas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notas": {
+      "type": "string"
+    },
+    "classe": {
+      "type": "string",
+      "enum": [
+        "documento_original",
+        "copia_de_trabalho",
+        "captura_de_tela",
+        "transcricao",
+        "ocr",
+        "analise"
+      ]
+    }
+  }
+}

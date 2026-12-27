@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "questions",
+  "description": "Pergunta em aberto e quem pode responder.",
+  "x-prefixo": "Q",
+  "type": "object",
+  "required": [
+    "id",
+    "pergunta",
+    "quem"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^Q\\d{4,}$"
+    },
+    "pergunta": {
+      "type": "string"
+    },
+    "pessoas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-ref": "people"
+      }
+    },
+    "quem": {
+      "type": "string",
+      "enum": [
+        "pesquisa",
+        "familia",
+        "arquivo"
+      ]
+    },
+    "caminho": {
+      "type": "string"
+    },
+    "prioridade": {
+      "type": "string",
+      "enum": [
+        "alta",
+        "media",
+        "baixa"
+      ]
+    },
+    "situacao": {
+      "type": "string",
+      "enum": [
+        "aberta",
+        "respondida"
+      ]
+    },
+    "resposta": {
+      "type": "string"
+    }
+  }
+}

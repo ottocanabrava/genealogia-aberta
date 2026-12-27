@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "sources",
+  "description": "Fonte citada, com o caminho para achar de novo.",
+  "x-prefixo": "F",
+  "type": "object",
+  "required": [
+    "id",
+    "titulo",
+    "natureza"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^F\\d{4,}$"
+    },
+    "titulo": {
+      "type": "string"
+    },
+    "tipo": {
+      "type": "string"
+    },
+    "instituicao": {
+      "type": "string"
+    },
+    "natureza": {
+      "type": "string",
+      "enum": [
+        "original",
+        "derivada",
+        "autoral",
+        "indeterminada"
+      ]
+    },
+    "citacao": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    },
+    "consultada_em": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "notas": {
+      "type": "string"
+    },
+    "pessoas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-ref": "people"
+      }
+    }
+  }
+}

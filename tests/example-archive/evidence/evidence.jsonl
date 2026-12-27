@@ -1,0 +1,2 @@
+{"id": "E0001", "afirmacao": "Rita é filha de Teresa e de Bento", "pessoas": ["P0003", "P0001", "P0002"], "fonte": "F0001", "documento": "D0001", "tipo": "direta", "informacao": "primaria", "lido": "imagem", "palavras_exatas": "filha legitima de Bento Curió e de Thereza Mello Jatobá"}
+{"id": "E0002", "afirmacao": "Bento era barqueiro", "pessoas": ["P0002"], "fonte": "F0002", "tipo": "direta", "informacao": "secundaria", "lido": "transcricao_automatica"}

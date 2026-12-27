@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "people",
+  "description": "Pessoa. De quem está vivo, guarde só nome, sexo e ligações.",
+  "x-prefixo": "P",
+  "type": "object",
+  "required": [
+    "id",
+    "nome",
+    "vivo"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^P\\d{4,}$"
+    },
+    "nome": {
+      "type": "string"
+    },
+    "variantes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "apelidos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sexo": {
+      "type": "string",
+      "enum": [
+        "M",
+        "F"
+      ]
+    },
+    "nascimento": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "string",
+          "pattern": "^[~<>]?\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "lugar": {
+          "type": "string"
+        },
+        "texto": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "morte": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "string",
+          "pattern": "^[~<>]?\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "lugar": {
+          "type": "string"
+        },
+        "texto": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "profissoes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "vivo": {
+      "type": "boolean"
+    },
+    "ids": {
+      "type": "object"
+    },
+    "ramo": {
+      "type": "string"
+    },
+    "notas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+name: Testes
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: python3 -m unittest discover -s tests
+      - run: python3 scripts/ga.py privacidade .

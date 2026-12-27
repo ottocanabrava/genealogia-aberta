@@ -1,0 +1,6 @@
+{
+  "name": "genealogia-aberta",
+  "owner": {"name": "ottocanabrava"},
+  "metadata": {"description": "Pesquisa genealógica com método e prova."},
+  "plugins": [{"name": "genealogia-aberta", "source": "./", "description": "Agentes, skills, catálogo de fontes e programas para pesquisar famílias."}]
+}

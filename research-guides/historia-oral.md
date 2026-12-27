@@ -1,0 +1,26 @@
+# História oral
+
+Comece pela pessoa mais velha. O papel espera; ela, não.
+
+## Antes
+- Explique para que é, quem vai ouvir e o que pode virar livro. Peça autorização por escrito ou gravada.
+- Leve fotos e nomes. Foto puxa mais que pergunta.
+
+## Durante
+- Pergunta aberta: "Como era a casa?" Não sugira a resposta.
+- Uma pergunta por vez. Deixe o silêncio.
+- Quem é cada pessoa da foto, onde, quando, quem tirou.
+- Depois da história: "Você viu ou te contaram?"
+
+## Depois
+1. Guarde o áudio original sem mexer.
+2. Transcreva com as palavras da pessoa, com o "acho".
+3. Marque cada frase: viu, ouviu contar, acha.
+4. Cada frase útil vira evidência com informação `primaria` (viu) ou `secundaria` (ouviu).
+5. Compare com os papéis. Diferença vira contradição registrada, não correção na pessoa.
+
+## Cuidado
+Adoção, violência, doença, dívida: a pessoa decide o que se guarda e o que se publica. Relato sobre parente vivo não sai do arquivo sem o sim dele. Cartas e diários seguem a mesma regra.
+
+## O que engana
+A memória junta dois fatos, troca a ordem e atrai a família para perto de acontecimento famoso. O núcleo costuma ser verdade; a data, menos.

@@ -1,0 +1,7 @@
+{
+  "name": "genealogia-aberta",
+  "version": "0.1.0",
+  "description": "Framework aberto para pesquisa genealógica, investigação documental, análise de fontes e preservação da história familiar.",
+  "author": {"name": "ottocanabrava"},
+  "license": "MIT"
+}

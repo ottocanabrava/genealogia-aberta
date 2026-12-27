@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hypotheses",
+  "description": "Hipótese com o que pesa a favor, contra e o teste que decide.",
+  "x-prefixo": "H",
+  "type": "object",
+  "required": [
+    "id",
+    "texto",
+    "situacao",
+    "teste"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^H\\d{4,}$"
+    },
+    "texto": {
+      "type": "string"
+    },
+    "pessoas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-ref": "people"
+      }
+    },
+    "situacao": {
+      "type": "string",
+      "enum": [
+        "aberta",
+        "sustentada",
+        "refutada"
+      ]
+    },
+    "a_favor": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contra": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "teste": {
+      "type": "string"
+    },
+    "evidencias": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-ref": "evidence"
+      }
+    }
+  }
+}

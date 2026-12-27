@@ -1,0 +1,3 @@
+{"id": "R0001", "tipo": "mae", "de": "P0001", "para": "P0003", "nivel": "fato_documentado", "evidencias": ["E0001"]}
+{"id": "R0002", "tipo": "pai", "de": "P0002", "para": "P0003", "nivel": "fato_documentado", "evidencias": ["E0001"]}
+{"id": "R0003", "tipo": "pai", "de": "P0002", "para": "P0004", "nivel": "hipotese", "justificativa": "mesmo nome e mesmo porto; só isso não prova", "falta": "batismo de P0004"}

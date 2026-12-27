@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "searches",
+  "description": "Busca feita, com ou sem resultado. Negativo não prova que o documento não existe.",
+  "x-prefixo": "S",
+  "type": "object",
+  "required": [
+    "id",
+    "objetivo",
+    "data",
+    "onde",
+    "termos",
+    "resultado"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^S\\d{4,}$"
+    },
+    "pessoas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-ref": "people"
+      }
+    },
+    "objetivo": {
+      "type": "string"
+    },
+    "data": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "lugar": {
+      "type": "string"
+    },
+    "onde": {
+      "type": "string"
+    },
+    "colecao": {
+      "type": "string"
+    },
+    "tipo_documento": {
+      "type": "string"
+    },
+    "termos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "variacoes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "periodo": {
+      "type": "string"
+    },
+    "filtros": {
+      "type": "string"
+    },
+    "resultado": {
+      "type": "string",
+      "enum": [
+        "encontrado",
+        "negativo",
+        "inconclusivo",
+        "falhou"
+      ]
+    },
+    "achado": {
+      "type": "string"
+    },
+    "evidencias": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-ref": "evidence"
+      }
+    },
+    "controle": {
+      "type": "string"
+    },
+    "limitacoes": {
+      "type": "string"
+    },
+    "restricoes": {
+      "type": "string"
+    },
+    "observacoes": {
+      "type": "string"
+    },
+    "proximos": {
+      "type": "string"
+    },
+    "colecao_atualizada_em": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "colecao_indexada_em": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "rever_em": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "rever_porque": {
+      "type": "string"
+    },
+    "detalhe": {
+      "type": "string",
+      "enum": [
+        "completo",
+        "resumo"
+      ]
+    },
+    "relatorio": {
+      "type": "string"
+    },
+    "catalogo": {
+      "type": "string",
+      "pattern": "^PUB\\d{4,}$"
+    },
+    "url": {
+      "type": "string"
+    },
+    "execucao": {
+      "type": "string"
+    }
+  }
+}

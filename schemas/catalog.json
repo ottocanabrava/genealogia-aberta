@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "catalog",
+  "description": "Fonte pública. last_verified: dia em que uma pessoa ou agente leu a página ou usou a consulta. last_checked: dia em que o programa testou se o endereço responde. O que não se sabe fica \"desconhecido\" ou \"nao_verificado\".",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_id",
+    "name",
+    "institution",
+    "institution_type",
+    "source_type",
+    "record_types",
+    "record_details",
+    "country",
+    "state",
+    "municipality",
+    "coverage_notes",
+    "service",
+    "status",
+    "access_type",
+    "registration_required",
+    "payment_required",
+    "search_by_name",
+    "search_by_date",
+    "search_by_parents",
+    "digitized",
+    "indexed",
+    "download_available",
+    "certificate_request_available",
+    "historical_coverage",
+    "access_restrictions",
+    "automation_possible",
+    "automation_notes",
+    "terms_of_use",
+    "discovered",
+    "reliability_notes",
+    "research_notes",
+    "origin"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "pattern": "^PUB\\d{4,}$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "institution": {
+      "type": "string"
+    },
+    "institution_type": {
+      "type": "string",
+      "enum": [
+        "cartorio",
+        "central_registro_civil",
+        "arquivo_municipal",
+        "arquivo_estadual",
+        "arquivo_nacional",
+        "instituicao_religiosa",
+        "universidade",
+        "biblioteca",
+        "tribunal",
+        "plataforma_privada",
+        "outra"
+      ]
+    },
+    "source_type": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "registros_civis_religiosos",
+          "judiciais_cartoriais",
+          "imigracao_deslocamentos",
+          "imprensa_publicacoes",
+          "livros_academicos",
+          "profissionais_militares",
+          "historia_maritima",
+          "geografia_historica",
+          "historia_oral"
+        ]
+      }
+    },
+    "record_types": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "nascimento",
+          "casamento",
+          "obito",
+          "batismo",
+          "imigracao",
+          "judicial",
+          "notarial",
+          "outros"
+        ]
+      }
+    },
+    "record_details": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "country": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "state": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$"
+      }
+    },
+    "municipality": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "district": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "coverage_notes": {
+      "type": "string"
+    },
+    "registry_code": {
+      "type": "string"
+    },
+    "official_url": {
+      "type": "string"
+    },
+    "search_url": {
+      "type": "string"
+    },
+    "service": {
+      "type": "string",
+      "enum": [
+        "pesquisa",
+        "folhear",
+        "pedido",
+        "institucional"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "verificada_funcional",
+        "verificada_restrita",
+        "parcialmente_funcional",
+        "nao_verificada",
+        "indisponivel",
+        "descontinuada"
+      ]
+    },
+    "access_type": {
+      "type": "string"
+    },
+    "registration_required": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "parcial",
+        "desconhecido"
+      ]
+    },
+    "payment_required": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "parcial",
+        "desconhecido"
+      ]
+    },
+    "search_by_name": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "parcial",
+        "desconhecido"
+      ]
+    },
+    "search_by_date": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "parcial",
+        "desconhecido"
+      ]
+    },
+    "search_by_parents": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "parcial",
+        "desconhecido"
+      ]
+    },
+    "digitized": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "parcial",
+        "desconhecido"
+      ]
+    },
+    "indexed": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "parcial",
+        "desconhecido"
+      ]
+    },
+    "download_available": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "parcial",
+        "desconhecido"
+      ]
+    },
+    "certificate_request_available": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "parcial",
+        "desconhecido"
+      ]
+    },
+    "historical_coverage": {
+      "type": "string"
+    },
+    "access_restrictions": {
+      "type": "string"
+    },
+    "automation_possible": {
+      "type": "string",
+      "enum": [
+        "sim",
+        "nao",
+        "nao_verificado"
+      ]
+    },
+    "automation_notes": {
+      "type": "string"
+    },
+    "terms_of_use": {
+      "type": "string"
+    },
+    "discovered": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "last_verified": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "last_checked": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "check_result": {
+      "type": "string"
+    },
+    "reliability_notes": {
+      "type": "string"
+    },
+    "research_notes": {
+      "type": "string"
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "genealogia-brasil",
+        "acrescentada"
+      ]
+    }
+  }
+}

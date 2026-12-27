@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "conflicts",
+  "description": "Fontes que se contradizem. As versões ficam lado a lado.",
+  "x-prefixo": "C",
+  "type": "object",
+  "required": [
+    "id",
+    "assunto",
+    "versoes",
+    "situacao"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^C\\d{4,}$"
+    },
+    "assunto": {
+      "type": "string"
+    },
+    "pessoas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-ref": "people"
+      }
+    },
+    "versoes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "situacao": {
+      "type": "string",
+      "enum": [
+        "aberto",
+        "resolvido"
+      ]
+    },
+    "resolucao": {
+      "type": "string"
+    },
+    "evidencias": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-ref": "evidence"
+      }
+    }
+  }
+}

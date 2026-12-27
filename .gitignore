@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+.DS_Store
+.claude/settings.local.json
+# rede de proteção: estas pastas nunca devem nascer aqui dentro
+private-family-archive/
+perfis/
+.auth/
+test-results/

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "relationships",
+  "description": "Ligação entre duas pessoas. Em pai e mae, \"de\" é quem gerou e \"para\" é o filho.",
+  "x-prefixo": "R",
+  "type": "object",
+  "required": [
+    "id",
+    "tipo",
+    "de",
+    "para",
+    "nivel"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^R\\d{4,}$"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "pai",
+        "mae",
+        "conjuge"
+      ]
+    },
+    "de": {
+      "type": "string",
+      "x-ref": "people"
+    },
+    "para": {
+      "type": "string",
+      "x-ref": "people"
+    },
+    "nivel": {
+      "type": "string",
+      "enum": [
+        "fato_documentado",
+        "relato_familiar",
+        "evidencia_indireta",
+        "inferencia",
+        "hipotese",
+        "contraditoria",
+        "nao_confirmada",
+        "desconhecida"
+      ]
+    },
+    "evidencias": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-ref": "evidence"
+      }
+    },
+    "justificativa": {
+      "type": "string"
+    },
+    "contra": {
+      "type": "string"
+    },
+    "falta": {
+      "type": "string"
+    }
+  }
+}

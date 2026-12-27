@@ -1,0 +1,16 @@
+{
+  "fonte": "PUB0000",
+  "objetivo": "localizar óbito",
+  "url": "https://arquivo.exemplo/busca",
+  "hosts": ["arquivo.exemplo"],
+  "termos_de_uso": "quem leu, em que dia, e o que dizem sobre programas",
+  "controle": "um nome que com certeza está na base",
+  "passos": [
+    {"acao": "preencher", "campo": "Nome", "valor": "{termo}"},
+    {"acao": "selecionar", "campo": "Tipo", "valor": "Óbito"},
+    {"acao": "clicar", "texto": "Pesquisar"},
+    {"acao": "esperar", "seletor": "#resultado"}
+  ],
+  "resultados": "#resultado tr",
+  "sem_resultado": "Nenhum registro encontrado"
+}

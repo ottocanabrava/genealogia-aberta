@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "clues",
+  "description": "Pista de uma história que merece investigação. Não é fato.",
+  "x-prefixo": "L",
+  "type": "object",
+  "required": [
+    "id",
+    "o_que",
+    "origem",
+    "por_que",
+    "fontes_possiveis",
+    "proximo_passo"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^L\\d{4,}$"
+    },
+    "o_que": {
+      "type": "string"
+    },
+    "origem": {
+      "type": "string"
+    },
+    "por_que": {
+      "type": "string"
+    },
+    "fontes_possiveis": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pesquisas_feitas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-ref": "searches"
+      }
+    },
+    "proximo_passo": {
+      "type": "string"
+    },
+    "pessoas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-ref": "people"
+      }
+    },
+    "situacao": {
+      "type": "string",
+      "enum": [
+        "aberta",
+        "confirmada",
+        "refutada"
+      ]
+    }
+  }
+}
