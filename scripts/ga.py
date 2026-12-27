@@ -340,7 +340,7 @@ def reavaliar(dados, hoje=None):
             tentados[s["onde"]] |= {chave(t) for t in s["termos"] + s.get("variacoes", [])}
     for s in dados["searches"]:
         por = []
-        if s["resultado"] == "falhou":
+        if s["resultado"] == "falhou" and not {chave(t) for t in s["termos"]} <= tentados[s["onde"]]:
             por.append("a busca falhou, não vale como negativa")
         if s.get("rever_em", "9999") <= hoje:
             por.append(s.get("rever_porque") or f"revisão marcada para {s['rever_em']}")

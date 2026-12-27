@@ -182,6 +182,13 @@ class Caso(unittest.TestCase):
         self.d["people"][0]["variantes"].append("Teresa Jatobá do Rio")
         self.assertIn("Teresa Jatobá do Rio", ga.reavaliar(self.d)[0][1][0])
 
+    def test_falha_sai_da_fila_quando_refeita(self):
+        falha = {**self.d["searches"][0], "id": "S0002", "termos": ["Bento Jatobá"], "resultado": "falhou"}
+        self.d["searches"].append(falha)
+        self.assertIn("falhou", ga.reavaliar(self.d)[0][1][0])
+        self.d["searches"].append({**falha, "id": "S0003", "resultado": "negativo"})
+        self.assertEqual(ga.reavaliar(self.d), [])
+
     # rastreabilidade
     def test_capitulo_precisa_citar_evidencia_que_existe(self):
         self.valida()

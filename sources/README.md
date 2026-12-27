@@ -2,7 +2,7 @@
 
 Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não edite à mão. A ficha completa de cada fonte, com restrições e notas, está lá.
 
-95 fontes. Os cartórios de registro civil do país estão em [registry-offices.csv](registry-offices.csv): use `fontes.py cartorios --municipio NOME`.
+99 fontes. Os cartórios de registro civil do país estão em [registry-offices.csv](registry-offices.csv): use `fontes.py cartorios --municipio NOME`.
 
 "Não verificada" quer dizer que ninguém testou a pesquisa. O endereço pode até abrir. "?" é o que não se sabe.
 
@@ -20,9 +20,9 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 
 | Estado | Fontes próprias |
 |---|---|
-| BA | PUB0010, PUB0011, PUB0012, PUB0015, PUB0056 |
+| BA | PUB0010, PUB0011, PUB0012, PUB0015, PUB0056, PUB0099 |
 | ES | PUB0087, PUB0093 |
-| MG | PUB0016, PUB0018, PUB0049, PUB0074, PUB0080, PUB0090, PUB0091, PUB0092 |
+| MG | PUB0016, PUB0018, PUB0049, PUB0074, PUB0080, PUB0090, PUB0091, PUB0092, PUB0097 |
 | PE | PUB0014, PUB0039 |
 | PR | PUB0071, PUB0088 |
 | RJ | PUB0021, PUB0033, PUB0053, PUB0059, PUB0074, PUB0079, PUB0085, PUB0095 |
@@ -35,14 +35,14 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | arquivo estadual | PUB0011, PUB0016, PUB0017, PUB0022, PUB0026, PUB0027, PUB0071, PUB0084, PUB0087, PUB0088, PUB0095 |
 | arquivo municipal | PUB0086, PUB0094 |
 | arquivo nacional | PUB0020, PUB0021, PUB0024, PUB0025, PUB0028, PUB0029, PUB0053, PUB0054, PUB0059, PUB0061, PUB0063, PUB0085 |
-| biblioteca | PUB0015, PUB0032, PUB0033, PUB0035, PUB0040, PUB0041, PUB0042, PUB0045, PUB0046, PUB0047, PUB0052, PUB0065, PUB0068, PUB0070 |
+| biblioteca | PUB0015, PUB0032, PUB0033, PUB0035, PUB0040, PUB0041, PUB0042, PUB0045, PUB0046, PUB0047, PUB0052, PUB0065, PUB0068, PUB0070, PUB0096, PUB0098, PUB0099 |
 | cartorio | PUB0076, PUB0077, PUB0078 |
 | central registro civil | PUB0002, PUB0003, PUB0080, PUB0081, PUB0083, PUB0089 |
 | instituicao religiosa | PUB0009, PUB0010, PUB0090, PUB0091, PUB0092, PUB0093 |
 | outra | PUB0006, PUB0018, PUB0019, PUB0023, PUB0030, PUB0034, PUB0039, PUB0048, PUB0050, PUB0051, PUB0055, PUB0060, PUB0062, PUB0066, PUB0072, PUB0073, PUB0075 |
 | plataforma privada | PUB0001, PUB0007, PUB0008, PUB0036, PUB0037, PUB0043 |
 | tribunal | PUB0004, PUB0012, PUB0013, PUB0014, PUB0056, PUB0058, PUB0079, PUB0082 |
-| universidade | PUB0005, PUB0031, PUB0038, PUB0044, PUB0049, PUB0057, PUB0064, PUB0067, PUB0069, PUB0074 |
+| universidade | PUB0005, PUB0031, PUB0038, PUB0044, PUB0049, PUB0057, PUB0064, PUB0067, PUB0069, PUB0074, PUB0097 |
 
 ## Registros civis e religiosos
 
@@ -58,7 +58,7 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | PUB0008 | [Find a Grave](https://www.findagrave.com) | vários países | séculos 18 a 21 | pesquisa no site | sim | não | não | não verificada |
 | PUB0009 | [Arquivo da Cúria Metropolitana de São Paulo](https://arquisp.org.br/arquivo-metropolitano/) | São Paulo | séculos 17 a 20 | só recebe pedido | não | ? | ? | funciona |
 | PUB0010 | [Laboratório Eugênio Veiga](https://www.ucsal.br/lev/) | Salvador | séculos 16 a 20 | só recebe pedido | não | ? | ? | não verificada |
-| PUB0076 | [Registro Civil de Santos, 1º Subdistrito](http://www.registrosantos.com.br/consulta.html) | Santos | segundo o buscador, consulta de 1993 em diante | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0076 | [Registro Civil de Santos, 1º Subdistrito](http://www.registrosantos.com.br/consulta.html) | Santos | 02/01/1993 em diante; os antigos entram aos poucos | pesquisa no site | sim | não | não | funciona |
 | PUB0077 | [Registro Civil de Santos, 2º Subdistrito (Cartório Monte Bello)](https://rc2santos.com.br) | Santos | não informado no site | só informação e contato | não | não | ? | funciona |
 | PUB0078 | [Registro Civil da Liberdade, São Paulo, 2º Subdistrito](https://registroliberdade.com.br/servicos/busca/) | São Paulo | não informado no site | só recebe pedido | não | ? | ? | funciona |
 | PUB0079 | [Banco de Nascimentos e Óbitos do Rio de Janeiro](https://www3.tjrj.jus.br/PORTALEXTRAJUDICIAL/CNO) | RJ | de 01/08/2007 em diante | pesquisa no site | sim | não | não | funciona, com restrição |
@@ -74,6 +74,7 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | PUB0092 | [Arquivo Eclesiástico de Divinópolis](https://diocesedivinopolis.org.br/arquivo-eclesiastico/) | Divinópolis | desconhecido | só recebe pedido | não | ? | ? | funciona |
 | PUB0093 | [Centro de Documentação da Arquidiocese de Vitória](https://www.aves.org.br/pesquisa-no-centro-de-documentacao-na-mitra/) | Vitória | desconhecido | só recebe pedido | não | ? | ? | não verificada |
 | PUB0094 | [Fundação Arquivo e Memória de Santos](https://www.fundasantos.org.br) | Santos | século 19 e 20 | só recebe pedido | não | ? | ? | não verificada |
+| PUB0098 | [Cadastro de Cartórios do Brasil, 1964](https://archive.org/details/cadastrodecartri1964depa) | Brasil | 1964 | pesquisa no site | em parte | não | não | funciona |
 
 ## Documentos judiciais e cartoriais
 
@@ -84,11 +85,12 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | PUB0013 | [Arquivo Judiciário de Sergipe](https://acervo.tjse.jus.br/) | Aracaju | séculos 17 a 20 | pesquisa no site | em parte | não | não | funciona |
 | PUB0014 | [Memorial da Justiça de Pernambuco](https://portal.tjpe.jus.br) | Recife | séculos 18 a 20 | só recebe pedido | ? | ? | ? | não verificada |
 | PUB0015 | [Escrituras da Bahia, EAP703](https://eap.bl.uk/project/EAP703) | BA | 1664 a 1911 | imagens para folhear, sem busca por nome | não | não | não | não verificada |
-| PUB0016 | [Arquivo Público Mineiro](http://www.siaapm.cultura.mg.gov.br) | Belo Horizonte | séculos 18 a 20 | pesquisa no site | em parte | não | não | não verificada |
+| PUB0016 | [Arquivo Público Mineiro](http://www.siaapm.cultura.mg.gov.br) | Belo Horizonte | séculos 18 a 20 | pesquisa no site | em parte | não | não | funciona |
 | PUB0017 | [Arquivo Público do Estado de São Paulo](https://www.arquivoestado.sp.gov.br/apesp/servicos/cidadao/consulta-acervo) | São Paulo | séculos 16 a 20 | pesquisa no site | em parte | não | não | não verificada |
 | PUB0018 | [Projeto Compartilhar](http://www.projetocompartilhar.org/) | SP, MG | séculos 16 a 19 | pesquisa no site | em parte | não | não | não verificada |
 | PUB0019 | [SIGEF e certificação de imóveis rurais](https://sigef.incra.gov.br) | Brasil | séculos 20 e 21 | pesquisa no site | não | ? | não | não verificada |
 | PUB0089 | [CENSEC, central dos cartórios de notas](https://censec.org.br) | Brasil | desconhecido | pesquisa no site | ? | sim | ? | não verificada |
+| PUB0099 | [Registro de terras da Bahia, índices impressos nos Anais do Arquivo Público](https://archive.org/details/anais-apeb) | BA | 1815 e 1854 a 1860 | pesquisa no site | sim | não | não | funciona |
 
 ## Imigração e deslocamentos
 
@@ -139,6 +141,7 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | PUB0049 | [Cedeplar](https://cedeplar.ufmg.br) | MG | séculos 18 a 20 | pesquisa no site | em parte | não | não | não verificada |
 | PUB0050 | [Colégio Brasileiro de Genealogia](https://cbg.org.br) | Brasil | séculos 16 a 20 | pesquisa no site | em parte | em parte | em parte | não verificada |
 | PUB0051 | [ASBRAP](https://www.asbrap.org.br) | Brasil | séculos 16 a 20 | pesquisa no site | em parte | não | em parte | funciona |
+| PUB0097 | [Repositório da UFMG](https://repositorio.ufmg.br/server/api/discover/search/objects?query=) | MG | teses recentes sobre todas as épocas | pesquisa no site | em parte | não | não | funciona |
 
 ## Registros profissionais e militares
 
@@ -174,6 +177,7 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | PUB0069 | [David Rumsey Map Collection](https://www.davidrumsey.com) | vários países | séculos 16 a 20 | pesquisa no site | não | não | não | não verificada |
 | PUB0070 | [Projeto Resgate](https://resgate.bn.gov.br) | Brasil | séculos 16 a 19 | pesquisa no site | em parte | não | não | funciona, com restrição |
 | PUB0071 | [Maços de população](https://web.arquivoestado.sp.gov.br/web/digitalizado/textual/macos_populacao) | SP, PR | 1765 a 1866 | imagens para folhear, sem busca por nome | não | não | não | não verificada |
+| PUB0096 | [IBGE, fichas de formação dos municípios](https://biblioteca.ibge.gov.br/visualizacao/dtb/minasgerais/teofilootoni.pdf) | Brasil | da criação do município a hoje | pesquisa no site | não | não | não | funciona |
 
 ## História oral
 
