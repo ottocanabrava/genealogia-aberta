@@ -1,6 +1,6 @@
 # Projeto de referência
 
-Este projeto nasceu do estudo do [Genealogia Brasil](https://github.com/jotage0410/genealogia-brasil), de jotage0410 e colaboradores, licença MIT ([cópia da licença](LICENSE-genealogia-brasil)). Versão estudada: commit `2ed477a`.
+Este projeto junta a experiência de alguns anos de pesquisa do autor com o estudo do [Genealogia Brasil](https://github.com/jotage0410/genealogia-brasil), de jotage0410 e colaboradores, licença MIT ([cópia da licença](LICENSE-genealogia-brasil)). Versão estudada: commit `2ed477a`.
 
 ## O que veio de lá
 | Parte | Uso aqui |
