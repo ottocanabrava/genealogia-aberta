@@ -4,3 +4,4 @@
 {"id": "G0004", "nome": "Cais Inventado", "tipo": "localidade", "pais": "Portugal", "lat": 38.7, "lon": -9.2, "aproximado": true, "notas": "Lugar inventado. O ponto no mapa também.", "estado": "Lisboa"}
 {"id": "G0005", "nome": "Ilha do Meio", "tipo": "localidade", "pais": "Portugal", "lat": 32.7, "lon": -17, "aproximado": true, "notas": "Lugar inventado. O ponto no mapa também.", "estado": "Madeira"}
 {"id": "G0006", "nome": "Serra Imaginada", "tipo": "municipio", "pais": "Brasil", "lat": -21.1, "lon": -45.4, "aproximado": true, "notas": "Lugar inventado. O ponto no mapa também.", "estado": "Minas Gerais", "municipio": "Serra Imaginada"}
+{"id": "G0007", "nome": "Naufrágio do Quimera", "tipo": "localidade", "lat": -25.1, "lon": -46.2, "certeza": "contestado", "conflito": "C0002", "contexto": "Na demonstração, a barra era temida: quem vinha do mar aberto esperava o dia para entrar.", "fontes": ["F0011"], "notas": "Lugar inventado, no mar."}

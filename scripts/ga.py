@@ -51,6 +51,7 @@ PASTAS = [
 ]
 ESQUEMAS = {t: json.loads((RAIZ / "schemas" / f"{t}.json").read_text("utf-8")) for t in TABELAS}
 TIPOS = {"string": str, "array": list, "object": dict, "boolean": bool, "number": (int, float)}
+IMAGENS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"}  # as que o navegador mostra
 MIDIA = {".ged", ".gedcom", ".pdf", ".jpg", ".jpeg", ".png", ".heic", ".tif", ".tiff", ".mp3", ".m4a", ".wav", ".mp4", ".webarchive"}
 
 
@@ -289,6 +290,13 @@ def validar(arq):
             if n in nomes:
                 erros.append(f"places/{g['id']}: '{n}' já é nome de {nomes[n]}")
             nomes[n] = g["id"]
+        if g.get("certeza") == "contestado" and not g.get("conflito"):
+            avisos.append(f"places/{g['id']}: contestado, mas sem o conflito que mostra as versões")
+        if g.get("conflito") and not g.get("certeza"):
+            erros.append(f"places/{g['id']}: tem conflito, mas não diz a certeza (possivel ou contestado)")
+    for c in dados["conflicts"]:
+        if "detalhes" in c and len(c["detalhes"]) != len(c["versoes"]):
+            erros.append(f"conflicts/{c['id']}: {len(c['versoes'])} versões e {len(c['detalhes'])} detalhes. Vai um para cada, na mesma ordem")
     precisa = {"documentado": "evidencias", "relato": "evidencias", "contexto": "fontes"}
     for h in dados["narratives"]:
         for i, x in enumerate(h["etapas"], 1):
@@ -331,7 +339,14 @@ def validar(arq):
             erros.append(f"{onde}: arquivo não encontrado ({d['arquivo']})")
         elif sha(p) != d["sha256"]:
             erros.append(f"{onde}: o original mudou ({d['arquivo']})")
-        if d["sha256"] in por_hash:
+        if r := d.get("recorte"):
+            if not (0 <= r["esquerda"] < r["direita"] <= 1 and 0 <= r["topo"] < r["base"] <= 1):
+                erros.append(f"{onde}: área do recorte inválida. Esquerda antes da direita, topo antes da base, de 0 a 1")
+            if not r["alt"].strip():
+                erros.append(f"{onde}: recorte sem texto alternativo")
+            if p.suffix.lower() not in IMAGENS:
+                erros.append(f"{onde}: recorte só vale para imagem ({', '.join(sorted(IMAGENS))})")
+        elif d["sha256"] in por_hash:  # vários recortes podem sair da mesma página
             avisos.append(f"{onde}: cópia idêntica de {por_hash[d['sha256']]}")
         por_hash.setdefault(d["sha256"], d["id"])
     for base in ("documents/originals", "photographs"):
@@ -575,7 +590,11 @@ def conteudos(repo):
 
 
 def privacidade(repo, arq=None):
-    achados, segredos = [], {}
+    achados, segredos, iguais = [], {}, {}
+    tudo = list(conteudos(repo))
+    # As imagens da família inventada: vale o conteúdo registrado no exemplo, não a pasta nem o nome.
+    inventadas = {h for n, b in tudo if n.split(":")[-1] == "tests/example-archive/documents/documents.jsonl"
+                  for h in re.findall(r'"sha256": ?"([0-9a-f]{64})"', b.decode("utf-8", "replace"))}
     if arq:
         dados, _ = ler(arq)
         for p in dados["people"]:
@@ -586,8 +605,12 @@ def privacidade(repo, arq=None):
                 segredos[limpo(str(v))] = p["id"]
         for d in dados["documents"]:
             segredos[limpo(Path(d["arquivo"]).name)] = d["id"]
-    for nome, bruto in conteudos(repo):
-        if Path(nome).suffix.lower() in MIDIA and "docs/" not in nome:
+            iguais[d.get("sha256")] = d["id"]
+    for nome, bruto in tudo:
+        soma = hashlib.sha256(bruto).hexdigest()
+        if soma in iguais:
+            achados.append(f"{nome}: cópia de um documento do arquivo privado ({iguais[soma]})")
+        if Path(nome).suffix.lower() in MIDIA and "docs/" not in nome and soma not in inventadas:
             achados.append(f"{nome}: tipo de arquivo que costuma ser documento de família")
         texto = bruto.decode("utf-8", "replace")
         plano = f" {limpo(nome)} {limpo(texto)} "

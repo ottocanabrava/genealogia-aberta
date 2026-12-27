@@ -15,6 +15,7 @@ const conta = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // ---------- índices ----------
 const R = new Map();
 for (const t of ["people", "events", "documents", "evidence", "sources", "places", "narratives", "hypotheses", "conflicts", "questions", "clues", "searches", "relationships"]) for (const r of D[t] || []) R.set(r.id, r);
+for (const d of D.documents) if (d.url_de) d.url = R.get(d.url_de).url; // mesma página, outro recorte
 const pega = ids => (ids || []).map(i => R.get(i)).filter(Boolean);
 const agrupa = (regs, campo) => { const m = new Map(); for (const r of regs) for (const k of [r[campo] || []].flat()) m.has(k) ? m.get(k).push(r) : m.set(k, [r]); return m; };
 const ano = d => d ? +d.replace(/\D/, m => "~<>".includes(m) ? "" : m).slice(0, 4) : null;
@@ -57,7 +58,7 @@ const CLASSE = { documento_original: "Documento original", copia_de_trabalho: "C
 const LIDO = { imagem: "na imagem", transcricao_automatica: "em transcrição automática", indice: "só no índice", livro: "em livro", nao_lido: "ainda não lido" };
 
 const linkP = p => h`<a href="#/pessoa/${p.id}">${p.nome}</a>`;
-const linkL = (id, nome) => { const g = R.get(id); return g ? h`<a href="#/lugar/${id}">${nome || g.nome}</a>` : ""; };
+const linkL = (id, nome, quando) => { const g = R.get(id); return g ? h`<a href="#/lugar/${id}${quando ? "?ano=" + ano(quando) : ""}">${nome || g.nome}</a>` : ""; };
 function anos(p) {
   if (p.vivo) return "pessoa viva";
   const f = d => d ? { "~": "c. ", "<": "até ", ">": "após " }[d[0]] ? { "~": "c. ", "<": "até ", ">": "após " }[d[0]] + ano(d) : ano(d) : "";
@@ -68,7 +69,20 @@ function anos(p) {
 // ---------- lugares ----------
 const regiao = g => [g.pais, g.estado, g.municipio, g.nome].filter(Boolean);
 const naRegiao = (id, alvo) => { const g = R.get(id); return !!g && (alvo.startsWith("r:") ? regiao(g).includes(alvo.slice(2)) : id === alvo || regiao(g).includes(R.get(alvo)?.nome)); };
-const ponto = id => { const g = R.get(id); if (!g) return null; if (g.lat != null) return g; const m = g.municipio && D.places.find(x => x.nome === g.municipio && x.lat != null); return m ? { ...g, lat: m.lat, lon: m.lon, aproximado: true } : null; };
+const ponto = id => { const g = R.get(id); if (!g) return null; if (g.lat != null) return g; if (g.certeza) return null; const m = g.municipio && D.places.find(x => x.nome === g.municipio && x.lat != null); return m ? { ...g, lat: m.lat, lon: m.lon, aproximado: true } : null; };
+
+// ---------- lugar em disputa: cada versão com a sua fonte, nenhuma escolhida ----------
+const CERTEZA = { possivel: ["?", "Posição possível", "Alguém supõe que foi aqui. Falta prova."], contestado: ["≠", "Posição contestada", "As fontes discordam sobre o lugar."] };
+const comPosicao = i => R.get(i)?.lat != null; // versão não pega emprestado o ponto do município
+const comVersoes = ids => [...new Set(ids.flatMap(i => [i, ...(R.get(R.get(i)?.conflito)?.detalhes || []).map(x => x.lugar).filter(comPosicao)]).filter(Boolean))];
+function versoesDe(c) {
+  const noMapa = D.places.some(g => g.conflito === c.id);
+  return h`<div class="versoes">${c.versoes.map((t, i) => {
+    const x = c.detalhes?.[i] || {}, ditos = pega(x.evidencias).filter(e => e.palavras_exatas), fontes = fontesDe(x);
+    return h`<div><h3>Versão ${i + 1}</h3><p>${t}</p>${ditos.map(e => h`<blockquote>“${e.palavras_exatas}”</blockquote>`)}<div class="miudo">${String(fontes) ? fontes : h`<p>${pesquisa ? "Sem fonte anotada." : "A fonte não aparece nesta versão."}</p>`}</div>${noMapa ? h`<p class="miudo">${comPosicao(x.lugar) ? h`No mapa: ${linkL(x.lugar)}` : "Fora do mapa: falta a posição."}</p>` : ""}</div>`;
+  })}</div>${c.resolucao ? h`<p>${c.resolucao}</p>` : c.situacao === "aberto" ? h`<p class="miudo">Em aberto. A ordem das versões não quer dizer nada.</p>` : ""}`;
+}
+const disputa = g => { if (!g.certeza) return ""; const [s, t, x] = CERTEZA[g.certeza], c = R.get(g.conflito); return h`<section><h2><span aria-hidden="true">${s}</span> ${t}</h2><p class="aviso">${x}${g.lat == null ? " Sem posição na fonte, este lugar não vai ao mapa." : ""}</p>${c ? h`<p><strong>${c.assunto}</strong></p>${versoesDe(c)}` : h`<p class="miudo">${pesquisa ? "Ligue o conflito que mostra as versões." : "As versões não aparecem nesta edição do Atlas."}</p>`}</section>`; };
 
 // ---------- ramos ----------
 const sobe = (id, quais) => { const v = new Set([id]); for (const x of v) for (const { p, r } of pais(x, true)) if (!quais || r.tipo === quais) v.add(p.id); return v; };
@@ -127,13 +141,38 @@ function assento(e, omite) {
   const outros = pega(e.pessoas).filter(p => p.id !== omite);
   return h`<li class="${e.tipo === "contexto" ? "contexto" : ""}"><span class="ao-lado">${data(e.data)}${e.ate ? h` até ${data(e.ate)}` : ""}</span>
     <p>${e.tipo === "contexto" ? h`Enquanto isso: ${e.descricao}` : h`<a href="#/acontecimento/${e.id}">${e.descricao}</a>`}</p>
-    <p class="miudo">${e.lugar_de ? h`de ${linkL(e.lugar_de, e.lugar_de_nome)} para ` : ""}${linkL(e.lugar, e.lugar_nome)}${e.lugar && outros.length ? ". " : ""}${omite && outros.length ? h`Com ${junta(outros.map(linkP))}` : junta(outros.map(linkP))} ${e.tipo === "contexto" ? "" : nivel(e)}</p></li>`;
+    <p class="miudo">${e.lugar_de ? h`de ${linkL(e.lugar_de, e.lugar_de_nome, e.data)} para ` : ""}${linkL(e.lugar, e.lugar_nome, e.data)}${e.lugar && outros.length ? ". " : ""}${omite && outros.length ? h`Com ${junta(outros.map(linkP))}` : junta(outros.map(linkP))} ${e.tipo === "contexto" ? "" : nivel(e)}</p>${[...new Set(pega(pega(e.evidencias).map(x => x.documento)))].filter(d => d.recorte).map(d => peca(d))}</li>`;
 }
 const cronologia = (evs, omite, max = 150) => evs.length ? h`<ol class="assentos">${evs.slice(0, max).map(e => assento(e, omite))}</ol>${evs.length > max ? h`<p class="miudo">Mostrando ${max} de ${evs.length}. Use os filtros para chegar ao resto.</p>` : ""}` : "";
 const nomeSolto = (p, r, extra) => h`<li>${linkP(p)} <span class="miudo">${extra ? extra + ". " : ""}${anos(p)} ${r && r.nivel ? nivel(r) : ""}</span></li>`;
-const tipografia = d => /foto|retrato/i.test(d.tipo || "") ? "foto" : "papel";
-const altDe = d => `${d.ilustrativa ? "Ilustração, não é registro real: " : ""}${d.titulo}`;
-const papel = d => h`<li><a href="#/documento/${d.id}"><span class="previa">${d.formato === "imagem" ? h`<img loading="lazy" src="${d.url}" alt="${altDe(d)}">` : h`<span class="letra" style="display:block">${(d.transcricao || d.conteudo || d.ocr || "Abrir para ver").slice(0, 260)}</span>`}</span><strong>${d.titulo}</strong></a><span class="miudo">${dataTxt(d.data) || "sem data"}${d.ilustrativa ? ". Ilustração" : d.classe === "captura_de_tela" ? ". Captura de tela" : ""}</span></li>`;
+const ILUSTRATIVA = "Imagem ilustrativa, não é registro da família";
+const avisoIA = d => d.ilustrativa ? `. ${ILUSTRATIVA}. ${d.autoria || ""}` : "";
+const altDe = d => `${d.ilustrativa ? ILUSTRATIVA + ": " : ""}${d.titulo}`;
+
+// recorte de jornal: a borda só anda dentro da FOLGA, um papel em volta da área marcada, e por isso nunca come letra
+const FOLGA = 20;
+const sorte = t => { let s = 0; for (const c of t) s = Math.imul(s ^ c.charCodeAt(0), 16777619) + 1 | 0; return () => { s = s + 0x6D2B79F5 | 0; let x = Math.imul(s ^ s >>> 15, s | 1); x ^= x + Math.imul(x ^ x >>> 7, x | 61); return ((x ^ x >>> 14) >>> 0) / 2 ** 32; }; };
+function bordas(id, rasgada) {
+  const r = sorte(id), n = rasgada ? 22 : 2, canto = Array.from({ length: 4 }, () => 1 + r() * (rasgada ? 5 : 11));
+  const lados = [0, 1, 2, 3].map(l => Array.from({ length: n }, (_, i) => {
+    const reto = canto[l] + (canto[(l + 1) % 4] - canto[l]) * i / n, solto = Math.min(13, Math.max(1, reto + (rasgada ? (r() - .35) * 9 : (r() - .5) * 1.5)));
+    return { p: (i + (rasgada && i ? r() * .7 - .35 : 0)) / n * 100, fora: solto, dentro: Math.min(FOLGA - 3, solto + (rasgada ? 1.5 + r() * 4 : 0)) };
+  }));
+  const forma = k => `polygon(${lados.flatMap((l, i) => l.map(x => { const v = x[k].toFixed(1), a = x.p.toFixed(1), z = (100 - x.p).toFixed(1), q = x.p ? "" : `${v}px`; return [`${q || a + "%"} ${v}px`, `calc(100% - ${v}px) ${q || a + "%"}`, `${q ? `calc(100% - ${q})` : z + "%"} calc(100% - ${v}px)`, `${v}px ${q ? `calc(100% - ${q})` : z + "%"}`][i]; })).join(",")})`;
+  return { fora: forma("fora"), dentro: forma("dentro"), giro: ((r() < .5 ? -1 : 1) * (.5 + r() * .9)).toFixed(2) };
+}
+function recorte(d) {
+  const c = d.recorte, l = c.direita - c.esquerda, a = c.base - c.topo, b = bordas(d.id, c.borda === "rasgada");
+  const img = alt => h`<img src="${d.url}" alt="${alt}" style="width:${100 / l}%;left:${-c.esquerda / l * 100}%;top:${-c.topo / a * 100}%">`;
+  return h`<a class="recorte ${c.borda} ${c.envelhecido ? "envelhecido" : ""}" href="#/documento/${d.id}" data-area="${l / a}" style="--giro:${b.giro}deg"><span class="fibra" style="clip-path:${b.fora}"></span><span class="fundo" aria-hidden="true" style="clip-path:${b.dentro}">${img("")}</span><span class="area">${img(`${d.ilustrativa ? ILUSTRATIVA + ": " : ""}${c.alt}`)}</span><span class="so-leitor">. Abrir a página inteira</span></a>`;
+}
+const ligaRecorte = el => { const i = $(".area img", el), mede = () => el.style.setProperty("--r", el.dataset.area * ((i.naturalWidth / i.naturalHeight) || (i.offsetWidth / i.offsetHeight) || 1)); i.complete ? mede() : i.addEventListener("load", mede, { once: true }); };
+const escrito = (d, aberta) => !d.transcricao ? "" : aberta ? h`<p class="leitura">${d.transcricao}</p>` : h`<details><summary>O que está escrito</summary><p class="leitura">${d.transcricao}</p></details>`;
+const origem = d => { const f = R.get(d.fonte); return h`${f ? h`De onde veio: ${fonteTxt(f)}. ` : ""}${d.autoria ? `Autoria: ${d.autoria}. ` : ""}${d.licenca ? `Licença: ${d.licenca}.` : ""}`; };
+const peca = (d, { aberta, completa, some } = {}) => h`<figure ${some ? new Cru("hidden") : ""}>${d.recorte ? recorte(d) : h`<a class="inteira" href="#/documento/${d.id}"><img src="${d.url}" alt="${altDe(d)}"></a>`}<figcaption>${d.titulo}${d.data ? `, ${dataTxt(d.data)}` : completa ? ", sem data" : ""}${completa && d.ilustrativa ? h`. <strong>${ILUSTRATIVA}</strong>` : avisoIA(d)}${completa ? h`<br>${origem(d)}` : ""}${d.recorte ? escrito(d, aberta) : ""}</figcaption></figure>`;
+const galeria = (ds, op) => !ds.length ? "" : h`<div class="galeria" data-galeria="0">${ds.map((d, i) => peca(d, { ...op, some: i > 0 }))}${ds.length > 1 ? h`<p class="passa"><button type="button" data-passa="-1">Imagem anterior</button><span aria-live="polite">1 de ${ds.length}</span><button type="button" data-passa="1">Próxima imagem</button></p>` : ""}</div>`;
+const soImagem = ds => ds.filter(d => d.formato === "imagem");
+const papel = d => d.recorte ? h`<li class="com-recorte">${recorte(d)}<a href="#/documento/${d.id}"><strong>${d.titulo}</strong></a><span class="miudo">${dataTxt(d.data) || "sem data"}${d.ilustrativa ? ". Ilustração" : ""}</span>${escrito(d)}</li>` : h`<li><a href="#/documento/${d.id}"><span class="previa">${d.formato === "imagem" ? h`<img loading="lazy" src="${d.url}" alt="${altDe(d)}">` : h`<span class="letra" style="display:block">${(d.transcricao || d.conteudo || d.ocr || "Abrir para ver").slice(0, 260)}</span>`}</span><strong>${d.titulo}</strong></a><span class="miudo">${dataTxt(d.data) || "sem data"}${d.ilustrativa ? ". Ilustração" : d.classe === "captura_de_tela" ? ". Captura de tela" : ""}</span></li>`;
 const papeis = ds => ds.length ? h`<ul class="papeis">${ds.map(papel)}</ul>` : "";
 const fonteTxt = f => h`${f.citacao || f.titulo}${f.instituicao && !(f.citacao || "").includes(f.instituicao) ? `, ${f.instituicao}` : ""}${/^https?:\/\//.test(f.url || "") ? h` <a href="${f.url}" rel="noreferrer noopener" target="_blank">abrir a fonte</a>` : ""}`;
 const fontesDe = (...regs) => { const s = new Set(); for (const r of regs.flat()) for (const i of [r.fonte, ...(r.fontes || []), ...pega(r.evidencias).map(e => e.fonte)]) if (R.has(i)) s.add(i); return s.size ? h`<ul>${pega([...s]).map(f => h`<li>${fonteTxt(f)}</li>`)}</ul>` : ""; };
@@ -164,33 +203,40 @@ function contorno() {
 }
 const LINHA = { provada: "Paradas comprovadas; o traço só liga uma à outra", mudanca: "Mudança documentada; o caminho não se conhece", sequencia: "Ordem dos registros; não prova viagem direta" };
 function linhasDe(evs, emOrdem) {
-  const L = [], feitos = new Set();
+  const L = [], feitos = new Set(), incerto = i => !!R.get(i)?.certeza;
   for (const e of evs) if (e.lugar && e.lugar_de) {
     const certa = e.rota?.length && e.nivel === "fato_documentado";
+    if (!certa && (incerto(e.lugar) || incerto(e.lugar_de))) continue; // até ponto em disputa, só a rota que o documento conta
     L.push({ tipo: certa ? "provada" : "mudanca", ids: certa ? [e.lugar_de, ...e.rota, e.lugar] : [e.lugar_de, e.lugar] });
     feitos.add(e.lugar_de + e.lugar);
   }
-  if (emOrdem) evs.filter(e => e.lugar).reduce((a, e) => { if (a && a.lugar !== e.lugar && !feitos.has(a.lugar + e.lugar)) L.push({ tipo: "sequencia", ids: [a.lugar, e.lugar] }); return e; }, null);
+  if (emOrdem) evs.filter(e => e.lugar).reduce((a, e) => { if (incerto(e.lugar)) return null; if (a && a.lugar !== e.lugar && !feitos.has(a.lugar + e.lugar)) L.push({ tipo: "sequencia", ids: [a.lugar, e.lugar] }); return e; }, null);
   return L;
 }
-const legendaMapa = L => { const t = new Set(L.map(l => l.tipo)); return t.size ? h`<ul class="legenda">${Object.entries(LINHA).filter(([k]) => t.has(k)).map(([k, v]) => h`<li><svg aria-hidden="true" style="stroke:var(--margem);${{ provada: "", mudanca: "stroke-dasharray:9 6", sequencia: "stroke-dasharray:2 5;stroke-width:1.5" }[k]}"><path d="M0 6H40"/></svg>${v}</li>`)}</ul>` : ""; };
-const quadroMapa = (ids, L, rotulo) => ids.some(ponto) ? h`<div class="mapa" role="group" aria-label="${rotulo}" data-pontos="${[...new Set(ids)].join(" ")}" data-linhas="${JSON.stringify(L)}"></div>` : "";
+const losango = c => h`<path class="losango" d="M0-13L13 0L0 13L-13 0Z"/><text class="sinal" y="6" text-anchor="middle">${CERTEZA[c][0]}</text>`;
+const legendaMapa = (L, ids = []) => { const t = new Set(L.map(l => l.tipo)), cs = new Set(comVersoes(ids).map(ponto).map(g => g?.certeza).filter(Boolean)); return t.size || cs.size ? h`<ul class="legenda">${Object.entries(LINHA).filter(([k]) => t.has(k)).map(([k, v]) => h`<li><svg aria-hidden="true" style="stroke:var(--margem);${{ provada: "", mudanca: "stroke-dasharray:9 6", sequencia: "stroke-dasharray:2 5;stroke-width:1.5" }[k]}"><path d="M0 6H40"/></svg>${v}</li>`)}${[...cs].map(c => h`<li><svg class="marca-lugar" aria-hidden="true" viewBox="-15 -15 30 30">${losango(c)}</svg>${CERTEZA[c][1]}: toque para ver as versões</li>`)}</ul>` : ""; };
+const quadroMapa = (nos, L, rotulo, evs = []) => { const ids = comVersoes(nos), quando = Object.fromEntries([...evs].reverse().flatMap(e => [e.lugar_de, ...(e.rota || []), e.lugar].filter(Boolean).map(i => [i, ano(e.data)]))); return ids.some(ponto) ? h`<div class="mapa" role="group" aria-label="${rotulo}" data-quando="${JSON.stringify(quando)}" data-pontos="${ids.join(" ")}" data-linhas="${JSON.stringify(L)}"></div>` : ""; };
 function ligaMapa(el) {
-  const larg = el.clientWidth || 600, alt = el.clientHeight || 400, L = JSON.parse(el.dataset.linhas);
+  const larg = el.clientWidth || 600, alt = el.clientHeight || 400, L = JSON.parse(el.dataset.linhas), quando = JSON.parse(el.dataset.quando);
   const P = [...new Set([...el.dataset.pontos.split(" "), ...L.flatMap(l => l.ids)])].map(ponto).filter(Boolean).map(g => ({ g, xy: merc(g.lon, g.lat) })), onde = new Map(P.map(p => [p.g.id, p.xy]));
-  el.innerHTML = h`<svg><g class="base">${contorno()}</g><g class="linhas">${L.map(l => h`<path class="linha ${l.tipo}"/>`)}</g><g>${P.map(({ g }) => h`<a class="ponto ${g.aproximado ? "aprox" : ""}" href="#/lugar/${g.id}" aria-label="${g.nome}${g.aproximado ? ", posição aproximada" : ""}"><circle r="8"/><text x="13" y="6">${g.nome}</text></a>`)}</g></svg>
+  el.innerHTML = h`<svg><g class="base">${contorno()}</g><g class="linhas">${L.map(l => h`<path class="linha ${l.tipo}"/>`)}</g><g>${P.map(({ g }) => h`<a class="ponto ${g.aproximado ? "aprox" : ""}" href="#/lugar/${g.id}${quando[g.id] ? "?ano=" + quando[g.id] : ""}" aria-label="${g.nome}${g.certeza ? ", " + CERTEZA[g.certeza][1].toLowerCase() : g.aproximado ? ", posição aproximada" : ""}">${g.certeza ? losango(g.certeza) : h`<circle r="8"/>`}<text class="nome">${g.nome}</text></a>`)}</g></svg>
     <div class="zoom"><button type="button" aria-label="Aproximar" data-z="1.6">+</button><button type="button" aria-label="Afastar" data-z="0.625">−</button></div>`;
   const xs = P.map(p => p.xy[0]), ys = P.map(p => p.xy[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   let k = Math.min(12, larg * .62 / (x1 - x0 || 1e-6), alt * .62 / (y1 - y0 || 1e-6)), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
   const tela = ([x, y]) => [(x - cx) * k + larg / 2, (y - cy) * k + alt / 2], base = $(".base", el), marcas = $$(".ponto", el), tracos = $$(".linha", el);
   function pinta() {
     base.setAttribute("transform", `translate(${larg / 2} ${alt / 2}) scale(${k}) translate(${-cx} ${-cy})`);
-    const ocupado = [];
+    const ocupado = [], botoes = $(".zoom", el).offsetWidth;
     P.forEach((p, i) => {
-      const [x, y] = tela(p.xy), t = $("text", marcas[i]), w = p.g.nome.length * 8.5 + 14, esq = x + w > larg - 60 && x > w;
+      const [x, y] = tela(p.xy), t = $(".nome", marcas[i]);
       marcas[i].setAttribute("transform", `translate(${x} ${y})`);
-      t.setAttribute("x", esq ? -13 : 13); t.setAttribute("text-anchor", esq ? "end" : "start");
-      const c = [esq ? x - w : x, y - 10, esq ? x : x + w, y + 10], bate = ocupado.some(o => c[0] < o[2] && c[2] > o[0] && c[1] < o[3] && c[3] > o[1]);
+      t.style.display = ""; t.style.fontSize = "";
+      let w = t.getComputedTextLength(); const cabe = larg - 12;
+      if (w > cabe) { t.style.fontSize = `${17 * cabe / w}px`; w = cabe; }
+      // à direita, à esquerda ou, se nenhum lado comporta o nome, embaixo e puxado para dentro da tela
+      const fim = larg - 6 - (botoes && y < 125 ? botoes + 12 : 0), dx = x + 18 + w <= fim ? 18 : x - 18 - w >= 6 ? -18 - w : Math.max(6, Math.min(x - w / 2, larg - 6 - w)) - x, dy = dx === 18 || dx === -18 - w ? 6 : y + 34 < alt ? 30 : -18;
+      t.setAttribute("x", dx); t.setAttribute("y", dy);
+      const c = [x + dx, y + dy - 16, x + dx + w, y + dy + 4], bate = ocupado.some(o => c[0] < o[2] && c[2] > o[0] && c[1] < o[3] && c[3] > o[1]);
       t.style.display = bate ? "none" : ""; if (!bate) ocupado.push(c);
     });
     L.forEach((l, i) => { const pts = l.ids.map(id => onde.get(id)).filter(Boolean).map(tela); tracos[i].setAttribute("d", pts.length > 1 ? "M" + pts.map(p => p.join(" ")).join("L") : ""); });
@@ -293,7 +339,7 @@ const PAGINAS = {
     return [C.titulo, h`<div class="folha"><div class="capa ${foto ? "" : "lisa"}"><div><h1 tabindex="-1">${C.titulo}</h1><p class="sub">${C.subtitulo || "Uma investigação sobre nossas origens, trajetórias e histórias."}</p>
       <p style="margin-top:1.5rem">${C.apresentacao || "Comece por um nome, um lugar, um papel ou um ano. Cada um leva aos outros."}</p>
       <p class="acoes">${retoma ? h`<a class="botao cheio" href="#/historia/${v.id}/${v.n}">Continuar “${retoma.titulo}”</a>` : D.narratives.length ? h`<a class="botao cheio" href="#/historia/${D.narratives[0].id}/1">Conhecer a primeira história</a>` : ""}${ref ? h`<a class="botao" href="#/arvore/${ref.id}">Abrir a árvore</a>` : ""}</p></div>
-      ${foto ? h`<figure><a href="#/documento/${capa.id}"><img src="${capa.url}" alt="${altDe(capa)}"></a><figcaption>${capa.titulo}${capa.ilustrativa ? ". Ilustração" : ""}</figcaption></figure>` : ""}</div>
+      ${foto ? h`<figure><a href="#/documento/${capa.id}"><img src="${capa.url}" alt="${altDe(capa)}"></a><figcaption>${capa.titulo}${avisoIA(capa)}</figcaption></figure>` : ""}</div>
       ${secao("Histórias para percorrer", D.narratives.length > 0 && historias())}
       <section><h2>Entrar por</h2><div class="portas">
         ${ref ? h`<div><h3>Uma pessoa</h3><p>${junta([ref, ...conjuges(ref.id).map(c => c.p), ...pais(ref.id).map(c => c.p)].slice(0, 4).map(linkP))}</p></div>` : ""}
@@ -309,16 +355,16 @@ const PAGINAS = {
   historia(id, P, n) {
     const H = R.get(id); if (!H) return;
     const total = H.etapas.length;
-    if (n === "ler") return [H.titulo, folha(H.titulo, H.subtitulo, h`<p class="acoes"><button type="button" data-imprime>Imprimir ou salvar em PDF</button><a class="botao" href="#/historia/${id}/1">Percorrer em etapas</a></p>${H.etapas.map(x => h`<section class="etapa"><p class="voz">${VOZ[x.voz]}</p><h2>${x.titulo}</h2><p style="white-space:pre-line">${x.texto}</p>${papeis(pega(x.documentos).filter(d => d.formato === "imagem"))}<div class="miudo">${fontesDe(x)}</div></section>`)}`)];
+    if (n === "ler") return [H.titulo, folha(H.titulo, H.subtitulo, h`<p class="acoes"><button type="button" data-imprime>Imprimir ou salvar em PDF</button><a class="botao" href="#/historia/${id}/1">Percorrer em etapas</a></p>${H.etapas.map(x => h`<section class="etapa"><p class="voz">${VOZ[x.voz]}</p><h2>${x.titulo}</h2><p style="white-space:pre-line">${x.texto}</p>${soImagem(pega(x.documentos)).filter(d => d.recorte).map(d => peca(d, { aberta: true }))}${papeis(soImagem(pega(x.documentos)).filter(d => !d.recorte))}<div class="miudo">${fontesDe(x)}</div></section>`)}`)];
     n = Math.min(Math.max(+n || 1, 1), total);
-    const x = H.etapas[n - 1], evs = pega(x.acontecimentos), docs = pega(x.documentos), img = docs.find(d => d.formato === "imagem"), L = linhasDe(evs), ids = [x.lugar, ...L.flatMap(l => l.ids)].filter(Boolean), mapa = quadroMapa(ids, L, "Mapa desta etapa");
+    const x = H.etapas[n - 1], evs = pega(x.acontecimentos), docs = pega(x.documentos), imgs = soImagem(docs), L = linhasDe(evs), ids = [x.lugar, ...L.flatMap(l => l.ids)].filter(Boolean), mapa = quadroMapa(ids, L, "Mapa desta etapa", evs), incerto = comVersoes(ids).some(i => R.get(i)?.certeza);
     leva("onde", n < total ? { id, n } : null);
     return [`${H.titulo}, etapa ${n}`, h`<article class="palco"><div class="conto"><p class="miudo">${H.titulo}${H.situacao === "rascunho" ? ". Rascunho, só o pesquisador vê" : ""}</p>
       <div class="surge"><h1 tabindex="-1">${x.titulo}</h1><p class="corpo">${x.texto}</p><p class="voz">${VOZ[x.voz]}${pesquisa && !x.aprovada ? ". Etapa sem aprovação" : ""}</p>
-      <div class="miudo">${x.lugar ? h`<p>Lugar: ${linkL(x.lugar, x.lugar_nome)}</p>` : ""}${x.pessoas?.length ? h`<p>Quem: ${junta(pega(x.pessoas).map(linkP))}</p>` : ""}${docs.length ? h`<p>Papéis: ${junta(docs.map(d => h`<a href="#/documento/${d.id}">${d.titulo}</a>`))}</p>` : ""}${pega(x.evidencias).length || x.fontes?.length ? h`<details><summary>De onde vem</summary>${pega(x.evidencias).map(prova)}${x.fontes ? fontesDe({ fontes: x.fontes }) : ""}</details>` : ""}</div></div>
+      <div class="miudo">${x.lugar ? h`<p>Lugar: ${linkL(x.lugar, x.lugar_nome, evs[0]?.data)}</p>` : ""}${x.pessoas?.length ? h`<p>Quem: ${junta(pega(x.pessoas).map(linkP))}</p>` : ""}${docs.length ? h`<p>Papéis: ${junta(docs.map(d => h`<a href="#/documento/${d.id}">${d.titulo}</a>`))}</p>` : ""}${pega(x.evidencias).length || x.fontes?.length ? h`<details><summary>De onde vem</summary>${pega(x.evidencias).map(prova)}${x.fontes ? fontesDe({ fontes: x.fontes }) : ""}</details>` : ""}</div></div>
       <div class="passos">${n > 1 ? h`<a class="botao" href="#/historia/${id}/${n - 1}" data-vai="-1">Voltar</a>` : ""}${n < total ? h`<a class="botao cheio" href="#/historia/${id}/${n + 1}" data-vai="1">Avançar</a><button type="button" data-toca aria-pressed="${!!tocando}">${tocando ? "Pausar" : "Avançar sozinho"}</button>` : h`<a class="botao cheio" href="${x.pessoas?.length ? `#/arvore/${x.pessoas.at(-1)}` : "#/historias"}">${x.pessoas?.length ? "Continuar na árvore" : "Outras histórias"}</a>`}<button type="button" data-telao>${document.body.classList.contains("telao") ? "Sair da tela cheia" : "Tela cheia"}</button><a class="fala" href="#/historia/${id}/ler">Ler tudo</a></div>
       <nav aria-label="Etapas"><ol class="trilha">${H.etapas.map((y, i) => h`<li><a href="#/historia/${id}/${i + 1}" ${i + 1 === n ? new Cru('aria-current="step"') : ""} aria-label="Etapa ${i + 1}: ${y.titulo}" title="${y.titulo}">${i + 1}</a></li>`)}</ol></nav></div>
-      <div class="vista">${img ? h`<figure><a href="#/documento/${img.id}" style="display:contents"><img src="${img.url}" alt="${altDe(img)}"></a><figcaption>${img.titulo}${img.ilustrativa ? ". Ilustração, não é registro real" : ""}</figcaption></figure>` : ""}${mapa}${!img && !String(mapa) ? h`<div class="vazio" aria-hidden="true">${evs[0] ? ano(evs[0].data) : "[...]"}</div>` : ""}</div></article>`];
+      <div class="vista ${imgs.length && String(mapa) ? "dupla" : ""}">${galeria(imgs)}${mapa}${incerto ? legendaMapa(L, ids) : ""}${!imgs.length && !String(mapa) ? h`<div class="vazio" aria-hidden="true">${evs[0] ? ano(evs[0].data) : "[...]"}</div>` : ""}</div></article>`];
   },
   texto(id) { const b = D.bios.find(x => x.id === id); return b && [b.titulo, folha(b.titulo, "", h`${pesquisa && b.situacao !== "pronto" ? h`<p class="aviso">Texto em ${b.situacao}. Só o pesquisador vê.</p>` : ""}<section class="bio">${new Cru(b.html)}</section>${secao("Nesta história", b.pessoas.length > 0 && h`<ul class="nomes">${pega(b.pessoas).map(p => nomeSolto(p))}</ul>`)}`)]; },
   pessoas(_, P) {
@@ -332,12 +378,12 @@ const PAGINAS = {
     const de = t => (D[t] || []).filter(r => r.pessoas?.includes(id)), ger = p.geracao;
     const marca = t => { const e = vida(id, t); return e ? h`${data(e.data)}${e.lugar ? h`, ${linkL(e.lugar, e.lugar_nome)}` : ""} ${nivel(e)}` : ""; };
     return [p.nome, folha(p.nome, [p.profissoes?.join(", "), anos(p)].filter(Boolean).join(". "), h`
-      ${retrato ? h`<figure class="retrato"><a href="#/documento/${retrato.id}"><img src="${retrato.url}" alt="${altDe(retrato)}"></a><figcaption>${retrato.titulo}${retrato.ilustrativa ? ". Ilustração, não é foto real" : ""}</figcaption></figure>` : ""}
+      ${retrato ? h`<figure class="retrato"><a href="#/documento/${retrato.id}"><img src="${retrato.url}" alt="${altDe(retrato)}"></a><figcaption>${retrato.titulo}${avisoIA(retrato)}</figcaption></figure>` : ""}
       <p class="acoes"><a class="botao cheio" href="#/arvore/${id}">Ver na árvore</a>${onde.some(ponto) ? h`<a class="botao" href="#/lugares?gente=${id}">Explorar trajetória</a>` : ""}<a class="botao" href="#/tempo?gente=${id}">Ver no tempo</a></p>
       <dl>${[["Nascimento", marca("nascimento")], ["Morte", marca("obito")], ["Também aparece como", [...(p.variantes || []), ...(p.apelidos || [])].join(", ")], ["Geração", ger && h`<a href="#/pessoas?geracao=${ger}">${ger}ª conhecida</a>`]].filter(([, v]) => v && String(esc(v))).map(([a, b]) => h`<dt>${a}</dt><dd>${b}</dd>`)}</dl>
       ${(bioDe.get(id) || []).map(b => h`<section class="bio">${pesquisa && b.situacao !== "pronto" ? h`<p class="aviso">Texto em ${b.situacao}. Só o pesquisador vê.</p>` : ""}<h2>${b.titulo === p.nome ? "A vida" : b.titulo}</h2><div>${new Cru(b.html)}</div></section>`)}
       ${secao("Família", parentes(id))}${secao("Linha do tempo", cronologia(evs, id))}
-      ${secao("Trajetória", onde.some(ponto) && h`${quadroMapa(onde, L, `Lugares de ${p.nome}`)}${legendaMapa(L)}`)}
+      ${secao("Trajetória", onde.some(ponto) && h`${quadroMapa(onde, L, `Lugares de ${p.nome}`, evs)}${legendaMapa(L, onde)}`)}
       ${secao("Papéis e fotografias", papeis(docs))}
       ${secao("Histórias em que aparece", D.narratives.some(x => x.etapas.some(y => y.pessoas?.includes(id))) && historias(D.narratives.filter(x => x.etapas.some(y => y.pessoas?.includes(id)))))}
       ${secao("O que não fecha", duvidas(de("conflicts"), de("hypotheses")))}${secao("O que ainda procuramos", perguntas(de("questions")))}
@@ -353,20 +399,20 @@ const PAGINAS = {
   lugares(_, P) {
     const g = lista(P), evs = eventos(P).filter(e => e.tipo !== "contexto" && (e.lugar || e.lugar_de)), um = g.length === 1 && R.get(g[0]), L = linhasDe(evs, !!um), ids = [...new Set(evs.flatMap(e => [e.lugar_de, ...(e.rota || []), e.lugar]).filter(Boolean))], semPonto = ids.filter(i => !ponto(i));
     const grupos = agrupa(pega(ids).map(x => ({ id: x.id, g: x, grupo: [x.pais, x.estado].filter(Boolean).join(", ") || "Sem região anotada" })), "grupo");
-    return ["Lugares", folha(um ? h`Trajetória de ${um.nome}` : "Lugares", ids.length ? conta(ids.length, "lugar com registro", "lugares com registro") : "", h`${filtros(P)}${quadroMapa(ids, L, "Mapa dos lugares")}${legendaMapa(L)}<p class="miudo">Arraste para andar e use + e − para aproximar. Círculo vazado: posição aproximada.${semPonto.length ? h` Sem posição no mapa: ${junta(semPonto.map(i => linkL(i)))}.` : ""}</p>
+    return ["Lugares", folha(um ? h`Trajetória de ${um.nome}` : "Lugares", ids.length ? conta(ids.length, "lugar com registro", "lugares com registro") : "", h`${filtros(P)}${quadroMapa(ids, L, "Mapa dos lugares", evs)}${legendaMapa(L, ids)}<p class="miudo">Arraste para andar e use + e − para aproximar. Círculo vazado: posição aproximada.${semPonto.length ? h` Sem posição no mapa: ${junta(semPonto.map(i => linkL(i)))}.` : ""}</p>
       ${um ? secao("Passo a passo", cronologia(evs, um.id)) : ids.length ? h`<section class="portas">${[...grupos].sort().map(([n, l]) => h`<div><h3>${n}</h3><p>${junta(l.map(x => linkL(x.id)))}</p></div>`)}</section>` : vazio("Nenhum lugar com esses filtros.", "")}`)];
   },
-  lugar(id) {
+  lugar(id, P) {
     const g = R.get(id); if (!g) return;
     const aqui = D.places.filter(x => naRegiao(x.id, id)).map(x => x.id), evs = D.events.filter(e => [e.lugar, e.lugar_de, ...(e.rota || [])].some(x => aqui.includes(x))), docs = D.documents.filter(d => aqui.includes(d.lugar)), quem = t => [...new Set(evs.filter(e => t.includes(e.tipo) && aqui.includes(e.lugar)).flatMap(e => e.pessoas || []))];
-    const pt = ponto(id), todos = [...new Set(evs.flatMap(e => e.pessoas || []))], foto = docs.find(d => d.formato === "imagem" && tipografia(d) === "foto"), L = linhasDe(evs), nas = quem(["nascimento", "batismo"]);
+    const pt = ponto(id), todos = [...new Set(evs.flatMap(e => e.pessoas || []))], quando = +P.get("ano") || (evs[0] && ano(evs[0].data)), longe = d => d.data ? Math.abs(ano(d.data) - (quando || ano(d.data))) : 9999, fotos = soImagem(docs).filter(d => /foto/i.test(d.tipo || "")).sort((a, b) => longe(a) - longe(b)), L = linhasDe(evs), nas = quem(["nascimento", "batismo"]);
     const gente = (t, l) => l.length ? h`<div><h3>${t}</h3><ul class="nomes" style="columns:1">${pega(l).map(p => nomeSolto(p))}</ul></div>` : "";
     return [g.nome, folha(g.nome, h`${g.nome_atual && g.nome_atual !== g.nome ? `Hoje, ${g.nome_atual}. ` : ""}${junta([g.municipio !== g.nome && g.municipio, g.estado, g.pais].filter(Boolean).map(r => h`<a href="#/lugares?lugar=${encodeURIComponent("r:" + r)}">${r}</a>`))}`, h`
       <p class="acoes"><a class="botao" href="#/tempo?lugar=${id}">Ver no tempo</a><a class="botao" href="#/pessoas?lugar=${id}">Quem passou por aqui</a>${pt && !g.pais?.includes("inventad") ? h`<a class="botao" target="_blank" rel="noreferrer noopener" href="https://www.openstreetmap.org/?mlat=${pt.lat}&amp;mlon=${pt.lon}#map=11/${pt.lat}/${pt.lon}">Abrir no OpenStreetMap</a>` : ""}</p>
-      ${foto ? h`<figure style="margin:1.5rem 0"><a href="#/documento/${foto.id}"><img style="width:100%;max-height:60vh;object-fit:cover" src="${foto.url}" alt="${altDe(foto)}"></a><figcaption>${foto.titulo}${foto.ilustrativa ? ". Ilustração, não é foto real" : ""}</figcaption></figure>` : ""}
-      ${secao("O lugar naquele tempo", g.contexto && h`<p>${g.contexto}</p><div class="miudo">${fontesDe(g)}</div>`)}
+      ${disputa(g)}
+      ${fotos.length || g.contexto ? h`<section class="epoca">${galeria(fotos, { completa: true })}${g.contexto ? h`<div><h2>O lugar naquele tempo</h2><p>${g.contexto}</p><div class="miudo">${fontesDe(g)}</div></div>` : ""}</section>` : ""}
       ${secao("Como já se chamou", g.historico?.length && h`<ul class="assentos">${g.historico.map(x => h`<li><span class="ao-lado">${[x.de, x.ate].filter(Boolean).join(" a ")}</span><p>${x.nome}${x.pertencia_a ? `, pertencia a ${x.pertencia_a}` : ""}</p></li>`)}</ul>`)}
-      ${pt ? h`<section>${quadroMapa([id, ...L.flatMap(l => l.ids)], L, `Mapa de ${g.nome}`)}${legendaMapa(L)}</section>` : ""}
+      ${pt || comVersoes([id]).some(ponto) ? h`<section>${quadroMapa([id, ...L.flatMap(l => l.ids)], L, `Mapa de ${g.nome}`, evs)}${legendaMapa(L, [id])}</section>` : ""}
       ${secao("Gente daqui", todos.length > 0 && h`<div class="lado">${gente("Nasceram ou foram batizados", nas)}${gente("Casaram", quem(["casamento"]))}${gente("Morreram", quem(["obito"]))}${gente("Viveram ou passaram", todos.filter(x => !nas.includes(x)))}</div>`)}
       ${secao("O que aconteceu", cronologia(evs))}${secao("Papéis e fotografias", papeis(docs))}`)];
   },
@@ -390,7 +436,7 @@ const PAGINAS = {
     const d = R.get(id); if (!d) return;
     const f = R.get(d.fonte), es = D.evidence.filter(e => e.documento === id), evs = D.events.filter(e => pega(e.evidencias).some(x => x.documento === id));
     const tela = d.formato === "imagem" ? h`<div class="tela" tabindex="0" role="group" aria-label="Imagem do documento"><img src="${d.url}" alt="${altDe(d)}"></div><p class="acoes"><button type="button" data-lupa aria-pressed="false">Ampliar para ler</button><a class="botao" href="${d.url}" target="_blank">Abrir a imagem</a></p>` : d.formato === "pdf" ? h`<iframe src="${d.url}" title="${d.titulo}"></iframe><p><a href="${d.url}" target="_blank">Abrir o PDF</a></p>` : d.formato === "texto" ? h`<div class="tela"><p class="leitura" style="padding:1.2rem;border:0">${d.conteudo}</p></div>` : h`<p class="aviso">O navegador não mostra este formato. <a href="${d.url}">Abrir o arquivo</a> no programa do seu computador.</p>`;
-    return [d.titulo, folha(d.titulo, dataTxt(d.data) || "Sem data", h`<p>${d.ilustrativa ? h`<span class="selo falso">Ilustração, não é registro real</span>` : h`<span class="selo">${CLASSE[d.classe] || "Sem classificação"}</span>`}</p>
+    return [d.titulo, folha(d.titulo, dataTxt(d.data) || "Sem data", h`<p>${d.ilustrativa ? h`<span class="selo falso">${ILUSTRATIVA}</span>` : h`<span class="selo">${CLASSE[d.classe] || "Sem classificação"}</span>`}</p>
       ${d.classe === "captura_de_tela" ? h`<p class="aviso">Isto mostra o resultado de uma consulta. Não substitui o documento.</p>` : ""}
       <div class="exame"><div>${tela}</div><div>
         ${d.transcricao ? h`<h2>Transcrição</h2><p class="leitura">${d.transcricao}</p>` : ""}${d.ocr ? h`<h2>Leitura automática (OCR)</h2><p class="miudo">Feita por programa. Pode ter erro.</p><p class="leitura ocr">${d.ocr}</p>` : ""}${d.analise ? h`<h2>Análise</h2><p class="miudo">Interpretação de quem pesquisou, não é o documento.</p><p class="leitura">${d.analise}</p>` : ""}
@@ -400,9 +446,9 @@ const PAGINAS = {
   acontecimento(id) {
     const e = R.get(id); if (!e) return;
     const docs = pega(pega(e.evidencias).map(x => x.documento)), L = linhasDe([e]), ids = [e.lugar_de, ...(e.rota || []), e.lugar].filter(Boolean), y = ano(e.data), perto = D.events.filter(x => x.id !== id && Math.abs(ano(x.data) - y) <= 3);
-    return [e.descricao, folha(e.descricao, h`${data(e.data)}${e.lugar ? h`, ${linkL(e.lugar, e.lugar_nome)}` : ""}`, h`<p class="acoes">${nivel(e)}</p>${e.notas ? h`<p>${e.notas}</p>` : ""}
+    return [e.descricao, folha(e.descricao, h`${data(e.data)}${e.lugar ? h`, ${linkL(e.lugar, e.lugar_nome, e.data)}` : ""}`, h`<p class="acoes">${nivel(e)}</p>${e.notas ? h`<p>${e.notas}</p>` : ""}
       ${secao("Quem estava ali", e.pessoas?.length && h`<ul class="nomes">${pega(e.pessoas).map(p => nomeSolto(p))}</ul>`)}${secao("Como sabemos", pega(e.evidencias).map(prova))}${secao("Papéis", papeis([...new Set(docs)]))}
-      ${ids.some(ponto) ? h`<section>${quadroMapa(ids, L, "Onde foi")}${legendaMapa(L)}</section>` : ""}${secao("Por volta dessa época", cronologia(perto))}<p class="acoes"><a class="botao" href="#/tempo?ano=${y}">Ver ${y}</a><a class="botao" href="#/tempo?tipo=${e.tipo || "vida"}">Outros: ${TIPO[e.tipo || "vida"]}</a></p>`)];
+      ${comVersoes(ids).some(ponto) ? h`<section>${quadroMapa(ids, L, "Onde foi", [e])}${legendaMapa(L, ids)}</section>` : ""}${secao("Por volta dessa época", cronologia(perto))}<p class="acoes"><a class="botao" href="#/tempo?ano=${y}">Ver ${y}</a><a class="botao" href="#/tempo?tipo=${e.tipo || "vida"}">Outros: ${TIPO[e.tipo || "vida"]}</a></p>`)];
   },
   ramos(_, P) {
     const lado = k => { const [id, t] = (P.get(k) || (k === "a" && C.partida ? `${C.partida}:antepassados` : "")).split(":"), p = R.get(id); return p && RAMO[t] ? { p, t, ids: RAMO[t][1](id) } : null; }, a = lado("a"), b = lado("b");
@@ -421,13 +467,14 @@ const PAGINAS = {
     if (r && pag) return PAGINAS[pag](id, new URLSearchParams());
     if (r && id[0] === "E") return [r.afirmacao, folha("Prova", "", h`<section>${prova(r)}</section>${secao("Pessoas", pega(r.pessoas).length > 0 && h`<ul class="nomes">${pega(r.pessoas).map(p => nomeSolto(p))}</ul>`)}`)];
     if (r && id[0] === "F") return [r.titulo, folha(r.titulo, `Fonte ${r.natureza}`, h`<section><p>${fonteTxt(r)}</p></section>${secao("O que ela sustenta", D.evidence.filter(e => e.fonte === id).map(prova))}`)];
+    if (r && id[0] === "C") return [r.assunto, folha("O que não fecha", "", h`<section>${duvidas([r], [])}</section>`)];
     return r && [id, folha(r.assunto || r.pergunta || r.texto || r.o_que || r.objetivo || id, "", "")];
   },
 };
 const VOZ = { documentado: "● O documento diz", relato: "❝ A família conta", contexto: "Contexto da época. Não prova que a família participou", interpretacao: "∴ Interpretação de quem pesquisou", lacuna: "[...] O que não sabemos" };
 const historias = (l = D.narratives) => h`<ul class="historias">${l.map(x => h`<li><a href="#/historia/${x.id}/1">${x.titulo}</a>${x.subtitulo ? h`<br>${x.subtitulo}` : ""} <span class="miudo">${conta(x.etapas.length, "etapa", "etapas")}${x.situacao === "rascunho" ? ". Rascunho" : ""}</span></li>`)}</ul>`;
 const perguntas = q => { const l = q.filter(x => x.situacao !== "respondida"); return l.length > 0 && h`<ul>${l.map(x => h`<li>${x.pergunta}</li>`)}</ul>`; };
-const duvidas = (c, hs) => (c.length || hs.length) > 0 && h`<ul class="assentos">${c.map(x => h`<li><p><strong>${x.assunto}</strong> ${x.situacao === "resolvido" ? "(resolvido)" : ""}</p><p>${junta(x.versoes, "; ou ")}</p>${x.resolucao ? h`<p>${x.resolucao}</p>` : ""}</li>`)}${hs.map(x => h`<li><p><strong>Hipótese ${x.situacao}:</strong> ${x.texto}</p><p class="miudo">A favor: ${(x.a_favor || []).join("; ") || "nada anotado"}. Contra: ${(x.contra || []).join("; ") || "nada anotado"}. O que decide: ${x.teste}</p></li>`)}</ul>`;
+const duvidas = (c, hs) => (c.length || hs.length) > 0 && h`<ul class="assentos">${c.map(x => h`<li><p><strong>${x.assunto}</strong> ${x.situacao === "resolvido" ? "(resolvido)" : ""}</p>${versoesDe(x)}</li>`)}${hs.map(x => h`<li><p><strong>Hipótese ${x.situacao}:</strong> ${x.texto}</p><p class="miudo">A favor: ${(x.a_favor || []).join("; ") || "nada anotado"}. Contra: ${(x.contra || []).join("; ") || "nada anotado"}. O que decide: ${x.teste}</p></li>`)}</ul>`;
 
 // ---------- memória local: onde a pessoa parou ----------
 function leva(k, v) { const c = "atlas:" + C.titulo + ":" + k; try { if (v === undefined) return JSON.parse(localStorage.getItem(c)); v ? localStorage.setItem(c, JSON.stringify(v)) : localStorage.removeItem(c); } catch { return null; } }
@@ -446,7 +493,7 @@ function mostra() {
   if ($("#prova").open) $("#prova").close();
   $("#conteudo").innerHTML = corpo;
   for (const [i, a] of $$("#topo nav a").entries()) MENU[i][2].test(pag) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
-  $$(".mapa").forEach(ligaMapa); ligaArvore(true);
+  $$(".recorte").forEach(ligaRecorte); $$(".mapa").forEach(ligaMapa); ligaArvore(true);
   if (pag !== "historia" || n === "ler") { para(); document.body.classList.remove("telao"); if (document.fullscreenElement) document.exitFullscreen(); }
   if (!mesma) { if (anterior !== null) { scrollTo(0, 0); $("h1")?.focus({ preventScroll: true }); } } else if (ativo) $(`#conteudo [name="${CSS.escape(ativo)}"]`)?.focus();
   anterior = r;
@@ -477,6 +524,7 @@ addEventListener("click", e => {
   else if (d.abre) { const a = $(".arvore"), alvo = d.abre; aberto.set(alvo, b.getAttribute("aria-expanded") !== "true"); mostra(); $(`[data-abre="${alvo}"]`)?.focus({ preventScroll: true }); a.scrollLeft = 0; $(`[data-abre="${alvo}"]`)?.scrollIntoView({ block: "nearest", inline: "center" }); }
   else if (d.escala) { escala = Math.max(.4, Math.min(2, escala * d.escala)); ligaArvore(true); }
   else if ("lupa" in d) { const p = $(".tela").classList.toggle("perto"); b.setAttribute("aria-pressed", p); b.textContent = p ? "Reduzir" : "Ampliar para ler"; }
+  else if (d.passa) { const g = b.closest(".galeria"), f = $$("figure", g), n = (+g.dataset.galeria + +d.passa + f.length) % f.length; g.dataset.galeria = n; f.forEach((x, i) => { x.hidden = i !== n; }); $("[aria-live]", g).textContent = `${n + 1} de ${f.length}`; }
   else if ("imprime" in d) print();
   else if ("toca" in d) { tocando ? para() : agenda(); b.setAttribute("aria-pressed", !!tocando); b.textContent = tocando ? "Pausar" : "Avançar sozinho"; }
   else if ("telao" in d) { const liga = document.body.classList.toggle("telao"); (liga ? document.documentElement.requestFullscreen?.() : document.fullscreenElement && document.exitFullscreen())?.catch(() => {}); mostra(); }

@@ -2,7 +2,7 @@
 """Atlas Familiar: transforma o arquivo da família em páginas para explorar.
 
   atlas.py comecar ARQUIVO [--nome "Silva" --sobrenomes "Silva, Souza" --pessoa "..." --arvore a.ged --capa foto.jpg]
-  atlas.py gerar ARQUIVO [--para pesquisador|familia|publico] [--unico] [--saida PASTA]
+  atlas.py gerar ARQUIVO [--para pesquisador|familia|publico] [--unico | --leve] [--saida PASTA]
   atlas.py readme ARQUIVO                       refaz a porta de entrada do arquivo
   atlas.py sugerir ARQUIVO [--gravar CHAVE]     histórias que os registros já sustentam
   atlas.py etapas ARQUIVO N0001 [--ordem 2,1,3] [--aprovar todas|1,2] [--etapa 2 --titulo "..." --texto "..."]
@@ -41,7 +41,8 @@ PERIODOS = [
     {"nome": "Nova República", "de": 1985, "ate": 2100},
 ]
 CONFIG = {"titulo": str, "subtitulo": str, "apresentacao": str, "origem": str, "sobrenomes": list, "partida": str, "capa": str, "cores": dict, "periodos": list}
-IMAGENS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"}
+IMAGENS = ga.IMAGENS
+PESADO = 10_000_000  # bytes. Acima disso, celular simples demora ou desiste
 EM_TEXTO = {".txt", ".md", ".csv", ".json", ".xml", ".html", ".htm", ".svg", ".ged", ".gedcom"}
 FIRME = {"fato_documentado", "relato_familiar", "evidencia_indireta", "inferencia"}
 
@@ -163,6 +164,10 @@ def recortar(dados, para):
                 saida[t].append(r)
             elif cabe(r, t) or t == "documents":
                 fora.append(f"{t}/{r['id']}")
+    # o recorte abre a página inteira: se outro registro da mesma página é reservado, ela não sai
+    guardadas = {r["sha256"]: r["id"] for r in dados["documents"] if r not in saida["documents"]}
+    fora += [f"documents/{r['id']} (a página também mostra {guardadas[r['sha256']]}, reservado)" for r in saida["documents"] if r["sha256"] in guardadas]
+    saida["documents"] = [r for r in saida["documents"] if r["sha256"] not in guardadas]
     for t, regs in saida.items():
         saida[t] = [{k: v for k, v in r.items() if k not in INTERNOS} for r in regs]
     ids = {t: {r["id"] for r in regs} for t, regs in saida.items()}
@@ -198,9 +203,8 @@ def preparar_lugares(d):
     for t in ("events", "documents"):
         for r in d[t]:
             troca(r)
-    for h in d["narratives"]:
-        for x in h["etapas"]:
-            troca(x)
+    for x in [x for h in d["narratives"] for x in h["etapas"]] + [x for c in d["conflicts"] for x in c.get("detalhes", [])]:
+        troca(x)
     for p in d["people"]:
         for campo in ("nascimento", "morte"):
             if campo in p:
@@ -323,9 +327,42 @@ def dados_uri(p):
     return f"data:{mimetypes.guess_type(p.name)[0] or 'application/octet-stream'};base64,{base64.b64encode(p.read_bytes()).decode()}"
 
 
-def levar_arquivos(arq, d, originais, saida, para, unico):
+def reduzir(lados):
+    """{arquivo: maior lado} vira {arquivo: imagem menor}. O original só é lido. Quem reduz é o navegador do Playwright."""
+    try:
+        from playwright.sync_api import Error, sync_playwright
+    except ImportError:
+        raise SystemExit("A versão leve precisa do Playwright: pip install playwright && playwright install chromium")
+    menores = {}
+    with sync_playwright() as pw:
+        nav = pw.chromium.launch()
+        pagina = nav.new_page()
+        for p, lado in lados.items():
+            uri = dados_uri(p)
+            try:
+                novo = pagina.evaluate("""async ([uri, lado]) => {
+                    const i = await createImageBitmap(await (await fetch(uri)).blob()), k = Math.min(1, lado / Math.max(i.width, i.height));
+                    const c = Object.assign(document.createElement("canvas"), { width: Math.round(i.width * k), height: Math.round(i.height * k) }), t = c.getContext("2d");
+                    t.fillStyle = "#fff"; t.fillRect(0, 0, c.width, c.height); t.drawImage(i, 0, 0, c.width, c.height);
+                    return c.toDataURL("image/jpeg", .8); }""", [uri, lado])
+            except Error:  # imagem que o navegador não abre vai como está
+                continue
+            if len(novo) < len(uri):
+                menores[p] = novo
+        nav.close()
+    return menores
+
+
+def levar_arquivos(arq, d, originais, saida, para, unico, leve=False):
     """Pesquisador vê o original no lugar. Para os outros vai uma cópia, com nome neutro."""
-    avisos, ficam = [], []
+    avisos, ficam, menores, dentro = [], [], {}, {}
+    if leve:
+        lados = {}
+        for doc in d["documents"]:
+            p, r = Path(arq) / originais[doc["id"]]["arquivo"], doc.get("recorte")
+            if p.suffix.lower() in IMAGENS - {".svg", ".gif"}:  # o recorte precisa continuar legível: a página dele encolhe menos
+                lados[p] = max(lados.get(p, 0), 1600 / max(r["direita"] - r["esquerda"], r["base"] - r["topo"]) if r else 1600)
+        menores = reduzir(lados) if lados else {}
     for doc in d["documents"]:
         p = Path(arq) / originais[doc["id"]]["arquivo"]
         ext = p.suffix.lower()
@@ -337,8 +374,11 @@ def levar_arquivos(arq, d, originais, saida, para, unico):
         doc["formato"] = "imagem" if ext in IMAGENS else "pdf" if ext == ".pdf" else "texto" if ext in {".txt", ".md"} else "outro"
         if doc["formato"] == "texto":
             doc["conteudo"] = texto_do_arquivo(p)[:20000]
-        if unico:
-            doc["url"] = dados_uri(p)
+        if unico and p in dentro:  # dois recortes da mesma página: a imagem entra uma vez só
+            doc["url_de"] = dentro[p]
+        elif unico:
+            dentro[p] = doc["id"]
+            doc["url"] = menores.get(p) or dados_uri(p)
         elif para == "pesquisador":
             doc["url"] = quote(Path(os.path.relpath(p.resolve(), saida)).as_posix())
         else:
@@ -389,7 +429,8 @@ def montar(arq, para):
     return {"config": conf, "para": para, "gerado_em": datetime.date.today().isoformat(), **d}, dados, fora + bios_fora
 
 
-def gerar(arq, para="pesquisador", saida=None, unico=False):
+def gerar(arq, para="pesquisador", saida=None, unico=False, leve=False):
+    unico = unico or leve
     arq = Path(arq).resolve()
     padrao = arq / "atlas" / para
     saida = Path(saida).resolve() if saida else padrao
@@ -402,7 +443,7 @@ def gerar(arq, para="pesquisador", saida=None, unico=False):
         shutil.rmtree(saida / "midia", ignore_errors=True)
     saida.mkdir(parents=True, exist_ok=True)
     (saida / ".atlas-familiar").touch()
-    avisos = levar_arquivos(arq, d, {x["id"]: x for x in dados["documents"]}, saida, para, unico)
+    avisos = levar_arquivos(arq, d, {x["id"]: x for x in dados["documents"]}, saida, para, unico, leve)
     css = (MOLDE / "atlas.css").read_text("utf-8")
     css = re.sub(r"url\((fontes/[\w-]+\.woff2)\)", lambda m: f"url({dados_uri(MOLDE / m[1])})", css)
     c = d["config"]["cores"]
@@ -412,6 +453,10 @@ def gerar(arq, para="pesquisador", saida=None, unico=False):
               "mundo": (MOLDE / "mundo.json").read_text("utf-8"), "dados": seguro(json.dumps(d, ensure_ascii=False))}
     pagina = re.sub(r"\{\{(\w+)\}\}", lambda m: partes[m[1]], (MOLDE / "molde.html").read_text("utf-8"))
     (saida / "index.html").write_text(pagina, "utf-8")
+    peso = (saida / "index.html").stat().st_size
+    if unico and peso > PESADO:
+        maiores = sorted((x for x in d["documents"] if x.get("url")), key=lambda x: -len(x["url"]))[:3]
+        avisos.append(f"O arquivo tem {peso / 1e6:.0f} MB, pesado para celular. Os maiores: {', '.join(x['id'] for x in maiores)}. " + ("Deixe algum deles fora desta versão, ou mande a pasta." if leve else "Use --leve para reduzir as imagens; os originais não mudam."))
     return saida / "index.html", fora, avisos
 
 
@@ -583,6 +628,7 @@ def rascunho(dados, chave):
         raise SystemExit("Não há essa sugestão. Rode atlas.py sugerir e copie a chave.")
     titulo, evs = todas[chave]
     prova = {e["id"]: e for e in dados["evidence"]}
+    papel = {x["id"]: x for x in dados["documents"]}
     relato = {f["id"] for f in dados["sources"] if f.get("tipo") == "entrevista"}
     etapas, ultimo = [], None
     for e in evs:
@@ -598,7 +644,10 @@ def rascunho(dados, chave):
         x = {"titulo": e["descricao"], "voz": "relato" if all(p.get("fonte") in relato for p in provas) else "documentado", "aprovada": False,
              "texto": f"{data_br(e['data'])}. {e['descricao']}." + (f" O registro diz: “{dito}”." if dito else ""),
              "pessoas": e["pessoas"], "acontecimentos": [e["id"]], "evidencias": e["evidencias"]}
-        docs = sorted({p["documento"] for p in provas if p.get("documento")})
+        docs = {p["documento"] for p in provas if p.get("documento")}
+        # papel da mesma fonte e da mesma gente também entra, mesmo que a evidência não o aponte; tela de busca, não
+        docs |= {i for i, x in papel.items() if x.get("fonte") in {p.get("fonte") for p in provas} - {None} and set(x.get("pessoas", [])) & set(e["pessoas"]) and x.get("classe") != "captura_de_tela"}
+        docs = sorted(docs, key=lambda i: ("recorte" not in papel[i], Path(papel[i]["arquivo"]).suffix.lower() not in IMAGENS, i))
         x.update({k: v for k, v in (("lugar", e.get("lugar")), ("documentos", docs)) if v})
         etapas.append(x)
     return {"titulo": titulo, "situacao": "rascunho", "etapas": etapas}
@@ -667,6 +716,7 @@ def main(argv=None):
     cmd["gerar"].add_argument("--para", choices=ALCANCE, default="pesquisador")
     cmd["gerar"].add_argument("--saida")
     cmd["gerar"].add_argument("--unico", action="store_true", help="tudo num arquivo só, imagens inclusive")
+    cmd["gerar"].add_argument("--leve", action="store_true", help="arquivo único com imagens reduzidas, para celular (precisa do Playwright)")
     cmd["sugerir"].add_argument("--gravar", metavar="CHAVE")
     for n in ("etapas", "aprovar"):
         cmd[n].add_argument("numero")
@@ -685,7 +735,7 @@ def main(argv=None):
         if op["pessoa"]:
             print("A pessoa de partida entrou como viva, por proteção. Se já morreu, mude 'vivo' para false em people/people.jsonl.")
     elif a.cmd == "gerar":
-        pagina, fora, avisos = gerar(a.arquivo, a.para, a.saida, a.unico)
+        pagina, fora, avisos = gerar(a.arquivo, a.para, a.saida, a.unico, a.leve)
         print(pagina)
         if fora:
             print(f"Ficaram de fora desta versão ({len(fora)}): {', '.join(fora)}")

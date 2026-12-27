@@ -7,6 +7,14 @@
 - Identidade visual, README novo e versão em inglês.
 - Família inventada maior, com seis gerações.
 - `ga.py validar` avisa quando as `palavras_exatas` de uma evidência não estão na transcrição do documento.
+- Índice `arvore.md`, com a árvore em Mermaid.
+- Atlas: recorte de jornal com borda rasgada ou de tesoura, foto do lugar mais próxima da data, lugar possível ou contestado com as versões lado a lado, imagem inteira e galeria nas etapas.
+- Atlas no celular: aviso de como abrir quando a página não roda, aviso de arquivo pesado e `--leve`, com imagens reduzidas.
+- `atlas.py sugerir` traz também os papéis da mesma fonte e da mesma gente.
+- Página com um recorte reservado não sai por causa de outro recorte dela.
+- Exemplo sem desenhos: fotos feitas com inteligência artificial e papéis com letra de escrivão, todos identificados.
+- README novo, com uma história inventada do começo ao fim.
+- `ga.py privacidade` acha cópia idêntica de documento da família, mesmo renomeada.
 - Marcas de transcrição, regra para foto restaurada, teste da busca negativa e do melhor outro candidato.
 
 ## 0.1.0, 27/12/2026

@@ -2,6 +2,11 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>
+// Sem isto rodar, ou se a página quebrar antes de aparecer, o aviso #sem-script continua à vista.
+document.documentElement.className = "js";
+onerror = function () { if (!document.querySelector("#conteudo > *")) document.documentElement.className = ""; };
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; frame-src 'self' file: data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
@@ -10,9 +15,21 @@
 <style>{{css}}</style>
 </head>
 <body>
+<section id="sem-script">
+<h1>{{titulo}}</h1>
+<p><strong>O Atlas está inteiro neste arquivo, mas este visualizador não consegue mostrá-lo.</strong></p>
+<p>A prévia do celular, do e-mail ou do mensageiro costuma abrir a página sem JavaScript, e o Atlas precisa dele.</p>
+<h2>Como abrir</h2>
+<ol>
+<li>Salve o arquivo no aparelho.</li>
+<li>No Android, toque no arquivo, escolha <strong>Abrir com</strong> e depois um navegador, como o Chrome ou o Firefox.</li>
+<li>No iPhone e no iPad, o app Arquivos só mostra a prévia. Use <strong>Compartilhar</strong> e escolha um navegador que abra arquivos, se houver um instalado.</li>
+<li>Não deu certo? No computador, dois cliques bastam. Não precisa de internet.</li>
+</ol>
+</section>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 <header id="topo"></header>
-<main id="conteudo" tabindex="-1"><noscript>O Atlas precisa de JavaScript para abrir. Os mesmos dados estão em texto, na pasta indexes.</noscript></main>
+<main id="conteudo" tabindex="-1"></main>
 <footer id="rodape"></footer>
 <dialog id="prova" aria-labelledby="prova-titulo"></dialog>
 <script type="application/json" id="mundo">{{mundo}}</script>

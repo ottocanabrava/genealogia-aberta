@@ -262,6 +262,18 @@ class Caso(unittest.TestCase):
         self.assertEqual(ga.privacidade(repo, self.arq), ["histórico:a.md: dado do arquivo privado (P0001)"])
         (repo / "b.md").write_text("CPF 123.456.789" + "-09", "utf-8")
         self.assertIn("b.md: CPF", ga.privacidade(repo))
+        # imagem só passa se o conteúdo exato estiver registrado no exemplo; cópia renomeada do arquivo privado nunca passa
+        foto, lista = repo / "tests/example-archive/foto.jpg", repo / "tests/example-archive/documents/documents.jsonl"
+        lista.parent.mkdir(parents=True)
+        foto.write_bytes(b"imagem inventada")
+        self.assertTrue([x for x in ga.privacidade(repo) if "foto.jpg" in x])
+        lista.write_text(json.dumps({"sha256": ga.sha(foto)}), "utf-8")
+        self.assertFalse([x for x in ga.privacidade(repo) if "foto.jpg" in x])
+        foto.write_bytes(b"outra")
+        self.assertTrue([x for x in ga.privacidade(repo) if "foto.jpg" in x])
+        doc = ga.ler(self.arq)[0]["documents"][0]
+        foto.write_bytes((self.arq / doc["arquivo"]).read_bytes())
+        self.assertTrue([x for x in ga.privacidade(repo, self.arq) if "foto.jpg: cópia de um documento" in x])
 
     def test_grafia_tentada_em_outra_busca_nao_volta_para_a_fila(self):
         self.d["people"][0]["variantes"].append("Tereza Jatobá")

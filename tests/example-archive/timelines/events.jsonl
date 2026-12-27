@@ -11,3 +11,4 @@
 {"id": "T0011", "data": "1888-05-13", "descricao": "a Lei Áurea extingue a escravidão no Brasil", "tipo": "contexto", "nivel": "fato_documentado", "acesso": "publico", "fontes": ["F0008"]}
 {"id": "T0012", "data": "1889-11-15", "descricao": "o Decreto nº 1 institui a República", "tipo": "contexto", "nivel": "fato_documentado", "acesso": "publico", "fontes": ["F0009"]}
 {"id": "T0013", "data": "1932-02-24", "descricao": "o Código Eleitoral garante o voto às mulheres", "tipo": "contexto", "nivel": "fato_documentado", "acesso": "publico", "fontes": ["F0010"]}
+{"id": "T0014", "data": "1908-07-14", "descricao": "Bento busca gente do naufrágio do Quimera", "lugar": "Naufrágio do Quimera", "pessoas": ["P0002"], "tipo": "vida", "nivel": "fato_documentado", "evidencias": ["E0015", "E0014"], "acesso": "publico"}

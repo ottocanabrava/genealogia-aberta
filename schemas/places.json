@@ -99,6 +99,18 @@
         "familia",
         "publico"
       ]
+    },
+    "certeza": {
+      "type": "string",
+      "description": "Só quando a posição é duvidosa: possivel (alguém supõe) ou contestado (as fontes discordam).",
+      "enum": [
+        "possivel",
+        "contestado"
+      ]
+    },
+    "conflito": {
+      "type": "string",
+      "x-ref": "conflicts"
     }
   }
 }

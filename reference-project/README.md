@@ -2,6 +2,8 @@
 
 A base deste projeto é a experiência do autor, que pesquisa a própria família há alguns anos. Para organizar e publicar, ele estudou o [Genealogia Brasil](https://github.com/jotage0410/genealogia-brasil), de jotage0410 e colaboradores, licença MIT ([cópia da licença](LICENSE-genealogia-brasil)). Versão estudada: commit `2ed477a`.
 
+A família inventada que mostra o Atlas, com jornal, foto de época e naufrágio em disputa, fica em [tests/example-archive](../tests/example-archive/README.md).
+
 ## O que veio de lá
 | Parte | Uso aqui |
 |---|---|

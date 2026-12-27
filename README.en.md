@@ -6,6 +6,10 @@
 
 [Português](README.md)
 
+**The tree is only the beginning. Behind each name there may be a town, a record, a journey and a story nobody tells anymore.**
+
+<img src="docs/imagens/mesa.jpg" alt="Desk with a notebook, magnifying glass, key and old letters. A handwritten note reads: Rita, 1895. Who were her parents? Where did they come from?" width="100%">
+
 It was built in Brazil, for Brazilian records, and the guides are in Portuguese. The method, the data format and the tools work for any family.
 
 ## Three ideas
@@ -14,9 +18,9 @@ It was built in Brazil, for Brazilian records, and the guides are in Portuguese.
 3. **Your family does not live here.** The method is public. The archive is yours, in a separate folder.
 
 ## The Family Atlas
-<img src="docs/imagens/atlas-historia.png" alt="A guided story step, with the baptism record and a map beside the text. Fictional family." width="100%">
+<img src="docs/imagens/atlas-historia.jpg" alt="A guided story step, with the baptism record and a map beside the text. Fictional family." width="100%">
 
-Your archive becomes something people can explore: a tree that opens one branch at a time, maps, a timeline, documents and guided stories. Every statement links to its evidence. It is a plain HTML page: no server, no internet, no install beyond Python 3.9. The interface is in Portuguese.
+Your archive becomes something people can explore: a tree that opens one branch at a time, maps, a timeline, documents and guided stories. Every statement links to its evidence, and conflicting versions stay side by side. It is a plain HTML page: no server, no internet, no install beyond Python 3.9. The interface is in Portuguese.
 
 Try it with the fictional family:
 ```
@@ -39,4 +43,4 @@ python3 scripts/atlas.py comecar ../private-family-archive
 Nothing is published by these tools. Living people are stored by name and family links only. The Atlas has three editions: researcher, family and public. Living people never appear in the public one. Known limits are [listed](docs/limitacoes.md).
 
 ## Credits
-Some helper scripts and part of the catalog come from [Genealogia Brasil](https://github.com/jotage0410/genealogia-brasil). Details in [reference-project](reference-project/README.md). [MIT](LICENSE) license. Some method ideas were inspired by Steve Little's [Open-Genealogy](https://github.com/DigitalArchivst/Open-Genealogy); no text was copied.
+Some helper scripts and part of the catalog come from [Genealogia Brasil](https://github.com/jotage0410/genealogia-brasil). Details in [reference-project](reference-project/README.md). [MIT](LICENSE) license. Some method ideas were inspired by Steve Little's [Open-Genealogy](https://github.com/DigitalArchivst/Open-Genealogy); no text was copied. The example photos were made with AI and show no real person or place.

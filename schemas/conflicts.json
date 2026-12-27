@@ -56,6 +56,33 @@
         "familia",
         "publico"
       ]
+    },
+    "detalhes": {
+      "type": "array",
+      "description": "Um item por versão, na mesma ordem de versoes: de onde ela vem e que lugar aponta.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "fontes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "x-ref": "sources"
+            }
+          },
+          "evidencias": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "x-ref": "evidence"
+            }
+          },
+          "lugar": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }

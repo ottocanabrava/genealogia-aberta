@@ -108,6 +108,46 @@
     },
     "ilustrativa": {
       "type": "boolean"
+    },
+    "recorte": {
+      "type": "object",
+      "description": "Pedaço da página mostrado como recorte. Medidas de 0 a 1, a partir do canto de cima, à esquerda.",
+      "required": [
+        "esquerda",
+        "topo",
+        "direita",
+        "base",
+        "borda",
+        "alt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "esquerda": {
+          "type": "number"
+        },
+        "topo": {
+          "type": "number"
+        },
+        "direita": {
+          "type": "number"
+        },
+        "base": {
+          "type": "number"
+        },
+        "borda": {
+          "type": "string",
+          "enum": [
+            "rasgada",
+            "tesoura"
+          ]
+        },
+        "alt": {
+          "type": "string"
+        },
+        "envelhecido": {
+          "type": "boolean"
+        }
+      }
     }
   }
 }
