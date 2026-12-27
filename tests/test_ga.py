@@ -217,6 +217,10 @@ class Caso(unittest.TestCase):
 
     def test_indices_e_backup(self):
         self.valida()
+        for pasta in ("indexes", "backups"):  # arquivo antigo ou clonado pode não ter as pastas
+            for p in (self.arq / pasta).iterdir():
+                p.unlink()
+            (self.arq / pasta).rmdir()
         ga.indices(self.arq)
         self.assertIn("Rita Jatobá Curió", (self.arq / "indexes/pessoas.md").read_text("utf-8"))
         import tarfile

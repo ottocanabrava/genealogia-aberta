@@ -425,6 +425,8 @@ def indices(arq):
     quem = lambda i: gente[i]["nome"]
     aviso = "Feito por ga.py indices. Não edite à mão.\n\n"
 
+    (arq / "indexes").mkdir(exist_ok=True)
+
     def grava(nome, titulo, linhas):
         (arq / "indexes" / f"{nome}.md").write_text(f"# {titulo}\n\n{aviso}" + "\n".join(linhas) + "\n", "utf-8")
 
@@ -465,6 +467,7 @@ def indices(arq):
 def backup(arq):
     arq = Path(arq).resolve()
     destino = arq / "backups" / f"{arq.name}-{datetime.datetime.now():%Y%m%d-%H%M%S}.tar.gz"
+    destino.parent.mkdir(exist_ok=True)  # o Git não guarda pasta vazia
     fora = {"backups", ".git", "atlas"}  # o atlas se refaz a qualquer hora
     with tarfile.open(destino, "x:gz") as t:
         t.add(arq, arq.name, filter=lambda i: None if len(Path(i.name).parts) > 1 and Path(i.name).parts[1] in fora else i)
