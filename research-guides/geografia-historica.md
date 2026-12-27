@@ -9,6 +9,7 @@ O papel está no lugar que mandava **naquele ano**, não no de hoje.
 4. Que cartório e que cúria ficaram com os livros antigos.
 
 ## Como fazer
+- O órgão também muda de nome. Os censos de 1872 a 1920 são da **Diretoria Geral de Estatística**, não do IBGE, que só veio nos anos 1930.
 - Leia o histórico do município no IBGE e confira a lei citada.
 - Compare um mapa da época com o de hoje. Fazenda, rio e serra mudam menos que nome de vila.
 - Uma família na divisa registra nos dois lados. Procure nas paróquias vizinhas até um dia de viagem.

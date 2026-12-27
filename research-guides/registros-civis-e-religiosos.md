@@ -16,7 +16,11 @@
 - Cartório extinto deixa o acervo com outro. A Justiça Aberta diz qual.
 
 ## Como pedir
-Peça **certidão de inteiro teor**. A segunda via comum resume. Pergunte preço e prazo. Registro recente de outra pessoa pode exigir justificativa.
+Peça **certidão de inteiro teor**. A segunda via comum resume. Pergunte preço e prazo.
+
+Em cidade pequena, **ligue ou escreva** para o cartório e para a paróquia antes de desistir. Muita gente ajuda. Leve nome, grafias, ano provável e nome dos pais, e pergunte também com quem ficaram os livros antigos. Anote a conversa como busca: dia, com que cartório falou e o que disseram, mesmo que não achem nada.
+
+ Registro recente de outra pessoa pode exigir justificativa.
 
 ## O que engana
 - O dia do registro pode não ser o do nascimento. Houve muito registro tardio, com data arrumada.

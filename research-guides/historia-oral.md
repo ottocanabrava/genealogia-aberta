@@ -19,6 +19,12 @@ Comece pela pessoa mais velha. O papel espera; ela, não.
 4. Cada frase útil vira evidência com informação `primaria` (viu) ou `secundaria` (ouviu).
 5. Compare com os papéis. Diferença vira contradição registrada, não correção na pessoa.
 
+## Família que não conta histórias
+Nem toda família tem esse costume. Comece pelos papéis e **leve de volta o que achou**: um capítulo curto, uma foto, um registro. Quem lê lembra: "bem que falavam disso".
+- Mostre primeiro o que está provado. Diga o que é dúvida.
+- Anote a lembrança **depois** da leitura como tal: ela pode ter sido puxada pelo texto. Pergunte o que a pessoa já sabia antes.
+- História que se sabia por cima vira pista, com fontes para testar.
+
 ## Cuidado
 Adoção, violência, doença, dívida: a pessoa decide o que se guarda e o que se publica. Relato sobre parente vivo não sai do arquivo sem o sim dele. Cartas e diários seguem a mesma regra.
 
