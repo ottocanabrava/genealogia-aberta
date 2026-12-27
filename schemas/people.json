@@ -89,6 +89,14 @@
       "items": {
         "type": "string"
       }
+    },
+    "acesso": {
+      "type": "string",
+      "enum": [
+        "pesquisador",
+        "familia",
+        "publico"
+      ]
     }
   }
 }

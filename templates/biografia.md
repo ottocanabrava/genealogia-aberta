@@ -1,6 +1,6 @@
 # Nome da pessoa
 
-> Situação: esboço | em revisão | revisado. Revisado por, em.
+> Situação: rascunho | revisado | lido | pronto. Pessoas: P0000. Acesso: familia. Revisado por, em.
 
 **Em uma frase:** quem foi, onde e quando.
 

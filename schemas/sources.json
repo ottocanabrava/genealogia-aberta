@@ -52,6 +52,14 @@
         "type": "string",
         "x-ref": "people"
       }
+    },
+    "acesso": {
+      "type": "string",
+      "enum": [
+        "pesquisador",
+        "familia",
+        "publico"
+      ]
     }
   }
 }

@@ -1,1 +1,2 @@
-{"id": "Q0001", "pergunta": "Quem eram os pais de Teresa?", "pessoas": ["P0001"], "quem": "pesquisa", "caminho": "casamento, perto de 1890", "prioridade": "alta", "situacao": "aberta"}
+{"id": "Q0001", "pergunta": "Quem eram os pais de Simão?", "pessoas": ["P0006"], "quem": "pesquisa", "caminho": "batismo na Aldeia do Cedro Torto, perto de 1842", "prioridade": "alta", "situacao": "aberta", "acesso": "publico"}
+{"id": "Q0002", "pergunta": "Onde está o batismo de Teresa?", "pessoas": ["P0001"], "quem": "pesquisa", "caminho": "livros de 1869 a 1872 em Vila Inventada", "prioridade": "media", "situacao": "aberta", "acesso": "publico"}

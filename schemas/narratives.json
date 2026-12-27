@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "narratives",
+  "description": "História em etapas. Só sai do rascunho com o sim da pessoa.",
+  "x-prefixo": "N",
+  "type": "object",
+  "required": [
+    "id",
+    "titulo",
+    "situacao",
+    "etapas"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^N\\d{4,}$"
+    },
+    "titulo": {
+      "type": "string"
+    },
+    "subtitulo": {
+      "type": "string"
+    },
+    "situacao": {
+      "type": "string",
+      "enum": [
+        "rascunho",
+        "aprovada"
+      ]
+    },
+    "capa": {
+      "type": "string",
+      "x-ref": "documents"
+    },
+    "acesso": {
+      "type": "string",
+      "enum": [
+        "pesquisador",
+        "familia",
+        "publico"
+      ]
+    },
+    "etapas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "titulo",
+          "texto",
+          "voz",
+          "aprovada"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "titulo": {
+            "type": "string"
+          },
+          "texto": {
+            "type": "string"
+          },
+          "voz": {
+            "type": "string",
+            "enum": [
+              "documentado",
+              "relato",
+              "contexto",
+              "interpretacao",
+              "lacuna"
+            ]
+          },
+          "aprovada": {
+            "type": "boolean"
+          },
+          "lugar": {
+            "type": "string"
+          },
+          "pessoas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "x-ref": "people"
+            }
+          },
+          "acontecimentos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "x-ref": "events"
+            }
+          },
+          "documentos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "x-ref": "documents"
+            }
+          },
+          "evidencias": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "x-ref": "evidence"
+            }
+          },
+          "fontes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "x-ref": "sources"
+            }
+          }
+        }
+      }
+    }
+  }
+}

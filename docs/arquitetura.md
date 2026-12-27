@@ -20,7 +20,8 @@ Texto simples: um registro por linha, em JSON, conferido por [esquemas](../schem
 | F | fonte usada | Q | pergunta |
 | D | documento | L | pista de história |
 | E | evidência | T | acontecimento |
-| S | busca | PUB | fonte do catálogo público |
+| S | busca | G | lugar |
+| N | história em etapas | PUB | fonte do catálogo público |
 
 A corrente é: documento ou fonte → evidência → relação. `ga.py validar` recusa fato sem evidência e evidência sem fonte.
 
@@ -28,6 +29,7 @@ A corrente é: documento ou fonte → evidência → relação. `ga.py validar` 
 | Programa | Faz | Precisa |
 |---|---|---|
 | `ga.py` | arquivo da família: criar, registrar, conferir, índices, cópia, privacidade | Python 3.9 |
+| `atlas.py` | [Atlas](atlas.md): página da família, entrada, histórias | Python 3.9 e um navegador |
 | `fontes.py` | catálogo e cartórios | Python 3.9 |
 | `navegador.py` | automação, opcional | Playwright |
 | `grafias.py`, `buscar_texto.py`, `pdf_texto.py`, `processo.py`, `matricula.py`, `indice_apeb.py` | apoio, vindos do [projeto de referência](../reference-project/README.md) | Python 3.9; o PDF pede `pdftotext` |

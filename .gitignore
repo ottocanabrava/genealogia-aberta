@@ -8,3 +8,5 @@ private-family-archive/
 perfis/
 .auth/
 test-results/
+# o Atlas da demonstração se refaz com atlas.py gerar
+tests/example-archive/atlas/

@@ -15,6 +15,7 @@ Framework público. Responda em português, curto e claro.
 | Revisar a árvore | [auditar](skills/auditar/SKILL.md) |
 | Buscas repetidas num site | [automacao](skills/automacao/SKILL.md) |
 | Escrever histórias | [livro](skills/livro/SKILL.md) |
+| Ver, apresentar, mandar para a família | [atlas](skills/atlas/SKILL.md) |
 
 ## Regras que não se negociam
 - Hipótese não é fato. Sobrenome, lugar ou época iguais não provam parentesco.

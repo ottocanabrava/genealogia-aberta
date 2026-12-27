@@ -7,7 +7,7 @@ O arquivo da família fica **fora** deste repositório.
 
 | Pedido | Comando ou texto |
 |---|---|
-| Começar | `python3 scripts/ga.py iniciar ../private-family-archive` |
+| Começar | `python3 scripts/atlas.py comecar ../private-family-archive` |
 | Trazer acervo antigo | [migracao.md](../../workflows/migracao.md) |
 | Guardar um registro | `python3 scripts/ga.py registrar ARQUIVO people < ficha.json` |
 | Conferir | `python3 scripts/ga.py validar ARQUIVO` |

@@ -48,6 +48,14 @@
         "type": "string",
         "x-ref": "evidence"
       }
+    },
+    "acesso": {
+      "type": "string",
+      "enum": [
+        "pesquisador",
+        "familia",
+        "publico"
+      ]
     }
   }
 }

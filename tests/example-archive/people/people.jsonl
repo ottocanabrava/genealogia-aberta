@@ -1,5 +1,12 @@
-{"id": "P0001", "nome": "Teresa Melo Jatobá", "vivo": false, "nascimento": {"data": "1870", "lugar": "Vila Inventada"}, "morte": {"data": "1940-05-02", "lugar": "Vila Inventada"}, "variantes": ["Thereza Mello Jatobá"], "sexo": "F"}
-{"id": "P0002", "nome": "Bento Curió Embuia", "vivo": false, "nascimento": {"data": "~1865"}, "morte": {"data": "1931", "lugar": "Porto Fictício"}, "sexo": "M", "profissoes": ["barqueiro"]}
-{"id": "P0003", "nome": "Rita Jatobá Curió", "vivo": false, "nascimento": {"data": "1895-03-10", "lugar": "Vila Inventada"}, "sexo": "F"}
-{"id": "P0004", "nome": "Bento Curió Embuia", "vivo": false, "nascimento": {"data": "1901", "lugar": "Porto Fictício"}, "sexo": "M", "notas": ["Homônimo de P0002: 36 anos mais novo e filho de outra mãe. Não unir."]}
+{"id": "P0001", "nome": "Teresa Melo Jatobá", "vivo": false, "sexo": "F", "nascimento": {"data": "1870", "lugar": "Vila Inventada"}, "morte": {"data": "1940-05-02", "lugar": "Porto Fictício"}, "variantes": ["Thereza Mello Jatobá"], "acesso": "publico"}
+{"id": "P0002", "nome": "Bento Curió Embuia", "vivo": false, "sexo": "M", "nascimento": {"data": "~1865"}, "morte": {"data": "1931-10-09", "lugar": "Porto Fictício"}, "profissoes": ["barqueiro"], "acesso": "publico"}
+{"id": "P0003", "nome": "Rita Jatobá Curió", "vivo": false, "sexo": "F", "nascimento": {"data": "1895-03-02", "lugar": "Vila Inventada"}, "morte": {"data": "1978", "lugar": "Porto Fictício"}, "acesso": "publico"}
+{"id": "P0004", "nome": "Bento Curió Embuia", "vivo": false, "sexo": "M", "nascimento": {"data": "1901", "lugar": "Porto Fictício"}, "morte": {"data": "1960"}, "notas": ["Homônimo de P0002: 36 anos mais novo. Não unir."]}
 {"id": "P0005", "nome": "Neto Jatobá Curió", "vivo": true}
+{"id": "P0006", "nome": "Simão Jatobá", "vivo": false, "sexo": "M", "nascimento": {"data": "~1842", "lugar": "Aldeia do Cedro Torto"}, "morte": {"data": "1899", "lugar": "Vila Inventada"}, "profissoes": ["carpinteiro"], "acesso": "publico"}
+{"id": "P0007", "nome": "Ana Melo Embuia", "vivo": false, "sexo": "F", "nascimento": {"data": "~1850", "lugar": "Vila Inventada"}, "morte": {"data": "1911", "lugar": "Vila Inventada"}, "variantes": ["Anna Mello"], "acesso": "publico"}
+{"id": "P0008", "nome": "Joaquim Jatobá Curió", "vivo": false, "sexo": "M", "nascimento": {"data": "1898", "lugar": "Vila Inventada"}, "morte": {"data": "1962", "lugar": "Serra Imaginada"}, "profissoes": ["ferroviário"], "acesso": "publico"}
+{"id": "P0009", "nome": "Otávio Sabiá", "vivo": false, "sexo": "M", "nascimento": {"data": "~1893"}, "morte": {"data": "1955", "lugar": "Porto Fictício"}, "variantes": ["Octavio Sabiá"], "profissoes": ["tipógrafo"], "acesso": "publico"}
+{"id": "P0010", "nome": "Lúcia Curió Sabiá", "vivo": false, "sexo": "F", "nascimento": {"data": "1924", "lugar": "Porto Fictício"}, "morte": {"data": "2009", "lugar": "Porto Fictício"}, "profissoes": ["professora"], "acesso": "publico"}
+{"id": "P0011", "nome": "Joaquim Melo", "vivo": false, "sexo": "M", "variantes": ["Joaquim Mello"], "acesso": "publico"}
+{"id": "P0012", "nome": "Rosa Embuia", "vivo": false, "sexo": "F", "acesso": "publico"}

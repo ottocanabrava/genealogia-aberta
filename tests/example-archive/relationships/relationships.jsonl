@@ -1,3 +1,15 @@
-{"id": "R0001", "tipo": "mae", "de": "P0001", "para": "P0003", "nivel": "fato_documentado", "evidencias": ["E0001"]}
-{"id": "R0002", "tipo": "pai", "de": "P0002", "para": "P0003", "nivel": "fato_documentado", "evidencias": ["E0001"]}
+{"id": "R0001", "tipo": "mae", "de": "P0001", "para": "P0003", "nivel": "fato_documentado", "evidencias": ["E0001", "E0008"]}
+{"id": "R0002", "tipo": "pai", "de": "P0002", "para": "P0003", "nivel": "fato_documentado", "evidencias": ["E0001", "E0008"]}
 {"id": "R0003", "tipo": "pai", "de": "P0002", "para": "P0004", "nivel": "hipotese", "justificativa": "mesmo nome e mesmo porto; só isso não prova", "falta": "batismo de P0004"}
+{"id": "R0004", "tipo": "pai", "de": "P0006", "para": "P0001", "nivel": "fato_documentado", "evidencias": ["E0004"]}
+{"id": "R0005", "tipo": "mae", "de": "P0007", "para": "P0001", "nivel": "fato_documentado", "evidencias": ["E0004"]}
+{"id": "R0006", "tipo": "conjuge", "de": "P0006", "para": "P0007", "nivel": "fato_documentado", "evidencias": ["E0003"]}
+{"id": "R0007", "tipo": "conjuge", "de": "P0002", "para": "P0001", "nivel": "fato_documentado", "evidencias": ["E0006"]}
+{"id": "R0008", "tipo": "pai", "de": "P0002", "para": "P0008", "nivel": "evidencia_indireta", "evidencias": ["E0005"], "justificativa": "a licença fala em filhos, sem dizer os nomes"}
+{"id": "R0009", "tipo": "mae", "de": "P0001", "para": "P0008", "nivel": "evidencia_indireta", "evidencias": ["E0005"], "justificativa": "a licença fala em filhos, sem dizer os nomes"}
+{"id": "R0010", "tipo": "conjuge", "de": "P0009", "para": "P0003", "nivel": "fato_documentado", "evidencias": ["E0007"]}
+{"id": "R0011", "tipo": "pai", "de": "P0009", "para": "P0010", "nivel": "relato_familiar", "evidencias": ["E0009"]}
+{"id": "R0012", "tipo": "mae", "de": "P0003", "para": "P0010", "nivel": "relato_familiar", "evidencias": ["E0009"]}
+{"id": "R0013", "tipo": "mae", "de": "P0010", "para": "P0005", "nivel": "relato_familiar", "evidencias": ["E0009"]}
+{"id": "R0014", "tipo": "pai", "de": "P0011", "para": "P0007", "nivel": "fato_documentado", "evidencias": ["E0010"]}
+{"id": "R0015", "tipo": "mae", "de": "P0012", "para": "P0007", "nivel": "fato_documentado", "evidencias": ["E0010"]}

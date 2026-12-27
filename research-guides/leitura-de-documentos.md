@@ -5,9 +5,22 @@ Resumo do método do [Genealogia Brasil](../reference-project/README.md), com pe
 1. Veja o livro: lugar, ano, tipo. O título no site pode estar errado.
 2. Leia dois ou três assentos vizinhos para aprender a letra e a fórmula.
 3. Amplie em faixas de quatro ou cinco linhas.
-4. Transcreva com a grafia do papel. O que falta: `[...]`. O que é dúvida: `[Curió?]`.
+4. Transcreva com a grafia do papel, sem corrigir nem abrir abreviatura. Use sempre as mesmas marcas, da tabela abaixo.
 5. Só depois compare com o nome que você esperava. Esperar o nome faz ler o nome.
 6. Leia até as assinaturas: a correção vem no fim.
+
+| Marca na transcrição | Quando |
+|---|---|
+| `[ilegível]` | não dá para ler |
+| `[Curió?]`, `[Curió/Cunha?]` | leitura em dúvida, ou duas possíveis |
+| `[riscado: João]` | está riscado, mas se lê |
+| `[entrelinha: Maria]`, `[margem: casou em 1921]` | escrito depois, fora da linha |
+| `[à mão: legítima]` | preenchido em formulário impresso |
+| `[em branco]` | o campo existe e ninguém preencheu |
+| `[rasgado]`, `[carimbo: ...]` | o papel falta, ou há carimbo |
+| `[...]` | você pulou um trecho; não é o mesmo que ilegível |
+
+As `palavras_exatas` da evidência saem dessa transcrição, letra por letra. O `ga.py validar` compara as duas e avisa quando não batem. Bater prova que a frase está lá, não que a pessoa é a certa.
 
 | No papel | Quer dizer |
 |---|---|
@@ -22,3 +35,6 @@ Resumo do método do [Genealogia Brasil](../reference-project/README.md), com pe
 Dispensa de casamento: "segundo grau igual" são primos-irmãos; "terceiro grau igual", filhos de primos-irmãos.
 
 Tabela e data que decide se leem na foto, nunca no texto automático. O original não se edita: recorte e contraste vão para `documents/working-copies/`.
+
+## Foto antiga restaurada
+A foto como veio é o original. A restaurada é uma cópia de trabalho: `classe: copia_de_trabalho`, com o programa, a data e o que mudou em `notas`. Limpar risco e mancha, pode. Refazer rosto, roupa, letreiro ou fundo que não se vê é invenção: se alguém fez, marque `ilustrativa: true` e não use para reconhecer ninguém.

@@ -56,6 +56,23 @@ class Caso(unittest.TestCase):
     def test_base_valida(self):
         self.assertEqual(self.valida(), ([], []))
 
+    def test_palavras_exatas_batem_com_a_transcricao(self):
+        doc, ev = self.d["documents"][0], self.d["evidence"][0]
+        doc["transcricao"] = "Rita, filha de\nBento e de Thereza Mello. Padrinhos: os avós."
+        casos = [("filha de Bento e de Thereza", True), ("Rita [...] Padrinhos: os avós", True), ("filha de Bento e de Teresa", False), ("Rita [...] Simão", False)]
+        for trecho, bate in casos:
+            ev["palavras_exatas"] = trecho
+            erros, avisos = self.valida()
+            self.assertEqual(erros, [])
+            self.assertEqual(not any("palavras_exatas" in a for a in avisos), bate, trecho)
+        # a leitura automática só serve para quem declarou ter lido nela
+        doc["ocr"] = ev["palavras_exatas"] = "filha de Bcnto"
+        self.assertEqual(len(self.valida()[1]), 1)
+        ev["lido"] = "transcricao_automatica"
+        self.assertEqual(self.valida(), ([], []))
+        del doc["transcricao"], doc["ocr"]
+        self.assertEqual(self.valida(), ([], []))
+
     def test_campo_desconhecido_faltando_e_fora_do_formato(self):
         self.d["people"][0]["cor"] = "x"
         self.erro("campo desconhecido 'cor'")

@@ -4,10 +4,10 @@
 ```
 git clone https://github.com/ottocanabrava/genealogia-aberta
 cd genealogia-aberta
-python3 scripts/ga.py iniciar ../private-family-archive
-python3 scripts/ga.py validar tests/example-archive
+python3 scripts/atlas.py comecar ../private-family-archive
+python3 scripts/atlas.py gerar tests/example-archive
 ```
-O arquivo da família nasce **ao lado**, não dentro.
+O arquivo da família nasce **ao lado**, não dentro. O segundo comando mostra o [Atlas](atlas.md) de uma família inventada. Quem prefere só a estrutura vazia usa `ga.py iniciar`.
 
 ## No Claude Code
 Abra a pasta: o [CLAUDE.md](../CLAUDE.md) já orienta. Para usar de qualquer pasta, como plugin:

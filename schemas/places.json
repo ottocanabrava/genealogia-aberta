@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "places",
+  "description": "Lugar. Os outros registros o chamam pelo nome ou por uma variante.",
+  "x-prefixo": "G",
+  "type": "object",
+  "required": [
+    "id",
+    "nome"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^G\\d{4,}$"
+    },
+    "nome": {
+      "type": "string"
+    },
+    "variantes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "nome_atual": {
+      "type": "string"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "pais",
+        "estado",
+        "municipio",
+        "distrito",
+        "bairro",
+        "localidade"
+      ]
+    },
+    "pais": {
+      "type": "string"
+    },
+    "estado": {
+      "type": "string"
+    },
+    "municipio": {
+      "type": "string"
+    },
+    "lat": {
+      "type": "number"
+    },
+    "lon": {
+      "type": "number"
+    },
+    "aproximado": {
+      "type": "boolean"
+    },
+    "historico": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "nome"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "de": {
+            "type": "string"
+          },
+          "ate": {
+            "type": "string"
+          },
+          "pertencia_a": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "contexto": {
+      "type": "string"
+    },
+    "fontes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "x-ref": "sources"
+      }
+    },
+    "notas": {
+      "type": "string"
+    },
+    "acesso": {
+      "type": "string",
+      "enum": [
+        "pesquisador",
+        "familia",
+        "publico"
+      ]
+    }
+  }
+}

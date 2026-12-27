@@ -10,6 +10,6 @@
 
 Não espere o livro ficar pronto para mostrar: capítulo lido em família costuma trazer lembrança nova. Ela entra como relato, não direto no texto. Veja [história oral](../research-guides/historia-oral.md).
 
-A situação fica no alto do capítulo. Evidência mudou de nível? O capítulo volta para `rascunho`. Procure quem a cita: `grep -rl E0001 family-book`.
+A situação fica no alto do capítulo. No [Atlas](../docs/atlas.md) da família, só aparece o que está `pronto`. Evidência mudou de nível? O capítulo volta para `rascunho`. Procure quem a cita: `grep -rl E0001 family-book`.
 
 Um corte por gosto não pode mudar o sentido. Se um fato incomoda a narrativa, a narrativa muda.

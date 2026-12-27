@@ -79,6 +79,35 @@
         "ocr",
         "analise"
       ]
+    },
+    "acesso": {
+      "type": "string",
+      "enum": [
+        "pesquisador",
+        "familia",
+        "publico"
+      ]
+    },
+    "lugar": {
+      "type": "string"
+    },
+    "autoria": {
+      "type": "string"
+    },
+    "licenca": {
+      "type": "string"
+    },
+    "transcricao": {
+      "type": "string"
+    },
+    "ocr": {
+      "type": "string"
+    },
+    "analise": {
+      "type": "string"
+    },
+    "ilustrativa": {
+      "type": "boolean"
     }
   }
 }

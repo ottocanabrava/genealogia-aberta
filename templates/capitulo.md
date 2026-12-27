@@ -1,6 +1,6 @@
 # Título do capítulo
 
-> Situação: esboço | em revisão | revisado. Pessoas: P0000. Período. Lugares.
+> Situação: rascunho | revisado | lido | pronto. Pessoas: P0000. Acesso: familia. Período. Lugares.
 
 **A pergunta deste capítulo:**
 

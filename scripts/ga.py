@@ -40,14 +40,17 @@ TABELAS = {
     "conflicts": "conflicts/conflicts.jsonl",
     "questions": "unresolved-questions/questions.jsonl",
     "events": "timelines/events.jsonl",
+    "places": "places/places.jsonl",
+    "narratives": "narratives/narratives.jsonl",
 }
+OPCIONAIS = {"places", "narratives"}  # arquivos criados antes do Atlas não têm estas tabelas
 PASTAS = [
     "family-tree", "people", "relationships", "sources", "documents/originals", "photographs", "evidence",
     "research-log", "hypotheses", "conflicts", "unresolved-questions", "historical-context", "timelines",
-    "migration-records", "interviews", "family-book/chapters", "indexes", "reports", "logs", "backups",
+    "migration-records", "interviews", "places", "narratives", "family-book/chapters", "indexes", "reports", "logs", "backups",
 ]
 ESQUEMAS = {t: json.loads((RAIZ / "schemas" / f"{t}.json").read_text("utf-8")) for t in TABELAS}
-TIPOS = {"string": str, "array": list, "object": dict, "boolean": bool}
+TIPOS = {"string": str, "array": list, "object": dict, "boolean": bool, "number": (int, float)}
 MIDIA = {".ged", ".gedcom", ".pdf", ".jpg", ".jpeg", ".png", ".heic", ".tif", ".tiff", ".mp3", ".m4a", ".wav", ".mp4", ".webarchive"}
 
 
@@ -60,7 +63,8 @@ def ler(arq):
         dados[t] = []
         p = Path(arq) / caminho
         if not p.exists():
-            erros.append(f"falta {caminho}")
+            if t not in OPCIONAIS:
+                erros.append(f"falta {caminho}")
             continue
         for n, linha in enumerate(p.read_text("utf-8").splitlines(), 1):
             if linha.strip():
@@ -72,7 +76,9 @@ def ler(arq):
 
 
 def anexar(arq, tabela, registro):
-    with open(Path(arq) / TABELAS[tabela], "a", encoding="utf-8") as f:
+    destino = Path(arq) / TABELAS[tabela]
+    destino.parent.mkdir(exist_ok=True)
+    with open(destino, "a", encoding="utf-8") as f:
         f.write(json.dumps(registro, ensure_ascii=False) + "\n")
 
 
@@ -182,12 +188,16 @@ def confere_valor(val, regra, onde):
     return []
 
 
-def referencias(tabela, reg):
-    for k, regra in ESQUEMAS[tabela]["properties"].items():
-        alvo = regra.get("x-ref") or regra.get("items", {}).get("x-ref")
+def referencias(tabela, reg, esq=None):
+    for k, regra in (esq or ESQUEMAS[tabela])["properties"].items():
+        item = regra.get("items", {})
+        alvo = regra.get("x-ref") or item.get("x-ref")
         if alvo and k in reg:
             for v in reg[k] if isinstance(reg[k], list) else [reg[k]]:
                 yield k, alvo, v
+        elif "properties" in item:
+            for i, parte in enumerate(reg.get(k, []), 1):
+                yield from ((f"{k}[{i}].{c}", a, v) for c, a, v in referencias(tabela, parte, item))
 
 
 def sha(p):
@@ -209,6 +219,8 @@ def validar(arq):
             if r.get("id") in ids[t]:
                 erros.append(f"{onde}: número repetido")
             ids[t].add(r.get("id"))
+    if erros:  # campo fora do formato: seguir as ligações quebraria
+        return erros, avisos
     for t, regs in dados.items():
         for r in regs:
             erros += [f"{t}/{r['id']}.{k}: {v} não existe em {a}" for k, a, v in referencias(t, r) if v not in ids[a]]
@@ -266,9 +278,31 @@ def validar(arq):
 
     telas = {d["id"] for d in dados["documents"] if d.get("classe") == "captura_de_tela"}
     for e in dados["events"]:
-        if e["nivel"] == "fato_documentado" and not e.get("evidencias"):
+        prova = e.get("evidencias") or (e.get("tipo") == "contexto" and e.get("fontes"))
+        if e["nivel"] == "fato_documentado" and not prova:
             erros.append(f"events/{e['id']}: fato documentado sem evidência")
+    nomes = {}
+    for g in dados["places"]:
+        if ("lat" in g) != ("lon" in g) or not (-90 <= g.get("lat", 0) <= 90 and -180 <= g.get("lon", 0) <= 180):
+            erros.append(f"places/{g['id']}: latitude e longitude vão juntas, em graus")
+        for n in {limpo(n) for n in [g["nome"], *g.get("variantes", [])]}:
+            if n in nomes:
+                erros.append(f"places/{g['id']}: '{n}' já é nome de {nomes[n]}")
+            nomes[n] = g["id"]
+    precisa = {"documentado": "evidencias", "relato": "evidencias", "contexto": "fontes"}
+    for h in dados["narratives"]:
+        for i, x in enumerate(h["etapas"], 1):
+            campo = precisa.get(x["voz"])
+            if campo and not x.get(campo):
+                erros.append(f"narratives/{h['id']}: etapa {i}, voz {x['voz']}, sem {campo}")
+    papeis = {d["id"]: d for d in dados["documents"]}
     for e in dados["evidence"]:
+        papel = papeis.get(e.get("documento"), {})
+        lidos = [papel.get("transcricao"), papel.get("ocr") if e["lido"] == "transcricao_automatica" else None]
+        lidos = [" ".join(x.split()) for x in lidos if x]
+        trechos = [" ".join(x.split()) for x in re.split(r"\[\.\.\.\]|\[…\]", e.get("palavras_exatas", ""))]
+        if lidos and not any(all(x in texto for x in trechos) for texto in lidos):
+            avisos.append(f"evidence/{e['id']}: palavras_exatas não estão na transcrição de {e['documento']}. Volte à imagem")
         if not (e.get("fonte") or e.get("documento")):
             erros.append(f"evidence/{e['id']}: sem fonte nem documento")
         if e.get("documento") in telas and e.get("lido") != "indice":
@@ -431,7 +465,7 @@ def indices(arq):
 def backup(arq):
     arq = Path(arq).resolve()
     destino = arq / "backups" / f"{arq.name}-{datetime.datetime.now():%Y%m%d-%H%M%S}.tar.gz"
-    fora = {"backups", ".git"}
+    fora = {"backups", ".git", "atlas"}  # o atlas se refaz a qualquer hora
     with tarfile.open(destino, "x:gz") as t:
         t.add(arq, arq.name, filter=lambda i: None if len(Path(i.name).parts) > 1 and Path(i.name).parts[1] in fora else i)
     return destino

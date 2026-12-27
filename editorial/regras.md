@@ -28,4 +28,4 @@ Cada parágrafo com fato cita `[E....]`, `[D....]` ou `[F....]`. `ga.py validar`
 - Contradição aparece no texto, com as duas versões.
 
 ## Gente viva e assunto delicado
-Vivo só entra com autorização, e lê antes. Acusação noticiada não vira culpa. Causa de morte, dívida, adoção: a família decide.
+Vivo só entra com autorização, e lê antes. Acusação noticiada não vira culpa. Causa de morte, dívida, adoção: a família decide. Achou algo assim? Avise do que se trata antes de mostrar o detalhe, e respeite quem prefere não saber.
