@@ -403,6 +403,15 @@ class NoNavegador(unittest.TestCase):
         self.assertIn("tipo=migracao", self.p.url)
         self.assertEqual(self.p.locator(".assentos > li").count(), 2)
 
+    def test_ponto_no_mar_mostra_paises_em_volta(self):
+        self.p.goto(self.url)
+        nomes = self.p.evaluate("""() => {
+            const g = D.places.find(x => x.lat != null), antes = [g.lat, g.lon], el = document.createElement("div");
+            const ve = (lat, lon) => { [g.lat, g.lon] = [lat, lon]; el.className = "mapa"; el.style.cssText = "width:390px;height:300px"; el.dataset.pontos = g.id; el.dataset.linhas = "[]"; el.dataset.quando = "{}"; document.body.append(el); ligaMapa(el); return [...el.querySelectorAll(".pais")].filter(t => t.style.display !== "none").length; };
+            const r = [ve(15, -50), ve(-15, -48)]; [g.lat, g.lon] = antes; el.remove(); return r; }""")
+        self.assertGreaterEqual(nomes[0], 3)
+        self.assertLessEqual(nomes[1], 1)
+
     def test_historia_avanca_volta_e_retoma(self):
         self.abre("historia/N0001/1")
         self.p.keyboard.press("ArrowRight")

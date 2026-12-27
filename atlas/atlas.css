@@ -136,9 +136,11 @@ details>summary{cursor:pointer;font:700 1rem/1.4 var(--fala);padding:.6rem 0}
 .mapa .linha.sequencia{stroke-width:1.5;stroke-dasharray:2 5}
 .mapa .ponto circle{fill:var(--margem);stroke:var(--papel);stroke-width:2}
 .mapa .ponto.aprox circle{fill:var(--papel);stroke:var(--margem);stroke-dasharray:3 2}
+.mapa .ponto.mar circle{fill:var(--margem);fill-opacity:.35}
 .mapa .ponto text{font:600 17px var(--texto);fill:var(--tinta);paint-order:stroke;stroke:var(--papel);stroke-width:4px}
 .mapa .ponto:focus-visible{outline:none}
 .mapa .ponto:focus-visible circle{stroke:var(--tinta);stroke-width:4}
+.mapa .pais{font:500 13px var(--texto);fill:var(--apagada);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--papel);stroke-width:3px}
 .mapa .zoom{position:absolute;right:.7rem;top:.7rem;display:grid;gap:.3rem}
 .mapa .zoom button{width:2.75rem;justify-content:center;padding:0;background:var(--papel);font-size:1.3rem}
 

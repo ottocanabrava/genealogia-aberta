@@ -195,10 +195,13 @@ function abreProva(id) {
 
 // ---------- mapa ----------
 const merc = (lon, lat) => [(lon + 180) / .36, (1 - Math.log(Math.tan(Math.PI / 4 + Math.max(-80, Math.min(82, lat)) * Math.PI / 360)) / Math.PI) * 500];
-let terra;
+let terra, costa;
+// Nome no meio de cada país, só para a pessoa se situar.
+const PAISES = [["Brasil", -52, -10], ["Estados Unidos", -98, 39], ["Canadá", -100, 57], ["México", -102, 24], ["Cuba", -79, 21.8], ["República Dominicana", -70.5, 18.9], ["Colômbia", -73, 4], ["Venezuela", -66, 7], ["Guiana", -59, 5], ["Suriname", -56, 4], ["Peru", -75, -10], ["Bolívia", -64.5, -17], ["Paraguai", -58.5, -23.3], ["Argentina", -65, -35], ["Uruguai", -56, -33], ["Chile", -71, -30], ["Portugal", -8, 39.7], ["Espanha", -3.7, 40], ["França", 2.5, 46.7], ["Itália", 12.5, 43], ["Alemanha", 10.3, 51], ["Reino Unido", -1.8, 52.8], ["Irlanda", -8, 53.2], ["Polônia", 19.4, 52], ["Ucrânia", 31.4, 49], ["Rússia", 45, 56], ["Turquia", 35, 39], ["Síria", 38.5, 35], ["Líbano", 35.9, 34], ["Marrocos", -6.5, 32], ["Senegal", -14.5, 14.5], ["Guiné-Bissau", -15, 12], ["Gana", -1.2, 7.8], ["Benim", 2.3, 9.5], ["Nigéria", 8, 9.5], ["Angola", 17.5, -12], ["Moçambique", 36, -17], ["Japão", 138.3, 36.3], ["China", 104, 35], ["Coreia do Sul", 128, 36.3]].map(([nome, lon, lat]) => ({ nome, xy: merc(lon, lat) }));
 function contorno() {
   if (terra) return terra;
-  const M = JSON.parse($("#mundo").textContent), traço = (a, fecha) => { let x = 0, y = 0, s = ""; for (let i = 0; i < a.length; i += 2) { x += a[i]; y += a[i + 1]; const [u, v] = merc(x / M.escala, y / M.escala); s += (i ? "L" : "M") + u.toFixed(2) + " " + v.toFixed(2); } return s + (fecha ? "Z" : ""); };
+  costa = [];
+  const M = JSON.parse($("#mundo").textContent), traço = (a, fecha) => { let x = 0, y = 0, s = ""; for (let i = 0; i < a.length; i += 2) { x += a[i]; y += a[i + 1]; const [u, v] = merc(x / M.escala, y / M.escala); costa.push([u, v]); s += (i ? "L" : "M") + u.toFixed(2) + " " + v.toFixed(2); } return s + (fecha ? "Z" : ""); };
   return terra = h`<path class="terra" fill-rule="evenodd" d="${M.terra.map(a => traço(a, true)).join("")}"/><path class="front" d="${M.fronteiras.map(a => traço(a)).join("")}"/>`;
 }
 const LINHA = { provada: "Paradas comprovadas; o traço só liga uma à outra", mudanca: "Mudança documentada; o caminho não se conhece", sequencia: "Ordem dos registros; não prova viagem direta" };
@@ -219,11 +222,16 @@ const quadroMapa = (nos, L, rotulo, evs = []) => { const ids = comVersoes(nos), 
 function ligaMapa(el) {
   const larg = el.clientWidth || 600, alt = el.clientHeight || 400, L = JSON.parse(el.dataset.linhas), quando = JSON.parse(el.dataset.quando);
   const P = [...new Set([...el.dataset.pontos.split(" "), ...L.flatMap(l => l.ids)])].map(ponto).filter(Boolean).map(g => ({ g, xy: merc(g.lon, g.lat) })), onde = new Map(P.map(p => [p.g.id, p.xy]));
-  el.innerHTML = h`<svg><g class="base">${contorno()}</g><g class="linhas">${L.map(l => h`<path class="linha ${l.tipo}"/>`)}</g><g>${P.map(({ g }) => h`<a class="ponto ${g.aproximado ? "aprox" : ""}" href="#/lugar/${g.id}${quando[g.id] ? "?ano=" + quando[g.id] : ""}" aria-label="${g.nome}${g.certeza ? ", " + CERTEZA[g.certeza][1].toLowerCase() : g.aproximado ? ", posição aproximada" : ""}">${g.certeza ? losango(g.certeza) : h`<circle r="8"/>`}<text class="nome">${g.nome}</text></a>`)}</g></svg>
+  el.innerHTML = h`<svg><g class="base">${contorno()}</g><g class="linhas">${L.map(l => h`<path class="linha ${l.tipo}"/>`)}</g><g aria-hidden="true">${PAISES.map(p => h`<text class="pais">${p.nome}</text>`)}</g><g>${P.map(({ g }) => h`<a class="ponto ${g.aproximado ? "aprox" : ""}" href="#/lugar/${g.id}${quando[g.id] ? "?ano=" + quando[g.id] : ""}" aria-label="${g.nome}${g.certeza ? ", " + CERTEZA[g.certeza][1].toLowerCase() : g.aproximado ? ", posição aproximada" : ""}">${g.certeza ? losango(g.certeza) : h`<circle r="8"/>`}<text class="nome">${g.nome}</text></a>`)}</g></svg>
     <div class="zoom"><button type="button" aria-label="Aproximar" data-z="1.6">+</button><button type="button" aria-label="Afastar" data-z="0.625">−</button></div>`;
   const xs = P.map(p => p.xy[0]), ys = P.map(p => p.xy[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   let k = Math.min(12, larg * .62 / (x1 - x0 || 1e-6), alt * .62 / (y1 - y0 || 1e-6)), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-  const tela = ([x, y]) => [(x - cx) * k + larg / 2, (y - cy) * k + alt / 2], base = $(".base", el), marcas = $$(".ponto", el), tracos = $$(".linha", el);
+  const tela = ([x, y]) => [(x - cx) * k + larg / 2, (y - cy) * k + alt / 2], base = $(".base", el), marcas = $$(".ponto", el), paises = $$(".pais", el), tracos = $$(".linha", el);
+  // Ponto longe da costa: afasta até caberem cinco países, senão só aparece água.
+  const cabem = () => PAISES.filter(p => { const [x, y] = tela(p.xy); return x > 40 && x < larg - 40 && y > 12 && y < alt - 12; }).length;
+  const noMar = ([x, y]) => { const q = $("svg", el).createSVGPoint(); q.x = x; q.y = y; return !$(".terra", el).isPointInFill(q) && !costa.some(c => Math.hypot(c[0] - x, c[1] - y) < 10); };
+  P.forEach((p, i) => marcas[i].classList.toggle("mar", noMar(p.xy)));
+  if ($(".ponto.mar", el)) while (k > larg / 1000 && cabem() < 5) k *= .9;
   function pinta() {
     base.setAttribute("transform", `translate(${larg / 2} ${alt / 2}) scale(${k}) translate(${-cx} ${-cy})`);
     const ocupado = [], botoes = $(".zoom", el).offsetWidth;
@@ -238,6 +246,10 @@ function ligaMapa(el) {
       t.setAttribute("x", dx); t.setAttribute("y", dy);
       const c = [x + dx, y + dy - 16, x + dx + w, y + dy + 4], bate = ocupado.some(o => c[0] < o[2] && c[2] > o[0] && c[1] < o[3] && c[3] > o[1]);
       t.style.display = bate ? "none" : ""; if (!bate) ocupado.push(c);
+    });
+    PAISES.forEach((p, i) => {
+      const [x, y] = tela(p.xy), w = p.nome.length * 4 + 4, c = [x - w, y - 10, x + w, y + 6], some = c[0] < 0 || c[2] > larg || c[1] < 0 || c[3] > alt || ocupado.some(o => c[0] < o[2] && c[2] > o[0] && c[1] < o[3] && c[3] > o[1]);
+      paises[i].setAttribute("x", x); paises[i].setAttribute("y", y); paises[i].style.display = some ? "none" : ""; if (!some) ocupado.push(c);
     });
     L.forEach((l, i) => { const pts = l.ids.map(id => onde.get(id)).filter(Boolean).map(tela); tracos[i].setAttribute("d", pts.length > 1 ? "M" + pts.map(p => p.join(" ")).join("L") : ""); });
   }
