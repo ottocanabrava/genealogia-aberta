@@ -14,11 +14,15 @@ Na minha família não tinha muita história contada sobre o passado, como em ou
 - **Até o órgão do censo era outro.** Antes do IBGE, era a Diretoria Geral de Estatística. Sem saber disso, eu nem sabia o que procurar.
 - **Ler era difícil.** Letra de escrivão antigo se aprende aos poucos.
 - **Ligar funciona.** Em cidade pequena, um telefonema ou um e-mail para o cartório já pode trazer informação. Tem muita gente solícita.
-- **Contar puxa lembrança.** Quando a família lê a história, alguém diz: "nossa, bem que falavam disso". Coisa que se sabia por cima ganha tamanho, e aparece até o que ninguém sabia.
+- **Contar puxa lembrança.** Quando a família lê a história, alguém diz: "nossa, bem que falavam disso". De um antepassado marinheiro, só se sabia por cima que ele tinha sumido com um navio na Segunda Guerra. Um ou outro conhecia a história, ninguém sabia a extensão. De outro parente, os jornais antigos traziam um enredo inteiro de golpes que a família nem imaginava.
+- **Ninguém pesquisa sozinho.** Achei parentes porque alguém, em outro lugar, leu um papel e cadastrou a família. Hoje faço o mesmo.
 
 Por isso este projeto não para na árvore. Ele também organiza o que se descobre numa história que a família consegue ler.
 
 Gastei mais horas do que precisava, mas aprendi muito. Quando vi que o jotage0410 tinha publicado o [Genealogia Brasil](https://github.com/jotage0410/genealogia-brasil), pensei: vou colocar aqui também como eu tenho feito. Tomara que poupe umas cabeçadas a você.
+
+## Colabore também
+É um hobby muito legal, e vive de colaboração. Quando você já estiver lendo bem, ajude a indexar: tem um aplicativo do FamilySearch para isso, rápido, quase um jogo. E, se achar um documento de gente que ainda não está lá, cadastre a família e diga de onde veio. Alguém vai achar um parente por sua causa. O [guia para colaborar](research-guides/colaborar.md) mostra como.
 
 ## Três ideias
 1. **Cada parentesco tem uma prova, ou diz que não tem.** Fato, inferência e hipótese nunca se misturam.

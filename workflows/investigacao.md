@@ -33,5 +33,8 @@ Os passos 14, 15 e 17 mudam registros: mostre a justificativa, rode `ga.py valid
 - **Peça licença sempre para:** commit, push, publicar, mandar mensagem, pagar, criar conta, mexer em árvore coletiva, apagar, unir fichas.
 - Código de verificação, senha e pagamento são da pessoa. Site que bloqueia não se contorna: registre `falhou` e siga.
 
+## Devolver
+Achou gente que já morreu, com prova, e que não está no FamilySearch? Sugira à pessoa cadastrar, com o texto e a fonte prontos. Veja [colaborar](../research-guides/colaborar.md). Quem cadastra é ela.
+
 ## Parar
 Pare quando as fontes que mais poderiam mudar a resposta foram vistas, ou quando o que falta só existe em papel. Diga qual dos dois foi.
