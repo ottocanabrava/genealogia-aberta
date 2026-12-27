@@ -229,6 +229,19 @@ class Caso(unittest.TestCase):
         self.assertIn("familia/documents/originals/batismo.txt", nomes)
         self.assertFalse(any("backups" in n for n in nomes))
 
+    def test_arvore_marca_a_prova_e_esconde_data_de_vivo(self):
+        g = lambda i, nome, **k: {"id": i, "nome": nome, "vivo": False, **k}
+        r = lambda tipo, de, para, nivel: {"tipo": tipo, "de": de, "para": para, "nivel": nivel}
+        d = {"people": [g("P1", "Rita Jatobá", ramo="rita:1", vivo=True, nascimento={"data": "1950-01-02"}),
+                        g("P2", 'Teresa "Tetê" Mello', nascimento={"data": "~1870"}, morte={"data": "1930-05-10"}), g("P3", "Bento Curió")],
+             "relationships": [r("mae", "P2", "P1", "nao_confirmada"), r("pai", "P3", "P1", "fato_documentado"), r("pai", "P1", "P3", "contraditoria")]}
+        t = "\n".join(ga.arvore(d))
+        self.assertIn("P1 --> P3", t)
+        self.assertIn("P1 -.-> P2", t)
+        self.assertIn("⚪ Teresa \"Tetê\" Mello, n. cerca de 1870, m. 10/05/1930", t)
+        self.assertNotIn("1950", t)
+        self.assertIn("Ninguém tem ramo", ga.arvore({"people": [], "relationships": []})[0])
+
     # separação público e privado
     def test_iniciar_recusa_dentro_do_publico_e_pasta_cheia(self):
         with self.assertRaisesRegex(SystemExit, "dentro do projeto público"):

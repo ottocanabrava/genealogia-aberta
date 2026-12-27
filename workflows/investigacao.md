@@ -5,7 +5,7 @@ Os 19 passos valem para toda pesquisa. A coluna "Quem" usa os [agentes](../agent
 | # | Passo | Quem | Onde fica |
 |---|---|---|---|
 | 1 | Escrever a pergunta numa frase | coordenador | `unresolved-questions/` |
-| 2 | Consultar o arquivo familiar | coordenador | `indexes/pessoas.md` |
+| 2 | Consultar o arquivo familiar | coordenador | `indexes/pessoas.md`, `indexes/arvore.md` |
 | 3 | Consultar a árvore | coordenador | `relationships/`, `family-tree/` |
 | 4 | Ler documentos e evidências que já existem | coordenador | `documents/`, `evidence/` |
 | 5 | Consultar as buscas feitas | arquivista | `ga.py ja-pesquisei` e `reavaliar` |

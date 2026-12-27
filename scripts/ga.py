@@ -418,6 +418,78 @@ def registrar(arq, tabela, reg, distinto=False):
     return novo["id"]
 
 
+MARCA = {"fato_documentado": ("doc", "🟢"), "relato_familiar": ("rel", "🔵"), "evidencia_indireta": ("ind", "🟡")}
+SEM_PROVA = ("nao", "⚪")
+
+
+def data_br(d):
+    pre = {"~": "cerca de ", "<": "antes de ", ">": "depois de "}.get(d[:1], "")
+    return pre + "/".join(reversed(d.lstrip("~<>").split("-")))
+
+
+def arvore(dados):
+    """Árvore de quem tem ramo terminado em ":1": mapas que o GitHub desenha, lista e filhos."""
+    gente = {p["id"]: p for p in dados["people"]}
+    pais, filhos = defaultdict(list), defaultdict(dict)
+    for r in sorted(dados["relationships"], key=lambda r: r["tipo"] != "pai"):
+        if r["tipo"] in ("pai", "mae"):
+            pais[r["para"]].append((r["de"], r["nivel"]))
+            filhos[r["de"]].setdefault(r["para"], r["nivel"])
+    marca = lambda nivel: MARCA.get(nivel, SEM_PROVA)
+
+    def rotulo(i):
+        p = gente[i]
+        if p["vivo"]:
+            return p["nome"]
+        n, m = (p.get(c, {}).get("texto") or data_br(p.get(c, {}).get("data", "")) for c in ("nascimento", "morte"))
+        return p["nome"] + "".join(f", {v} {d}" for v, d in (("n.", n), ("m.", m)) if d)
+
+    def mapa(raiz, fundo):
+        L, vistos, fila = ["```mermaid", "flowchart LR"], {raiz}, [(raiz, 0)]
+        no = lambda i, c: f'  {i}["{rotulo(i).replace(chr(34), chr(39)).replace(", ", "<br>", 1)}"]:::{c}'
+        L.append(no(raiz, "raiz"))
+        for i, g in fila:
+            for de, nivel in pais[i] if g < fundo else []:
+                if de not in vistos:
+                    vistos.add(de)
+                    fila.append((de, g + 1))
+                    L.append(no(de, marca(nivel)[0]))
+                L.append(f"  {i} {'-->' if marca(nivel)[0] in ('doc', 'rel') else '-.->'} {de}")
+        return L + ["  classDef raiz fill:#fff,stroke:#333,stroke-width:3px,color:#111", "  classDef doc fill:#d3f0d8,stroke:#2b7a3d,color:#111",
+                    "  classDef rel fill:#d6e6fa,stroke:#2f5f9e,color:#111", "  classDef ind fill:#fbeeb8,stroke:#94751a,color:#111",
+                    "  classDef nao fill:#eee,stroke:#888,stroke-dasharray:4 3,color:#111", "```", ""]
+
+    def lista(i, simbolo, g, caminho):
+        yield f"{'  ' * g}- {simbolo} {rotulo(i)} `{i}`"
+        for de, nivel in pais[i]:
+            if de not in caminho:
+                yield from lista(de, marca(nivel)[1], g + 1, caminho | {de})
+
+    def sobe(i, vistos):
+        if i not in vistos:
+            vistos.append(i)
+            for de, _ in pais[i]:
+                sobe(de, vistos)
+        return vistos
+
+    L = ["A cor diz a prova de que a pessoa é pai ou mãe da anterior: 🟢 documento, 🔵 relato da família, 🟡 prova indireta, ⚪ ainda sem confirmação.", ""]
+    raizes = [p["id"] for p in dados["people"] if p.get("ramo", "").endswith(":1")]
+    for raiz in raizes:
+        L += [f"## {gente[raiz]['nome']}", "", *mapa(raiz, 3)]
+        for i in [avo for pai, _ in pais[raiz] for avo, _ in pais[pai] if pais[avo]]:
+            L += [f"### A linha de {gente[i]['nome']}", "", *mapa(i, 4)]
+        L += ["<details><summary>Lista completa, até onde se chegou</summary>", "", *lista(raiz, "👤", 0, {raiz}), "", "</details>", "",
+              "<details><summary>Os filhos de cada um</summary>", ""]
+        casais = defaultdict(list)
+        for i in sobe(raiz, []):
+            casais[frozenset(filhos[i].items())].append(gente[i]["nome"])
+        for prole, nomes in casais.items():
+            if len(prole) > 1:
+                L.append(f"- **{' e '.join(nomes)}**: " + ", ".join(f"{marca(n)[1]} {gente[f]['nome']}" for f, n in sorted(prole)))
+        L += ["", "</details>", ""]
+    return L if raizes else ["Ninguém tem ramo terminado em `:1`, que marca de quem a árvore parte."]
+
+
 def indices(arq):
     arq = Path(arq)
     dados, _ = ler(arq)
@@ -462,6 +534,7 @@ def indices(arq):
     grava("lugares", "Lugares", [f"- **{l}**: " + ", ".join(sorted(map(quem, i))) for l, i in sorted(lugares.items())])
     L = [f"- **{e['data']}** {e['descricao']}" + (f" ({', '.join(map(quem, e['pessoas']))})" if e.get("pessoas") else "") + f" [{e['nivel']}]" + "".join(f" [{x}]" for x in e.get("evidencias", [])) for e in sorted(dados["events"], key=lambda e: e["data"].lstrip("~<>"))]
     grava("cronologia", "Cronologia", L)
+    grava("arvore", "Árvore", arvore(dados))
 
 
 def backup(arq):
