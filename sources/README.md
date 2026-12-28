@@ -2,7 +2,7 @@
 
 Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não edite à mão. A ficha completa de cada fonte, com restrições e notas, está lá.
 
-101 fontes. Os cartórios de registro civil do país estão em [registry-offices.csv](registry-offices.csv): use `fontes.py cartorios --municipio NOME`.
+108 fontes. Os cartórios de registro civil do país estão em [registry-offices.csv](registry-offices.csv): use `fontes.py cartorios --municipio NOME`.
 
 "Não verificada" quer dizer que ninguém testou a pesquisa. O endereço pode até abrir. "?" é o que não se sabe.
 
@@ -16,33 +16,33 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | batismo | PUB0001, PUB0025, PUB0026, PUB0027, PUB0101 |
 | imigracao | PUB0001, PUB0016, PUB0017, PUB0020, PUB0021, PUB0023, PUB0025, PUB0026, PUB0027, PUB0029, PUB0030, PUB0031, PUB0087, PUB0095 |
 | judicial | PUB0001, PUB0011, PUB0012, PUB0013, PUB0016, PUB0017, PUB0018, PUB0020, PUB0021, PUB0025, PUB0058, PUB0084, PUB0100 |
-| notarial | PUB0001, PUB0011, PUB0012, PUB0013, PUB0017, PUB0021, PUB0084, PUB0089 |
+| notarial | PUB0001, PUB0011, PUB0012, PUB0013, PUB0017, PUB0021, PUB0084, PUB0089, PUB0102 |
 
 | Estado | Fontes próprias |
 |---|---|
-| BA | PUB0010, PUB0011, PUB0012, PUB0015, PUB0056, PUB0099 |
+| BA | PUB0010, PUB0011, PUB0012, PUB0015, PUB0056, PUB0099, PUB0102, PUB0103, PUB0105 |
 | ES | PUB0087, PUB0093 |
 | MG | PUB0016, PUB0018, PUB0049, PUB0074, PUB0080, PUB0090, PUB0091, PUB0092, PUB0097 |
 | PE | PUB0014, PUB0039 |
 | PR | PUB0071, PUB0088 |
 | RJ | PUB0021, PUB0033, PUB0053, PUB0059, PUB0074, PUB0079, PUB0085, PUB0095 |
 | RS | PUB0083, PUB0084 |
-| SE | PUB0013, PUB0038, PUB0101 |
+| SE | PUB0013, PUB0038, PUB0101, PUB0104 |
 | SP | PUB0009, PUB0017, PUB0018, PUB0022, PUB0036, PUB0037, PUB0071, PUB0076, PUB0077, PUB0078, PUB0082, PUB0086, PUB0094, PUB0100 |
 
 | Instituição | Fontes |
 |---|---|
 | arquivo estadual | PUB0011, PUB0016, PUB0017, PUB0022, PUB0026, PUB0027, PUB0071, PUB0084, PUB0087, PUB0088, PUB0095 |
-| arquivo municipal | PUB0086, PUB0094 |
-| arquivo nacional | PUB0020, PUB0021, PUB0024, PUB0025, PUB0028, PUB0029, PUB0053, PUB0054, PUB0059, PUB0061, PUB0063, PUB0085 |
+| arquivo municipal | PUB0086, PUB0094, PUB0103 |
+| arquivo nacional | PUB0020, PUB0021, PUB0024, PUB0025, PUB0028, PUB0029, PUB0053, PUB0054, PUB0059, PUB0061, PUB0063, PUB0085, PUB0107 |
 | biblioteca | PUB0015, PUB0032, PUB0033, PUB0035, PUB0040, PUB0041, PUB0042, PUB0045, PUB0046, PUB0047, PUB0052, PUB0065, PUB0068, PUB0070, PUB0096, PUB0098, PUB0099 |
 | cartorio | PUB0076, PUB0077, PUB0078 |
 | central registro civil | PUB0002, PUB0003, PUB0080, PUB0081, PUB0083, PUB0089 |
 | instituicao religiosa | PUB0009, PUB0010, PUB0090, PUB0091, PUB0092, PUB0093 |
-| outra | PUB0006, PUB0018, PUB0019, PUB0023, PUB0030, PUB0034, PUB0039, PUB0048, PUB0050, PUB0051, PUB0055, PUB0060, PUB0062, PUB0066, PUB0072, PUB0073, PUB0075, PUB0100, PUB0101 |
+| outra | PUB0006, PUB0018, PUB0019, PUB0023, PUB0030, PUB0034, PUB0039, PUB0048, PUB0050, PUB0051, PUB0055, PUB0060, PUB0062, PUB0066, PUB0072, PUB0073, PUB0075, PUB0100, PUB0101, PUB0106 |
 | plataforma privada | PUB0001, PUB0007, PUB0008, PUB0036, PUB0037, PUB0043 |
 | tribunal | PUB0004, PUB0012, PUB0013, PUB0014, PUB0056, PUB0058, PUB0079, PUB0082 |
-| universidade | PUB0005, PUB0031, PUB0038, PUB0044, PUB0049, PUB0057, PUB0064, PUB0067, PUB0069, PUB0074, PUB0097 |
+| universidade | PUB0005, PUB0031, PUB0038, PUB0044, PUB0049, PUB0057, PUB0064, PUB0067, PUB0069, PUB0074, PUB0097, PUB0102, PUB0104, PUB0105, PUB0108 |
 
 ## Registros civis e religiosos
 
@@ -91,6 +91,9 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | PUB0019 | [SIGEF e certificação de imóveis rurais](https://sigef.incra.gov.br) | Brasil | séculos 20 e 21 | pesquisa no site | não | ? | não | não verificada |
 | PUB0089 | [CENSEC, central dos cartórios de notas](https://censec.org.br) | Brasil | desconhecido | pesquisa no site | ? | sim | ? | não verificada |
 | PUB0099 | [Registro de terras da Bahia, índices impressos nos Anais do Arquivo Público](https://archive.org/details/anais-apeb) | BA | 1815 e 1854 a 1860 | pesquisa no site | sim | não | não | funciona |
+| PUB0102 | [Banco de cartas de alforria da Bahia](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/LIIZXU) | BA | 1800 a 1850 | pesquisa no site | ? | não | não | não verificada |
+| PUB0103 | [Arquivo Público Municipal de Rio de Contas](https://ammmrc.blogspot.com/2011/08/historico-do-arquivo-publico-de-rio-de.html) | Rio de Contas | 1724 a 2004 | só informação e contato | ? | não | não | não verificada |
+| PUB0106 | [Itamaraty Digital](https://atom.itamaraty.gov.br/index.php/informationobject/browse?topLod=0&query=) | Brasil | séculos 18 e 19 | pesquisa no site | em parte | não | não | funciona |
 
 ## Imigração e deslocamentos
 
@@ -111,6 +114,7 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | PUB0087 | [Projeto Imigrantes Espírito Santo](https://imigrantes.es.gov.br/) | ES | séculos 19 e 20 | pesquisa no site | sim | não | não | funciona |
 | PUB0088 | [Imigrantes do Paraná](https://www.parana.pr.gov.br/servicos/Servicos/Pesquisas/Pesquisar-registro-de-imigrantes-bO3v9vNm) | Paranaguá, Curitiba | 1876 a 1879 e 1885 a 1896 | pesquisa no site | sim | não | não | fora do ar |
 | PUB0095 | [Arquivo Público do Estado do Rio de Janeiro](https://www.aperj.rj.gov.br) | Rio de Janeiro | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0108 | [Enslaved.org](https://enslaved.org/) | vários países | tráfico e escravidão no Atlântico | pesquisa no site | em parte | não | não | não verificada |
 
 ## Imprensa e publicações históricas
 
@@ -144,6 +148,9 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | PUB0051 | [ASBRAP](https://www.asbrap.org.br) | Brasil | séculos 16 a 20 | pesquisa no site | em parte | não | em parte | funciona |
 | PUB0097 | [Repositório da UFMG](https://repositorio.ufmg.br/server/api/discover/search/objects?query=) | MG | teses recentes sobre todas as épocas | pesquisa no site | em parte | não | não | funciona |
 | PUB0101 | [Edise, livros digitais gratuitos](https://iose.se.gov.br/edise) | SE | livros recentes sobre os séculos 18 a 20 | pesquisa no site | não | não | não | funciona |
+| PUB0104 | [Repositório Institucional da UFS](https://ri.ufs.br/simple-search?query=) | SE | séculos 17 a 20 | pesquisa no site | em parte | não | não | funciona |
+| PUB0105 | [Repositório Institucional da UFBA](https://repositorio.ufba.br) | BA | séculos 17 a 20 | pesquisa no site | em parte | não | não | funciona, com restrição |
+| PUB0107 | [Biblioteca Digital do Arquivo Nacional (BDAN)](https://bdan.an.gov.br) | Brasil | desconhecido | pesquisa no site | ? | não | não | não verificada |
 
 ## Registros profissionais e militares
 
