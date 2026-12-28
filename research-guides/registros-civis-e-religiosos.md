@@ -14,6 +14,11 @@
 - No Brasil, o registro civil vale para todos desde 1º de janeiro de 1889. Antes, procure a igreja.
 - Ache a paróquia que existia **na época**: a cidade pode ter sido distrito de outra. Veja [geografia histórica](geografia-historica.md).
 - Cartório extinto deixa o acervo com outro. A Justiça Aberta diz qual.
+- A **dispensa de parentesco** costuma ter processo próprio, na cúria. Pode trazer o desenho de como os noivos descendem do mesmo antepassado. Peça por nome dos noivos e ano do casamento.
+- Algumas paróquias tinham **livros separados** para livres e para escravizados, ou por outra divisão da época. Sumiu de um? Veja os outros. Irmãos podem estar em livros diferentes. Veja [pessoas escravizadas e libertas](escravizados-e-libertos.md).
+
+## Quando a linha direta trava
+Anote padrinhos, testemunhas, declarantes, fiadores e vizinhos de cada papel. Quem volta em vários é o próximo a pesquisar: pode ser parente, conterrâneo ou só vizinho. O testamento, o inventário ou o óbito dessa pessoa às vezes diz o que falta. Repetição é pista, não prova.
 
 ## Como pedir
 Peça **certidão de inteiro teor**. A segunda via comum resume. Pergunte preço e prazo. Registro recente de outra pessoa pode exigir justificativa.

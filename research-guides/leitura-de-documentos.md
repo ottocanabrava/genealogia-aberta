@@ -36,5 +36,14 @@ Dispensa de casamento: "segundo grau igual" são primos-irmãos; "terceiro grau 
 
 Tabela e data que decide se leem na foto, nunca no texto automático. O original não se edita: recorte e contraste vão para `documents/working-copies/`.
 
+## Datar uma foto
+1. Digitalize frente e verso. Se precisar anotar, lápis macio na borda do verso, nunca caneta.
+2. Anote formato, suporte e cartão: tamanho, cantos, cor, borda, marca do papel.
+3. Estúdio e endereço no cartão: procure em almanaques e jornais em que anos funcionou ali. Costuma ser a pista mais precisa.
+4. Roupa e penteado dão só uma faixa. Gente do interior ou mais velha podia vestir moda antiga.
+5. Veja se é cópia de foto mais velha. Aí o cartão data a cópia, não a cena.
+
+Registre como faixa de anos, com o motivo, e como `inferencia`. Idade aparente não identifica ninguém.
+
 ## Foto antiga restaurada
 A foto como veio é o original. A restaurada é uma cópia de trabalho: `classe: copia_de_trabalho`, com o programa, a data e o que mudou em `notas`. Limpar risco e mancha, pode. Refazer rosto, roupa, letreiro ou fundo que não se vê é invenção: se alguém fez, marque `ilustrativa: true` e não use para reconhecer ninguém.

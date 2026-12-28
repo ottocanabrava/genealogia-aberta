@@ -11,6 +11,11 @@ Comece pelo que está no Brasil e só depois atravesse o mar. Para pesquisar for
 | Vida aqui | registro de estrangeiro, casamento, sociedade de socorro mútuo, consulado |
 | Ficar ou voltar | naturalização, saída, nova entrada |
 
+## Portugal e Espanha
+- O registro civil começa em 1871 na Espanha e em 1911 em Portugal. Antes, procure nos livros da igreja.
+- Em Portugal, procure o pedido ou registro de passaporte no arquivo do distrito. Pode trazer freguesia, pais, idade e destino. O de Lisboa está na Torre do Tombo.
+- Róis de confessados são listas feitas pelo pároco, casa por casa. Onde sobreviveram, mostram quem morava junto e em que ano alguém deixou de aparecer. Sair da lista não prova emigração nem morte.
+
 ## Migração dentro do Brasil
 Não havia lista. Siga os lugares de nascimento dos filhos, em ordem. Junte jornal, contrato de colônia, título de terra, óbito em outro estado e o que a família conta.
 
