@@ -24,6 +24,8 @@ Os 19 passos valem para toda pesquisa. A coluna "Quem" usa os [agentes](../agent
 | 18 | Ver se rende história ou capítulo | biógrafo | `hypotheses/clues.jsonl`, `family-book/` |
 | 19 | Relatório | coordenador | `reports/` |
 
+No passo 14, anote em `variantes` toda [grafia nova do nome](../research-guides/leitura-de-documentos.md#variações-do-nome) que apareceu.
+
 Os passos 14, 15 e 17 mudam registros: mostre a justificativa, rode `ga.py validar` e deixe zero erros.
 
 ## Autonomia

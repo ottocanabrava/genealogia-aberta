@@ -36,6 +36,9 @@ Dispensa de casamento: "segundo grau igual" são primos-irmãos; "terceiro grau 
 
 Tabela e data que decide se leem na foto, nunca no texto automático. O original não se edita: recorte e contraste vão para `documents/working-copies/`.
 
+## Variações do nome
+Cada grafia nova lida num papel entra em `variantes` na ficha da pessoa, na mesma hora, mesmo que pareça só questão de época (Thereza, Teresa). Vale para nome, sobrenome e nome de casada; apelido vai em `apelidos`. O papel onde apareceu fica registrado na evidência, em `palavras_exatas`. Com a grafia anotada, `ga.py reavaliar` aponta as buscas que ainda não a tentaram.
+
 ## Datar uma foto
 1. Digitalize frente e verso. Se precisar anotar, lápis macio na borda do verso, nunca caneta.
 2. Anote formato, suporte e cartão: tamanho, cantos, cor, borda, marca do papel.
