@@ -172,9 +172,11 @@ def paginas(fontes):
     for f in fontes:
         inst[f["institution_type"]].append(f["source_id"])
     t += ["", "| Instituição | Fontes |", "|---|---|"] + [f"| {i.replace('_', ' ')} | {', '.join(ids)} |" for i, ids in sorted(inst.items())]
-    for c, titulo in CATEGORIA.items():
-        # cada fonte aparece uma vez, na categoria principal
-        t += ["", f"## {titulo}", "", cab] + [linha(f) for f in fontes if f["source_type"][0] == c]
+    for c, titulo in [*CATEGORIA.items(), (None, "A classificar")]:
+        # cada fonte aparece uma vez, na categoria principal; sem categoria, fica no fim
+        grupo = [linha(f) for f in fontes if (f["source_type"] or [None])[0] == c]
+        if c or grupo:
+            t += ["", f"## {titulo}", "", cab] + grupo
     return "\n".join(t) + "\n"
 
 

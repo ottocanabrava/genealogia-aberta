@@ -2,7 +2,7 @@
 
 Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não edite à mão. A ficha completa de cada fonte, com restrições e notas, está lá.
 
-108 fontes. Os cartórios de registro civil do país estão em [registry-offices.csv](registry-offices.csv): use `fontes.py cartorios --municipio NOME`.
+109 fontes. Os cartórios de registro civil do país estão em [registry-offices.csv](registry-offices.csv): use `fontes.py cartorios --municipio NOME`.
 
 "Não verificada" quer dizer que ninguém testou a pesquisa. O endereço pode até abrir. "?" é o que não se sabe.
 
@@ -39,7 +39,7 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | cartorio | PUB0076, PUB0077, PUB0078 |
 | central registro civil | PUB0002, PUB0003, PUB0080, PUB0081, PUB0083, PUB0089 |
 | instituicao religiosa | PUB0009, PUB0010, PUB0090, PUB0091, PUB0092, PUB0093 |
-| outra | PUB0006, PUB0018, PUB0019, PUB0023, PUB0030, PUB0034, PUB0039, PUB0048, PUB0050, PUB0051, PUB0055, PUB0060, PUB0062, PUB0066, PUB0072, PUB0073, PUB0075, PUB0100, PUB0101, PUB0106 |
+| outra | PUB0006, PUB0018, PUB0019, PUB0023, PUB0030, PUB0034, PUB0039, PUB0048, PUB0050, PUB0051, PUB0055, PUB0060, PUB0062, PUB0066, PUB0072, PUB0073, PUB0075, PUB0100, PUB0101, PUB0106, PUB0109 |
 | plataforma privada | PUB0001, PUB0007, PUB0008, PUB0036, PUB0037, PUB0043 |
 | tribunal | PUB0004, PUB0012, PUB0013, PUB0014, PUB0056, PUB0058, PUB0079, PUB0082 |
 | universidade | PUB0005, PUB0031, PUB0038, PUB0044, PUB0049, PUB0057, PUB0064, PUB0067, PUB0069, PUB0074, PUB0097, PUB0102, PUB0104, PUB0105, PUB0108 |
@@ -196,3 +196,9 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | PUB0073 | [Associação Brasileira de História Oral](https://www.historiaoral.org.br) | Brasil | séculos 20 e 21 | só informação e contato | não | não | não | não verificada |
 | PUB0074 | [Laboratório de História Oral e Imagem](https://www2.ufjf.br/labhoi/) | RJ, MG | séculos 20 e 21 | só informação e contato | não | ? | não | não verificada |
 | PUB0075 | Acervo da própria família | vários países | memória de até quatro gerações | só recebe pedido | não | não | não | não verificada |
+
+## A classificar
+
+| Nº | Fonte | Onde | Período | O que o site faz | Busca por nome | Cadastro | Pago | Situação |
+|---|---|---|---|---|---|---|---|---|
+| PUB0109 | [Parentesco](https://www.parentesco.com.br/index.php?mpg=02.00.00) | vários países | desconhecida | só informação e contato | ? | ? | ? | não verificada |

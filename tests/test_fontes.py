@@ -72,6 +72,11 @@ class Fontes(unittest.TestCase):
         self.assertNotIn("@", linhas)
         self.assertNotRegex(linhas, r"\(\d{2}\) ?\d{4}")
 
+    def test_fonte_ainda_sem_categoria_entra_na_lista(self):
+        texto = fontes.paginas([*self.todas, self.f(9, name="Sem tipo", source_type=[])])
+        self.assertIn("Sem tipo", texto.split("## A classificar")[1])
+        self.assertNotIn("## A classificar", fontes.paginas(self.todas))
+
     def test_paginas_em_dia_e_ligacoes_dos_dois_lados(self):
         f = fontes.carregar()
         self.assertEqual((ga.RAIZ / "sources/README.md").read_text("utf-8"), fontes.paginas(f), "rode fontes.py paginas")
