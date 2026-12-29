@@ -403,6 +403,19 @@ class NoNavegador(unittest.TestCase):
         self.assertIn("tipo=migracao", self.p.url)
         self.assertEqual(self.p.locator(".assentos > li").count(), 2)
 
+    def test_lembranca_monta_a_mensagem_sem_enviar_nada(self):
+        self.abre("pessoa/P0003")
+        self.p.evaluate("() => { delete Navigator.prototype.share; }")
+        self.p.locator(".lembrar summary").click()
+        self.p.fill(".lembrar [name=de]", "Prima Inventada")
+        self.p.fill(".lembrar [name=texto]", "Ela cantava na janela.")
+        self.p.locator(".lembrar [type=submit]").click()
+        pronta = self.p.input_value(".lembrar [name=pronta]")
+        for trecho in ("(P0003)", "De: Prima Inventada", "Ela cantava na janela."):
+            self.assertIn(trecho, pronta)
+        self.assertLessEqual(self.p.evaluate("document.documentElement.scrollWidth - innerWidth"), 0)
+        self.assertEqual(self.erros, [])
+
     def test_ponto_no_mar_mostra_paises_em_volta(self):
         self.p.goto(self.url)
         nomes = self.p.evaluate("""() => {

@@ -25,7 +25,15 @@ Nem toda família tem esse costume. Comece pelos papéis e **leve de volta o que
 - Anote a lembrança **depois** da leitura como tal: ela pode ter sido puxada pelo texto. Pergunte o que a pessoa já sabia antes.
 - História que se sabia por cima vira pista, com fontes para testar.
 
-## Bíblia e caderno de família
+## Mensagem que chega pelo Atlas
+1. Guarde o texto como veio, num arquivo em `documents/originals/`, e registre em `documents`.
+2. Cada frase útil vira evidência: `primaria` se a pessoa viu, `secundaria` se ouviu, `indeterminada` se não disse.
+3. O que ela corrige vira contradição ou pergunta. A ficha só muda depois de conferir.
+4. O número entre parênteses diz de quem é a página. Confira se o relato fala mesmo dessa pessoa.
+
+É relato: não publica nada e não sobe o nível de nenhuma ligação sozinho.
+
+
 Veja o ano de impressão. Fato anterior a ele foi anotado depois. Anos de fatos com a mesma letra e tinta indicam cópia feita de uma vez. Nos dois casos, a informação é `secundaria` até prova em contrário. Anote quem guardou o volume e fotografe o que estiver solto dentro, antes de tirar do lugar.
 
 ## Cuidado

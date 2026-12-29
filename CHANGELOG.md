@@ -1,6 +1,7 @@
 # Mudanças
 
 ## Em andamento
+- Atlas: o parente escreve uma lembrança ou correção na página da pessoa e manda a mensagem pronta.
 - `ga.py retomar` junta, por pessoa, o que está em aberto e o próximo passo.
 - `gedcom.py` importa uma árvore GEDCOM para um arquivo vazio, sem tratar nada como provado.
 - Método para livro sem índice e campo `imagens_vistas` nas buscas.

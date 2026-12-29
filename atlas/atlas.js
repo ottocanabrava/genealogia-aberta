@@ -343,6 +343,17 @@ function vidas(ps, evs, y) {
 
 // ---------- páginas ----------
 let rota = "", tocando = null;
+const lembrar = p => D.para !== "publico" && h`<details class="lembrar"><summary>Contar uma lembrança ou corrigir algo</summary><form data-lembranca="${p.id}"><p>Escreva com as suas palavras. Nada muda nesta página: a mensagem vai para quem cuida do arquivo, e é você quem envia.</p><label>Seu nome<input type="text" name="de" required autocomplete="name"></label><label>O que você lembra, ou o que está errado<textarea name="texto" rows="5" required></textarea></label><p class="miudo">Diga se você viu ou se ouviu contar, e de quem.</p><p class="acoes"><button type="submit">Preparar mensagem</button></p><div hidden><label>Mensagem pronta<textarea name="pronta" rows="8" readonly></textarea></label><p class="miudo" role="status"></p></div></form></details>`;
+function envia(f) {
+  const v = new FormData(f), p = R.get(f.dataset.lembranca), saida = f.elements.pronta, aviso = $("[role=status]", f);
+  saida.value = `Lembrança ou correção para o arquivo "${C.titulo}"\nSobre: ${p.nome} (${p.id})\nDe: ${v.get("de").trim()}\nEscrita em: ${new Date().toLocaleDateString("pt-BR")}\n\n${v.get("texto").trim()}`;
+  saida.closest("div").hidden = false; saida.select();
+  const manual = () => { aviso.textContent = "Copie o texto acima e mande para quem lhe enviou o Atlas."; };
+  if (navigator.share) navigator.share({ text: saida.value }).then(() => { aviso.textContent = "Entregue ao aplicativo que você escolheu."; }, manual);
+  else if (navigator.clipboard) navigator.clipboard.writeText(saida.value).then(() => { aviso.textContent = "Copiada. Cole numa conversa com quem lhe enviou o Atlas."; }, manual);
+  else manual();
+}
+
 const PAGINAS = {
   ""() {
     const capa = R.get(C.capa), foto = capa?.formato === "imagem", ref = R.get(C.partida), anosTodos = D.events.filter(e => e.pessoas?.length).map(e => ano(e.data)), i = Math.min(...anosTodos), f = Math.max(...anosTodos);
@@ -401,7 +412,7 @@ const PAGINAS = {
       ${secao("O que não fecha", duvidas(de("conflicts"), de("hypotheses")))}${secao("O que ainda procuramos", perguntas(de("questions")))}
       ${secao("Fontes", fontesDe(evs, docs, D.evidence.filter(e => e.pessoas?.includes(id))))}
       ${secao("Buscas feitas", de("searches").length > 0 && h`<ul class="assentos">${de("searches").map(s => h`<li><span class="ao-lado">${dataTxt(s.data)}</span><p>${s.onde}: ${s.termos.join("; ")}</p><p class="miudo">${s.resultado}${s.achado ? `. ${s.achado}` : ""}${s.limitacoes ? `. Limite: ${s.limitacoes}` : ""}</p></li>`)}</ul>`)}
-      ${secao("Notas do pesquisador", p.notas?.length && h`<ul>${p.notas.map(n => h`<li>${n}</li>`)}</ul>`)}`)];
+      ${secao("Notas do pesquisador", p.notas?.length && h`<ul>${p.notas.map(n => h`<li>${n}</li>`)}</ul>`)}${lembrar(p)}`)];
   },
   arvore(id, P) {
     id = R.get(id) ? id : C.partida; const p = R.get(id);
@@ -517,6 +528,7 @@ const idDe = t => (t.match(/\((P\d+)\)\s*$/) || [])[1] || (D.people.filter(p => 
 
 function aplica(f) {
   const v = new FormData(f), [r, , P] = ler();
+  if (f.matches("[data-lembranca]")) return envia(f);
   if (f.matches("[data-busca]")) { if (v.get("q").trim()) location.hash = `#/busca?${new URLSearchParams({ q: v.get("q").trim() })}`; return; }
   if (f.matches("[data-ir]")) { const i = idDe(v.get("quem")); if (i) location.hash = troca(P, {}, f.dataset.ir + i); return; }
   if (f.matches("[data-ramo]")) { const i = idDe(v.get("quem")); if (i) location.hash = troca(P, { [f.dataset.ramo]: `${i}:${v.get("tipo")}` }); return; }

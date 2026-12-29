@@ -89,6 +89,9 @@ No registro do documento, marque o pedaço da página:
 - Dois recortes da mesma página são dois documentos com o mesmo arquivo. **Se um deles for reservado, o outro também não sai**, porque a página inteira mostraria os dois.
 - Vale para imagem. Página em PDF precisa virar imagem antes; guarde o PDF também.
 
+## Lembranças e correções
+Na versão da família e na do pesquisador, a página de cada pessoa falecida tem **Contar uma lembrança ou corrigir algo**. O parente escreve, o Atlas monta o texto e ele manda pelo aplicativo que quiser. Nada é enviado sozinho e a página não muda. Na versão pública o botão não aparece. Para guardar o que chegar, veja [história oral](../research-guides/historia-oral.md#mensagem-que-chega-pelo-atlas).
+
 ## Montar uma história
 1. `atlas.py sugerir ARQUIVO` lista histórias que os registros já sustentam: uma vida, um lugar, uma mudança, um ofício, um sobrenome.
 2. `atlas.py sugerir ARQUIVO --gravar "pessoa:P0002"` guarda um rascunho. Ele usa as palavras dos registros, aponta a prova de cada etapa, junta os papéis da mesma fonte e da mesma gente e abre uma etapa de lacuna quando passam mais de 15 anos sem papel.
