@@ -9,6 +9,7 @@ O arquivo da família fica em OUTRA pasta. Este programa recebe o caminho dela.
   ga.py homonimos ARQUIVO [--nome "..."]     mostra quem pode ser repetido ou homônimo
   ga.py ja-pesquisei ARQUIVO "TERMO" [--onde "..."]   evita repetir busca
   ga.py reavaliar ARQUIVO                    lista as buscas que vale a pena refazer
+  ga.py retomar ARQUIVO ["nome ou P0001"]    mostra o que ficou em aberto e o próximo passo
   ga.py indices ARQUIVO                      refaz os índices em indexes/
   ga.py backup ARQUIVO                       cópia compactada em backups/
   ga.py privacidade REPO [--arquivo ARQUIVO] procura dado de família no repo e no histórico Git
@@ -406,6 +407,38 @@ def reavaliar(dados, hoje=None):
     return fila
 
 
+def retomar(dados, quem=None, hoje=None):
+    """Linhas com o que está em aberto, do arquivo todo ou de uma pessoa."""
+    gente = {p["id"]: p for p in dados["people"]}
+    ids, saida = set(), []
+    if quem:
+        ids = {quem} if quem in gente else {p["id"] for p, _, _ in homonimos(dados, quem)}
+        if not ids:
+            return [f"Ninguém no arquivo com '{quem}'."]
+        saida = [f"{i} {gente[i]['nome']}" for i in sorted(ids)]
+    meus = lambda t: [r for r in dados[t] if not ids or ids & set(r.get("pessoas", []))]
+
+    def bloco(titulo, linhas):
+        if linhas:
+            saida.extend(["", titulo, *("  " + x for x in linhas)])
+
+    bloco("Perguntas abertas", [f"{q['id']} {q['pergunta']}" + (f" | caminho: {q['caminho']}" if q.get("caminho") else "")
+                                for q in meus("questions") if q.get("situacao") != "respondida"])
+    bloco("Hipóteses abertas", [f"{h['id']} {h['texto']} | teste: {h['teste']}" for h in meus("hypotheses") if h["situacao"] == "aberta"])
+    bloco("Contradições abertas", [f"{c['id']} {c['assunto']}" for c in meus("conflicts") if c["situacao"] == "aberto"])
+    bloco("Pistas abertas", [f"{x['id']} {x['o_que']} | próximo: {x['proximo_passo']}" for x in meus("clues") if x.get("situacao", "aberta") == "aberta"])
+    bloco("Ligações em que falta algo", [f"{r['id']} {gente[r['de']]['nome']} ({r['tipo']}) de {gente[r['para']]['nome']}: {r['falta']}"
+                                        for r in dados["relationships"] if r.get("falta") and (not ids or ids & {r["de"], r["para"]})])
+    buscas = sorted(meus("searches"), key=lambda s: (s["data"], s["id"]), reverse=True)
+    bloco("Buscas, da mais nova para a mais antiga", [
+        f"{s['id']} {s['data']} {s['onde']} | {s['resultado']}"
+        + "".join(f" | {rotulo}: {s[c]}" for c, rotulo in (("imagens_vistas", "imagens vistas"), ("proximos", "próximo")) if s.get(c))
+        for s in buscas])
+    minhas = {s["id"] for s in buscas}
+    bloco("Vale refazer", [f"{s['id']} {s['onde']}: {' / '.join(por)}" for s, por in reavaliar(dados, hoje) if s["id"] in minhas])
+    return saida or ["Nada em aberto."]
+
+
 # ---------- registrar, índices e cópia ----------
 
 def registrar(arq, tabela, reg, distinto=False):
@@ -419,7 +452,7 @@ def registrar(arq, tabela, reg, distinto=False):
             raise SystemExit("Já existe: " + ", ".join(f"{p['id']} {p['nome']}" for p, _, _ in iguais) + ". Se for outra pessoa, use --outra-pessoa e diga em notas o que separa as duas.")
     if tabela == "searches":
         for s in dados["searches"]:
-            if s["onde"] == reg.get("onde") and s.get("colecao") == reg.get("colecao") and s.get("periodo") == reg.get("periodo") and s["termos"] == reg.get("termos") and s["resultado"] != "falhou" and not reg.get("observacoes"):
+            if s["onde"] == reg.get("onde") and s.get("colecao") == reg.get("colecao") and s.get("periodo") == reg.get("periodo") and s["termos"] == reg.get("termos") and s["resultado"] != "falhou" and s.get("imagens_vistas") == reg.get("imagens_vistas") and not reg.get("observacoes"):
                 raise SystemExit(f"Busca idêntica à {s['id']}, de {s['data']}. Para repetir, explique o motivo em 'observacoes'.")
     ultimo = max((int(r["id"][1:]) for r in dados[tabela]), default=0)
     novo = {"id": f"{esq['x-prefixo']}{ultimo + 1:04}", **{k: v for k, v in reg.items() if k != "id"}}
@@ -624,7 +657,7 @@ def privacidade(repo, arq=None):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    cmd = {n: sub.add_parser(n) for n in ("iniciar", "registrar", "validar", "homonimos", "ja-pesquisei", "reavaliar", "indices", "backup", "privacidade")}
+    cmd = {n: sub.add_parser(n) for n in ("iniciar", "registrar", "validar", "homonimos", "ja-pesquisei", "reavaliar", "retomar", "indices", "backup", "privacidade")}
     for n, p in cmd.items():
         p.add_argument("repo" if n == "privacidade" else "arquivo")
     cmd["registrar"].add_argument("tabela", choices=TABELAS)
@@ -633,6 +666,7 @@ def main(argv=None):
     cmd["ja-pesquisei"].add_argument("termo")
     cmd["ja-pesquisei"].add_argument("--onde")
     cmd["privacidade"].add_argument("--arquivo")
+    cmd["retomar"].add_argument("quem", nargs="?")
     a = ap.parse_args(argv)
 
     if a.cmd == "iniciar":
@@ -660,6 +694,8 @@ def main(argv=None):
         if a.cmd == "homonimos":
             for p, q, motivo in homonimos(dados, a.nome):
                 print(f"{p['id']} {p['nome']}" + (f" | {q['id']} {q['nome']}" if q else "") + f" | {motivo}")
+        elif a.cmd == "retomar":
+            print("\n".join(retomar(dados, a.quem)))
         elif a.cmd == "ja-pesquisei":
             for s in ja_pesquisei(dados, a.termo, a.onde):
                 print(f"{s['id']} | {s['data']} | {s['onde']} | {'; '.join(s['termos'])} | {s['resultado']}")

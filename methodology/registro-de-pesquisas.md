@@ -24,6 +24,7 @@ Não quer dizer que o documento não existe. Por isso há quatro resultados:
 | `onde`, `colecao`, `tipo_documento` | Instituição ou site, fundo, e que papel se procurava |
 | `termos`, `variacoes`, `filtros` | O que foi digitado, exatamente |
 | `resultado`, `achado`, `evidencias` | O que deu |
+| `imagens_vistas` | Em livro folheado: quais imagens foram lidas, como `1-40, 85-92` |
 | `controle` | Teste com um nome que se sabe que está lá. Sem ele, o zero vale pouco |
 | `limitacoes`, `restricoes` | Texto ruim, anos faltando, imagem fechada |
 | `observacoes`, `proximos` | O resto, e para onde ir depois |
@@ -32,6 +33,9 @@ Não quer dizer que o documento não existe. Por isso há quatro resultados:
 
 ## Antes de buscar
 `ga.py ja-pesquisei ARQUIVO "Nome" --onde "Hemeroteca"`. O programa recusa registrar busca idêntica sem motivo em `observacoes`.
+
+## Voltar ao trabalho
+`ga.py retomar ARQUIVO "Nome"` junta perguntas, hipóteses, contradições, buscas e o próximo passo daquela pessoa. Sem nome, mostra o arquivo todo.
 
 ## Quando refazer
 `ga.py reavaliar ARQUIVO` monta a fila, com o motivo de cada uma:

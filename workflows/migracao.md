@@ -7,7 +7,7 @@ Nenhuma pesquisa nova até o passo 8 passar.
 3. **Copie, não mova.** Originais em `documents/originals/`, com nome `AAAA-MM-DD_o-que-e.ext`. O nome antigo vai para `nomes_originais`.
 4. **Duplicidades.** Hash igual: guarde uma cópia e anote os nomes das outras em `duplicatas`. Mesmo papel com hash diferente: guarde as duas.
 5. **Sem data ou sem dono:** nome começa com `sem-data_`, a lacuna vai em `notas` e vira pergunta.
-6. **Dados.** Árvore em GEDCOM entra como `nao_confirmada`. Nenhum nível sobe por estar bonito na árvore.
+6. **Dados.** Árvore em GEDCOM: `python3 scripts/gedcom.py ARQUIVO arvore.ged`, num arquivo novo. Entra como `nao_confirmada`. Nenhum nível sobe por estar bonito na árvore.
 7. **Pesquisas antigas.** Cada busca lembrada vira registro. Sem os termos exatos, use `detalhe: resumo`.
 8. **Confira.** `ga.py validar` com zero erros; contagens batem com a origem por um segundo caminho; `ga.py privacidade` limpo no público; cópia de segurança aberta e testada.
 9. **Relatório** com o que veio, o que não veio e por quê.

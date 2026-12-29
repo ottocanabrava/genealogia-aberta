@@ -36,7 +36,17 @@ Dispensa de casamento: "segundo grau igual" são primos-irmãos; "terceiro grau 
 
 Tabela e data que decide se leem na foto, nunca no texto automático. O original não se edita: recorte e contraste vão para `documents/working-copies/`.
 
-## Variações do nome
+## Livro sem índice
+1. Olhe a capa, o termo de abertura e o total de imagens. Procure índice no começo ou no fim.
+2. Veja em que ordem está: data, letra do nome, freguesia. Às vezes a ordem recomeça no meio.
+3. Se for por data, abra imagens espaçadas até cercar o ano. Depois leia o trecho em sequência, com margens e folhas soltas.
+4. Anote número da imagem e número da folha separados: quase nunca coincidem.
+5. Registre a busca com `imagens_vistas`, inclusive se parar no meio. Na próxima vez, comece da seguinte.
+6. Só chame de negativo se o trecho foi lido inteiro. Folha faltando ou ilegível vai em `limitacoes`.
+
+Na letra difícil, peça a outra pessoa que leia **sem saber o nome que você espera**. Leituras diferentes ficam como dúvida.
+
+
 Cada grafia nova lida num papel entra em `variantes` na ficha da pessoa, na mesma hora, mesmo que pareça só questão de época (Thereza, Teresa). Vale para nome, sobrenome e nome de casada; apelido vai em `apelidos`. O papel onde apareceu fica registrado na evidência, em `palavras_exatas`. Com a grafia anotada, `ga.py reavaliar` aponta as buscas que ainda não a tentaram.
 
 ## Datar uma foto

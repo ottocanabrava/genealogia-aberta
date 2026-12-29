@@ -10,6 +10,8 @@ O arquivo da família fica **fora** deste repositório.
 | Começar | `python3 scripts/atlas.py comecar ../private-family-archive` |
 | Trazer acervo antigo | [migracao.md](../../workflows/migracao.md) |
 | Guardar um registro | `python3 scripts/ga.py registrar ARQUIVO people < ficha.json` |
+| Importar árvore GEDCOM | `python3 scripts/gedcom.py ARQUIVO arvore.ged` |
+| Retomar de onde parou | `python3 scripts/ga.py retomar ARQUIVO "Nome"` |
 | Conferir | `python3 scripts/ga.py validar ARQUIVO` |
 | Rotina do mês | [manutencao.md](../../workflows/manutencao.md) |
 

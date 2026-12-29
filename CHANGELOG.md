@@ -1,6 +1,9 @@
 # Mudanças
 
 ## Em andamento
+- `ga.py retomar` junta, por pessoa, o que está em aberto e o próximo passo.
+- `gedcom.py` importa uma árvore GEDCOM para um arquivo vazio, sem tratar nada como provado.
+- Método para livro sem índice e campo `imagens_vistas` nas buscas.
 - Atlas Familiar (`atlas.py`): árvore, mapa, tempo, documentos, biografias e histórias em etapas, em três versões de acesso.
 - Página de entrada personalizada para cada arquivo e começo guiado.
 - Tabelas novas e opcionais, `places` e `narratives`; campo `acesso` nos registros.

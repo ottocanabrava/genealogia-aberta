@@ -53,6 +53,18 @@ class Caso(unittest.TestCase):
         self.assertTrue(any(trecho in e for e in erros), f"esperava '{trecho}' em {erros}")
 
     # integridade dos registros
+    def test_retomar_junta_o_que_esta_aberto(self):
+        self.d["questions"] = [{"id": "Q0001", "pergunta": "Onde Teresa morreu?", "quem": "pesquisa", "pessoas": ["P0001"]}]
+        self.d["searches"][0]["imagens_vistas"] = "1-40"
+        self.d["searches"][0]["proximos"] = "seguir da imagem 41"
+        self.valida()
+        dados, _ = ga.ler(self.arq)
+        texto = "\n".join(ga.retomar(dados, "Thereza Mello Jatobá"))
+        for trecho in ("P0001", "Onde Teresa morreu?", "imagens vistas: 1-40", "próximo: seguir da imagem 41"):
+            self.assertIn(trecho, texto)
+        self.assertNotIn("Onde Teresa", "\n".join(ga.retomar(dados, "P0002")))
+        self.assertIn("Ninguém", ga.retomar(dados, "Fulano Inexistente")[0])
+
     def test_base_valida(self):
         self.assertEqual(self.valida(), ([], []))
 

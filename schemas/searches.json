@@ -81,6 +81,9 @@
         "x-ref": "evidence"
       }
     },
+    "imagens_vistas": {
+      "type": "string"
+    },
     "controle": {
       "type": "string"
     },
