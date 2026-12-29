@@ -1,6 +1,7 @@
 # Mudanças
 
 ## Em andamento
+- Guias de truques do FamilySearch e de quando a linha direta trava.
 - Recado escondido para IA: regra para avisar a pessoa e teste que varre o repositório.
 - Programas de apoio atualizados pelo Genealogia Brasil: a matrícula confere o dígito, o PDF aceita intervalo de páginas e foto.
 - `ga.py pontes` mostra os grupos sem ligação provada e as pistas entre eles.

@@ -17,6 +17,13 @@ O papel está no lugar que mandava **naquele ano**, não no de hoje.
 
 Guarde no arquivo da família em `historical-context/lugares.md`: nome de hoje, nomes antigos, a quem pertencia e de que ano a que ano.
 
+## Onde está o papel de um lugar novo
+- Registro civil: no cartório do município de origem, ou num cartório de distrito anterior à emancipação.
+- Inventário e processo: na sede da comarca da época.
+- Igreja: na paróquia que atendia o lugar, e os livros na cúria da diocese daquele tempo.
+- No FamilySearch, busque pelo município de origem e pelo nome antigo do distrito.
+- O IBGE Cidades conta a formação em "Histórico". A *Enciclopédia dos Municípios Brasileiros*, dos anos 1950, está no Wikimedia Commons.
+
 ## O que engana
 - Dois lugares com o mesmo nome no mesmo estado.
 - Ficha que traz o município de hoje num registro de 1850.
