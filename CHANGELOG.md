@@ -1,6 +1,7 @@
 # Mudanças
 
 ## Em andamento
+- Dúvida de leitura em manuscrito: mostrar o recorte e pedir a leitura da pessoa antes de dizer a sua.
 - Guia de Minas Gerais, com fontes novas no catálogo.
 - Atlas: árvore em leque, com quatro gerações de antepassados.
 - Atlas: o parente escreve uma lembrança ou correção na página da pessoa e manda a mensagem pronta.

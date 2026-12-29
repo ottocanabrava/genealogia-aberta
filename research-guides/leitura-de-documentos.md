@@ -36,6 +36,16 @@ Dispensa de casamento: "segundo grau igual" são primos-irmãos; "terceiro grau 
 
 Tabela e data que decide se leem na foto, nunca no texto automático. O original não se edita: recorte e contraste vão para `documents/working-copies/`.
 
+## Dúvida que a família pode resolver
+Quem conhece a família reconhece um sobrenome local, um apelido ou uma fazenda que o leitor de fora erra. Pergunte quando a dúvida muda nome, data, lugar, filiação ou parentesco.
+
+1. Mostre o recorte ampliado, com a linha inteira em volta, e diga o número da imagem.
+2. Se houver, mostre outro trecho do mesmo escrivão, com a mesma letra numa palavra que se lê bem.
+3. Pergunte "o que você lê aqui?" **antes** de dizer a sua leitura. Quem ouve um nome passa a ver o nome.
+4. A resposta é uma leitura, não uma prova. Anote quem leu e quando, nas `notas` do documento. Se divergir, a marca `[Curió/Cunha?]` fica até outro papel decidir.
+
+O recorte é cópia de trabalho: vai para `documents/working-copies/` no arquivo privado, e o original não muda. Sem a imagem em mãos (site com login), peça à pessoa que baixe a página.
+
 ## Livro sem índice
 1. Olhe a capa, o termo de abertura e o total de imagens. Procure índice no começo ou no fim.
 2. Veja em que ordem está: data, letra do nome, freguesia. Às vezes a ordem recomeça no meio.
