@@ -151,6 +151,7 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | PUB0104 | [Repositório Institucional da UFS](https://ri.ufs.br/simple-search?query=) | SE | séculos 17 a 20 | pesquisa no site | em parte | não | não | funciona |
 | PUB0105 | [Repositório Institucional da UFBA](https://repositorio.ufba.br) | BA | séculos 17 a 20 | pesquisa no site | em parte | não | não | funciona, com restrição |
 | PUB0107 | [Biblioteca Digital do Arquivo Nacional (BDAN)](https://bdan.an.gov.br) | Brasil | desconhecido | pesquisa no site | ? | não | não | não verificada |
+| PUB0109 | [Parentesco](https://www.parentesco.com.br/index.php?mpg=09.00.00&ver=por) | Brasil | desconhecida | pesquisa no site | sim | ? | ? | não verificada |
 
 ## Registros profissionais e militares
 
@@ -196,9 +197,3 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | PUB0073 | [Associação Brasileira de História Oral](https://www.historiaoral.org.br) | Brasil | séculos 20 e 21 | só informação e contato | não | não | não | não verificada |
 | PUB0074 | [Laboratório de História Oral e Imagem](https://www2.ufjf.br/labhoi/) | RJ, MG | séculos 20 e 21 | só informação e contato | não | ? | não | não verificada |
 | PUB0075 | Acervo da própria família | vários países | memória de até quatro gerações | só recebe pedido | não | não | não | não verificada |
-
-## A classificar
-
-| Nº | Fonte | Onde | Período | O que o site faz | Busca por nome | Cadastro | Pago | Situação |
-|---|---|---|---|---|---|---|---|---|
-| PUB0109 | [Parentesco](https://www.parentesco.com.br/index.php?mpg=02.00.00) | vários países | desconhecida | só informação e contato | ? | ? | ? | não verificada |
