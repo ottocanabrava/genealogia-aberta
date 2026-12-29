@@ -62,6 +62,8 @@ Rita casou em 1921 com Otávio, tipógrafo. Dez anos depois, foi ela quem declar
 
 <img src="docs/imagens/atlas-arvore.jpg" alt="Tela do Atlas: árvore com Rita no centro, os pais acima, o marido ao lado e a filha abaixo" width="100%">
 
+A mesma família também abre em leque: a pessoa no centro, quatro gerações em volta, e cada lugar vazio mostrando o que falta achar.
+
 De um nome e um ano saíram uma viagem, dois portos, um naufrágio e quatro gerações. Na sua família o enredo é outro, e pode ser que nem tudo apareça. Mas dá para começar com pouco.
 
 ## O que dá para descobrir
@@ -85,10 +87,12 @@ Estas telas são do programa, com a família inventada:
 
 Em qualquer tela, toque em "Documentado" ou "Hipótese" e aparece de onde veio a informação.
 
+E o parente que lembrar de algo, ou achar um erro, escreve na página da pessoa. O Atlas monta a mensagem, e ele manda para você. Nada entra no arquivo sozinho.
+
 ### O que já funciona e o que não
 | | |
 |---|---|
-| **Pronto** | Atlas (árvore, biografias, mapas, tempo, documentos, histórias, busca e ramos), arquivo da família, conferência de provas, histórico de buscas, homônimos, cópia de segurança |
+| **Pronto** | Atlas (árvore, leque, biografias, mapas, tempo, documentos, histórias, busca e ramos), arquivo da família, importação de GEDCOM, conferência de provas, histórico de buscas, homônimos, cópia de segurança |
 | **Pronto, mas incompleto** | catálogo de fontes: muitas ainda não foram testadas a fundo, e cada uma diz isso |
 | **Ideia, sem data** | mapa com as divisões de cada época, Atlas em outras línguas |
 
@@ -107,6 +111,14 @@ python3 scripts/atlas.py comecar ../private-family-archive
 ```
 Ele pergunta o nome da família, os sobrenomes e por quem começar. Pode pular o que não souber. No fim, a pasta já tem uma página de entrada e o Atlas.
 
+Já tem a árvore em outro programa ou site? Exporte em GEDCOM e importe num arquivo novo, ainda vazio. Tudo entra como não confirmado, porque árvore não é prova:
+```
+python3 scripts/gedcom.py ../private-family-archive arvore.ged
+```
+Parou há um tempo? Este comando mostra o que ficou em aberto e o próximo passo:
+```
+python3 scripts/ga.py retomar ../private-family-archive
+```
 E ache onde procurar:
 ```
 python3 scripts/fontes.py buscar --uf SP --municipio Santos --tipo obito
@@ -140,7 +152,7 @@ Gastei mais horas do que precisava, mas aprendi muito. Quando vi que o jotage041
 Primeiro organizar, depois investigar, por fim contar. O método segue o [padrão de prova genealógica](methodology/padrao-de-prova.md) e cabe em perguntas: que papel responderia a isto? Quem informou estava lá? O que pesa contra?
 
 - **[Metodologia](methodology/README.md):** níveis de certeza, homônimos, contradições.
-- **[Guias de pesquisa](research-guides/README.md):** cartório, igreja, jornal, imigração, letra antiga, escravizados e libertos.
+- **[Guias de pesquisa](research-guides/README.md):** cartório, igreja, jornal, imigração, letra antiga, livro sem índice, escravizados e libertos, e um só de [Minas Gerais](research-guides/minas-gerais.md).
 - **[Investigação em 19 passos](workflows/investigacao.md)** e os outros [fluxos](workflows/README.md).
 - **[Histórico de buscas](methodology/registro-de-pesquisas.md):** o programa avisa se você já procurou aquilo e quando vale tentar de novo.
 

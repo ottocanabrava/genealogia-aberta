@@ -20,7 +20,9 @@ It was built in Brazil, for Brazilian records, and the guides are in Portuguese.
 ## The Family Atlas
 <img src="docs/imagens/atlas-historia.jpg" alt="A guided story step, with the baptism record and a map beside the text. Fictional family." width="100%">
 
-Your archive becomes something people can explore: a tree that opens one branch at a time, maps, a timeline, documents and guided stories. Every statement links to its evidence, and conflicting versions stay side by side. It is a plain HTML page: no server, no internet, no install beyond Python 3.9. The interface is in Portuguese.
+Your archive becomes something people can explore: a tree that opens one branch at a time, an ancestor fan chart, maps, a timeline, documents and guided stories. Every statement links to its evidence, and conflicting versions stay side by side. It is a plain HTML page: no server, no internet, no install beyond Python 3.9. Relatives can send back a memory or a correction from a person's page. The interface is in Portuguese.
+
+An existing tree can be imported from GEDCOM into an empty archive, with everything marked as unconfirmed.
 
 Try it with the fictional family:
 ```
@@ -35,7 +37,7 @@ python3 scripts/atlas.py comecar ../private-family-archive
 
 ## What is inside
 - [Methodology](methodology/README.md) based on the Genealogical Proof Standard.
-- [Research guides](research-guides/README.md) for Brazilian civil, church, press, immigration and court records.
+- [Research guides](research-guides/README.md) for Brazilian civil, church, press, immigration and court records, plus one for [Minas Gerais](research-guides/minas-gerais.md).
 - [Catalog](sources/README.md) of 114 sources, plus the official list of civil registry offices.
 - [Enslaved and freed people](research-guides/escravizados-e-libertos.md) (in Portuguese): step by step, sources in Bahia, Sergipe and Minas Gerais, and how to download.
 - [Eight agents](agents) and [seven skills](skills) for Claude Code. All of it also works without AI.
