@@ -112,6 +112,15 @@ details>summary{cursor:pointer;font:700 1rem/1.4 var(--fala);padding:.6rem 0}
 .arvore path{fill:none;stroke:var(--tinta);stroke-width:2}
 .arvore path.duvida{stroke-dasharray:3 6}
 .arvore path.casal{stroke:var(--margem);stroke-width:3}
+.leque svg{position:static;pointer-events:auto}
+.leque path{fill:var(--papel);stroke:var(--tinta);stroke-width:1.5}
+.leque path.vago{stroke:var(--pauta);fill:none}
+.leque a:hover path:not(.centro),.leque a:focus-visible path:not(.centro){fill:var(--leve)}
+.leque a:focus-visible path{stroke:var(--margem);stroke-width:4}
+.leque path.centro{fill:var(--tinta)}
+.leque text{font:600 16px var(--texto);fill:var(--tinta)}
+.leque text.centro{fill:var(--papel)}
+.leque .datas{font:400 14px var(--fala)}
 .no{position:absolute;width:176px;background:var(--papel);border:1.5px solid var(--tinta);border-left:4px solid var(--margem)}
 .no>a{display:block;padding:.4rem .55rem .45rem;text-decoration:none;font-weight:600;font-size:1.06rem;line-height:1.15;min-height:76px}
 .no>a:hover{background:var(--leve)}

@@ -371,7 +371,7 @@ class NoNavegador(unittest.TestCase):
 
     def test_toda_pagina_abre_sem_erro_e_cabe_na_tela(self):
         d = ga.ler(EXEMPLO)[0]
-        rotas = ["", "historias", "pessoas", "arvore", "ramos", "lugares", "tempo", "tempo?ano=1900", "documentos", "historia/N0001/ler", "busca?q=bento", "texto/010-teresa"]
+        rotas = ["", "historias", "pessoas", "arvore", "leque", "leque/P0003", "ramos", "lugares", "tempo", "tempo?ano=1900", "documentos", "historia/N0001/ler", "busca?q=bento", "texto/010-teresa"]
         rotas += [f"registro/{r['id']}" for t in ("people", "places", "documents", "events", "narratives", "evidence", "sources") for r in d[t]]
         for largura in (390, 820, 1280):
             self.p.set_viewport_size({"width": largura, "height": 844})
@@ -414,6 +414,17 @@ class NoNavegador(unittest.TestCase):
         for trecho in ("(P0003)", "De: Prima Inventada", "Ela cantava na janela."):
             self.assertIn(trecho, pronta)
         self.assertLessEqual(self.p.evaluate("document.documentElement.scrollWidth - innerWidth"), 0)
+        self.assertEqual(self.erros, [])
+
+    def test_leque_poe_pai_a_esquerda_e_recentra(self):
+        self.abre("arvore/P0003")
+        self.p.get_by_role("link", name="Ver em leque").click()
+        self.desenhou()
+        caixa = lambda papel: self.p.locator(f'.leque a[aria-label*=", {papel}"]').first.bounding_box()["x"]
+        self.assertLess(caixa("pai"), caixa("mãe"))
+        self.p.locator('.leque a[aria-label*=", pai"]').first.dispatch_event("click")
+        self.desenhou()
+        self.assertNotIn("P0003", self.p.url)
         self.assertEqual(self.erros, [])
 
     def test_ponto_no_mar_mostra_paises_em_volta(self):

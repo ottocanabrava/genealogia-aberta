@@ -303,7 +303,7 @@ function arvore(id, P) {
   const fio = ([a, b]) => { const [c, d] = a.y < b.y ? [a, b] : [b, a], y1 = py(c) + alt, y2 = py(d), m = (y1 + y2) / 2; return h`<path class="${duvida(b.r) ? "duvida" : ""}" d="M${meio(c)} ${y1}V${m}H${meio(d)}V${y2}"/>`; };
   const fc = nos.find(n => n.id === id && !n.solto), casal = nos.filter(n => n.papel === "casal").at(-1), pai = cima.kids[0], ult = nos.filter(n => n.papel === "irmão(ã)").at(-1);
   const yIrmaos = pai && (py(pai) + alt + py(cima)) / 2;
-  return h`<p class="acoes"><a class="botao cheio" href="#/pessoa/${id}">Ler sobre ${foco.nome.split(" ")[0]}</a><button type="button" data-escala="1.25">Aproximar</button><button type="button" data-escala="0.8">Afastar</button></p>
+  return h`<p class="acoes"><a class="botao cheio" href="#/pessoa/${id}">Ler sobre ${foco.nome.split(" ")[0]}</a><a class="botao" href="#/leque/${id}">Ver em leque</a><button type="button" data-escala="1.25">Aproximar</button><button type="button" data-escala="0.8">Afastar</button></p>
     <div class="arvore" tabindex="0" role="group" aria-label="Árvore de ${foco.nome}" data-foco="${meio(fc)} ${py(fc)}"><div class="chao" style="width:${W}px;height:${H}px"><svg width="${W}" height="${H}" aria-hidden="true">
       ${fios.map(fio)}${casal ? h`<path class="casal" d="M${px(fc) + 176} ${py(fc) + 38}H${px(casal)}"/>` : ""}
       ${ult && pai ? h`<path d="M${meio(fc)} ${yIrmaos}H${meio(ult)}"/>${nos.filter(n => n.papel === "irmão(ã)").map(n => h`<path d="M${meio(n)} ${yIrmaos}V${py(n)}"/>`)}` : ""}</svg>${nos.map(no)}</div></div>
@@ -320,6 +320,36 @@ function ligaArvore(centra) {
   const c = $(".chao", a), [x, y] = a.dataset.foco.split(" ").map(Number);
   c.style.transform = `scale(${escala})`; c.style.margin = `0 ${c.offsetWidth * (escala - 1)}px ${c.offsetHeight * (escala - 1)}px 0`;
   if (centra) { a.scrollLeft = x * escala - a.clientWidth / 2; a.scrollTop = y * escala - a.clientHeight / 2 + 40; }
+}
+
+// meio círculo: quem é o centro embaixo, pai sempre à esquerda da mãe, quatro gerações acima
+function leque(id) {
+  const foco = R.get(id), C0 = 580, RAIOS = [90, 200, 310, 420, 560], setores = [];
+  let vagas = [{ id }];
+  for (let g = 1; g < RAIOS.length; g++) {
+    vagas = vagas.flatMap(v => ["pai", "mae"].map(tipo => {
+      const l = v.id ? pais(v.id).filter(x => x.p && x.r.tipo === tipo).sort((a, b) => FIRME.has(b.r.nivel) - FIRME.has(a.r.nivel)) : [];
+      return l.length ? { id: l[0].p.id, r: l[0].r, outras: l.length - 1, tipo } : { tipo };
+    }));
+    vagas.forEach((v, i) => setores.push({ ...v, g, i }));
+  }
+  const ponto = (r, a) => `${(C0 + r * Math.cos(a)).toFixed(1)} ${(C0 - r * Math.sin(a)).toFixed(1)}`;
+  const curto = t => t.length > 18 ? t.slice(0, 17) + "…" : t;
+  const setor = ({ id: quem, r, outras, tipo, g, i }) => {
+    const w = Math.PI / 2 ** g, a0 = Math.PI - i * w, a1 = a0 - w, [r0, r1] = [RAIOS[g - 1], RAIOS[g]];
+    const d = `M${ponto(r1, a0)}A${r1} ${r1} 0 0 1 ${ponto(r1, a1)}L${ponto(r0, a1)}A${r0} ${r0} 0 0 0 ${ponto(r0, a0)}Z`;
+    if (!quem) return h`<path class="vago" d="${d}"/>`;
+    const p = R.get(quem), meio = a0 - w / 2, graus = meio * 180 / Math.PI, [primeiro, ...resto] = p.nome.split(" ");
+    // nas três primeiras voltas o nome acompanha o arco; na última, vai no sentido do raio
+    const giro = g < 4 ? 90 - graus : graus > 90 ? 180 - graus : -graus, [x, y] = ponto((r0 + r1) / 2, meio).split(" ");
+    const falta = r && !FIRME.has(r.nivel), rotulo = [p.nome, tipo === "pai" ? "pai" : "mãe", anos(p), falta ? NIVEL[r.nivel][1] : "", outras ? "há outra versão" : ""].filter(Boolean).join(", ");
+    return h`<a href="#/leque/${quem}" aria-label="${rotulo}"><title>${rotulo}</title><path class="${falta || outras ? "duvida" : ""}" d="${d}"/><text transform="translate(${x} ${y}) rotate(${giro.toFixed(1)})" text-anchor="middle"><tspan x="0" y="-12">${curto(primeiro)}</tspan><tspan x="0" y="6">${curto(resto.join(" "))}</tspan><tspan class="datas" x="0" y="23">${anos(p)}</tspan></text></a>`;
+  };
+  const achados = setores.filter(s => s.id).length;
+  return h`<p class="acoes"><a class="botao cheio" href="#/pessoa/${id}">Ler sobre ${foco.nome.split(" ")[0]}</a><a class="botao" href="#/arvore/${id}">Ver em ramos</a><button type="button" data-escala="1.25">Aproximar</button><button type="button" data-escala="0.8">Afastar</button></p>
+    <p class="miudo">${achados} de ${setores.length} lugares preenchidos em quatro gerações. Pai à esquerda, mãe à direita. Contorno tracejado: não confirmado ou com outra versão.</p>
+    <div class="arvore" tabindex="0" role="group" aria-label="Antepassados de ${foco.nome} em leque" data-foco="${C0} ${C0}"><div class="chao leque" style="width:1160px;height:690px"><svg width="1160" height="690">${setores.map(setor)}
+      <a href="#/pessoa/${id}" aria-label="${foco.nome}"><path class="centro" d="M${C0 - 90} ${C0}A90 90 0 0 1 ${C0 + 90} ${C0}V${C0 + 90}H${C0 - 90}Z"/><text class="centro" x="${C0}" y="${C0}" text-anchor="middle"><tspan x="${C0}" dy="-12">${curto(foco.nome.split(" ")[0])}</tspan><tspan x="${C0}" dy="19">${curto(foco.nome.split(" ").slice(1).join(" "))}</tspan><tspan class="datas" x="${C0}" dy="19">${anos(foco)}</tspan></text></a></svg></div></div>`;
 }
 
 // ---------- tempo ----------
@@ -419,6 +449,11 @@ const PAGINAS = {
     if (!p) return ["Árvore", folha("Árvore", "", vazio("Ainda não há pessoas neste arquivo.", ""))];
     return [`Árvore de ${p.nome}`, folha(p.nome, "Toque num nome para trazê-lo ao centro.", h`<form class="filtros" data-ir="arvore/"><label>Centrar em<input type="text" name="quem" list="gente" placeholder="Digite um nome" autocomplete="off"></label></form>${filtros(P)}${arvore(id, P)}`)];
   },
+  leque(id) {
+    id = R.get(id) ? id : C.partida; const p = R.get(id);
+    if (!p) return ["Árvore em leque", folha("Árvore em leque", "", vazio("Ainda não há pessoas neste arquivo.", ""))];
+    return [`Leque de ${p.nome}`, folha(p.nome, "Toque num antepassado para trazê-lo ao centro.", leque(id))];
+  },
   lugares(_, P) {
     const g = lista(P), evs = eventos(P).filter(e => e.tipo !== "contexto" && (e.lugar || e.lugar_de)), um = g.length === 1 && R.get(g[0]), L = linhasDe(evs, !!um), ids = [...new Set(evs.flatMap(e => [e.lugar_de, ...(e.rota || []), e.lugar]).filter(Boolean))], semPonto = ids.filter(i => !ponto(i));
     const grupos = agrupa(pega(ids).map(x => ({ id: x.id, g: x, grupo: [x.pais, x.estado].filter(Boolean).join(", ") || "Sem região anotada" })), "grupo");
@@ -503,7 +538,7 @@ const duvidas = (c, hs) => (c.length || hs.length) > 0 && h`<ul class="assentos"
 function leva(k, v) { const c = "atlas:" + C.titulo + ":" + k; try { if (v === undefined) return JSON.parse(localStorage.getItem(c)); v ? localStorage.setItem(c, JSON.stringify(v)) : localStorage.removeItem(c); } catch { return null; } }
 
 // ---------- navegação ----------
-const MENU = [["historias", "Histórias", /^(historia|texto)/], ["pessoas", "Pessoas", /^pessoa/], ["arvore", "Árvore", /^arvore/], ["ramos", "Ramos", /^ramos/], ["lugares", "Lugares", /^lugar/], ["tempo", "Tempo", /^(tempo|acontecimento)/], ["documentos", "Documentos", /^documento/]];
+const MENU = [["historias", "Histórias", /^(historia|texto)/], ["pessoas", "Pessoas", /^pessoa/], ["arvore", "Árvore", /^(arvore|leque)/], ["ramos", "Ramos", /^ramos/], ["lugares", "Lugares", /^lugar/], ["tempo", "Tempo", /^(tempo|acontecimento)/], ["documentos", "Documentos", /^documento/]];
 $("#topo").innerHTML = h`<a class="marca" href="#/"><svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 1v30" stroke="var(--margem)"/><path d="M7 7h16M7 16h12"/><path d="M7 25h16" stroke-dasharray="3 3"/></svg>${C.titulo}</a><nav aria-label="Principal">${MENU.map(([r, t]) => h`<a href="#/${r}">${t}</a>`)}</nav><form role="search" data-busca><input type="search" name="q" placeholder="Nome, lugar ou ano" aria-label="Buscar no arquivo"></form>`;
 $("#rodape").innerHTML = h`${{ pesquisador: "Versão do pesquisador: mostra rascunhos e registros reservados. Não repasse.", familia: "Versão da família.", publico: "Versão pública." }[D.para]} Gerado em ${dataTxt(D.gerado_em)} pelo Genealogia Aberta. Contorno do mapa: Natural Earth.`;
 
