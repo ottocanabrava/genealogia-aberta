@@ -12,6 +12,7 @@ O arquivo da família fica **fora** deste repositório.
 | Guardar um registro | `python3 scripts/ga.py registrar ARQUIVO people < ficha.json` |
 | Importar árvore GEDCOM | `python3 scripts/gedcom.py ARQUIVO arvore.ged` |
 | Retomar de onde parou | `python3 scripts/ga.py retomar ARQUIVO "Nome"` |
+| Ver famílias que podem se ligar | `python3 scripts/ga.py pontes ARQUIVO "Nome"` |
 | Conferir | `python3 scripts/ga.py validar ARQUIVO` |
 | Rotina do mês | [manutencao.md](../../workflows/manutencao.md) |
 

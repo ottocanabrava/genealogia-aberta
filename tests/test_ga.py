@@ -65,6 +65,22 @@ class Caso(unittest.TestCase):
         self.assertNotIn("Onde Teresa", "\n".join(ga.retomar(dados, "P0002")))
         self.assertIn("Ninguém", ga.retomar(dados, "Fulano Inexistente")[0])
 
+    def test_pontes_aponta_pistas_sem_juntar_grupos(self):
+        self.d["people"] += [{"id": "P0005", "nome": "Ana Embuya Sucupira", "vivo": False}, {"id": "P0006", "nome": "Joaquim Ipê", "vivo": False}]
+        self.d["places"] = [{"id": "G0001", "nome": "Vila Inventada"}]
+        self.d["events"] += [{"id": "T0002", "data": "1890", "descricao": "Casamento", "lugar": "G0001", "pessoas": ["P0002", "P0006"], "nivel": "fato_documentado"},
+                             {"id": "T0003", "data": "1901", "descricao": "Batismo", "lugar": "G0001", "pessoas": ["P0005", "P0006"], "nivel": "fato_documentado"}]
+        self.valida()
+        dados, _ = ga.ler(self.arq)
+        self.assertIn(["P0001", "P0003"], ga.grupos(dados))  # a hipótese de pai não junta P0002
+        texto = "\n".join(ga.pontes(dados))
+        for trecho in ("Pista não é parentesco", "hipótese: R0002 (mesma casa em 1895)", "aparece em papéis dos dois: P0006 Joaquim Ipê",
+                       "mesmo lugar, até 30 anos de diferença: Vila Inventada", "sobrenome: Embuia", "mesmo papel: T0003"):
+            self.assertIn(trecho, texto)
+        self.assertNotIn("Neto", texto)  # gente viva fica fora das pistas
+        self.assertNotIn("Teresa", "\n".join(ga.pontes(dados, "P0006")))
+        self.assertIn("Ninguém", ga.pontes(dados, "Fulano Inexistente")[0])
+
     def test_base_valida(self):
         self.assertEqual(self.valida(), ([], []))
 

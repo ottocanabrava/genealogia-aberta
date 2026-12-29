@@ -22,6 +22,8 @@ It was built in Brazil, for Brazilian records, and the guides are in Portuguese.
 
 Your archive becomes something people can explore: a tree that opens one branch at a time, an ancestor fan chart, maps, a timeline, documents and guided stories. Every statement links to its evidence, and conflicting versions stay side by side. It is a plain HTML page: no server, no internet, no install beyond Python 3.9. Relatives can send back a memory or a correction from a person's page. The interface is in Portuguese.
 
+When the direct line stops, `ga.py pontes` lists family groups with no proven link and the clues they share. It does not conclude kinship.
+
 An existing tree can be imported from GEDCOM into an empty archive, with everything marked as unconfirmed.
 
 Try it with the fictional family:

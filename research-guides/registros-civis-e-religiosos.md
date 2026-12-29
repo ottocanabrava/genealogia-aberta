@@ -18,6 +18,8 @@
 - Algumas paróquias tinham **livros separados** para livres e para escravizados, ou por outra divisão da época. Sumiu de um? Veja os outros. Irmãos podem estar em livros diferentes. Veja [pessoas escravizadas e libertas](escravizados-e-libertos.md).
 
 ## Quando a linha direta trava
+Em época antiga, cadastre também as famílias em volta, ainda sem ligação com a sua, e ligue só o que o papel afirma. `ga.py pontes` mostra esses grupos e o que têm em comum. O sobrenome nem sempre passava de pai para filho: não descarte ninguém só por ele.
+
 Anote padrinhos, testemunhas, declarantes, fiadores e vizinhos de cada papel. Quem volta em vários é o próximo a pesquisar: pode ser parente, conterrâneo ou só vizinho. O testamento, o inventário ou o óbito dessa pessoa às vezes diz o que falta. Repetição é pista, não prova.
 
 ## Como pedir

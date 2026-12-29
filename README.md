@@ -92,7 +92,7 @@ E o parente que lembrar de algo, ou achar um erro, escreve na página da pessoa.
 ### O que já funciona e o que não
 | | |
 |---|---|
-| **Pronto** | Atlas (árvore, leque, biografias, mapas, tempo, documentos, histórias, busca e ramos), arquivo da família, importação de GEDCOM, conferência de provas, histórico de buscas, homônimos, cópia de segurança |
+| **Pronto** | Atlas (árvore, leque, biografias, mapas, tempo, documentos, histórias, busca e ramos), arquivo da família, importação de GEDCOM, conferência de provas, histórico de buscas, homônimos, pontes entre famílias, cópia de segurança |
 | **Pronto, mas incompleto** | catálogo de fontes: muitas ainda não foram testadas a fundo, e cada uma diz isso |
 | **Ideia, sem data** | mapa com as divisões de cada época, Atlas em outras línguas |
 
@@ -118,6 +118,10 @@ python3 scripts/gedcom.py ../private-family-archive arvore.ged
 Parou há um tempo? Este comando mostra o que ficou em aberto e o próximo passo:
 ```
 python3 scripts/ga.py retomar ../private-family-archive
+```
+Travou numa época antiga? Cadastre também as famílias em volta, com os mesmos sobrenomes ou no mesmo lugar. Este comando mostra quais grupos ainda não se ligam e o que têm em comum: o mesmo papel, um padrinho que se repete, o lugar. São pistas, não parentesco:
+```
+python3 scripts/ga.py pontes ../private-family-archive
 ```
 E ache onde procurar:
 ```
@@ -148,6 +152,8 @@ Gastei mais horas do que precisava, mas aprendi muito. Quando vi que o jotage041
 1. **Cada parentesco tem uma prova, ou diz que não tem.** Fato, inferência e hipótese nunca se misturam.
 2. **Busca que não achou nada também se anota.** Senão alguém refaz. E zero não prova que não existe.
 3. **A sua família não fica aqui.** O método é público. O arquivo é seu, em outra pasta.
+
+E quando a letra do documento deixa dúvida, quem pesquisa vê o recorte e diz o que lê, antes de ouvir qualquer sugestão. Quem conhece a família reconhece um sobrenome ou uma fazenda que o leitor de fora erra.
 
 Primeiro organizar, depois investigar, por fim contar. O método segue o [padrão de prova genealógica](methodology/padrao-de-prova.md) e cabe em perguntas: que papel responderia a isto? Quem informou estava lá? O que pesa contra?
 

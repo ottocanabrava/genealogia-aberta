@@ -10,6 +10,7 @@ O arquivo da família fica em OUTRA pasta. Este programa recebe o caminho dela.
   ga.py ja-pesquisei ARQUIVO "TERMO" [--onde "..."]   evita repetir busca
   ga.py reavaliar ARQUIVO                    lista as buscas que vale a pena refazer
   ga.py retomar ARQUIVO ["nome ou P0001"]    mostra o que ficou em aberto e o próximo passo
+  ga.py pontes ARQUIVO ["nome ou P0001"]     grupos sem ligação provada e as pistas entre eles
   ga.py indices ARQUIVO                      refaz os índices em indexes/
   ga.py backup ARQUIVO                       cópia compactada em backups/
   ga.py privacidade REPO [--arquivo ARQUIVO] procura dado de família no repo e no histórico Git
@@ -159,6 +160,110 @@ def homonimos(dados, nome=None):
                 else:
                     motivo = "mesmo nome, sem dado que separe: manter separados até haver prova"
                 saida.append((g[a], g[b], motivo))
+    return saida
+
+
+# ---------- pontes entre famílias ----------
+
+PROVADO = {"fato_documentado", "relato_familiar", "evidencia_indireta", "inferencia"}
+PERTO = 30  # anos entre dois registros no mesmo lugar para contar como pista
+
+
+def grupos(dados):
+    """Pessoas ligadas por prova, relato ou dedução. Hipótese não junta ninguém."""
+    viz = {p["id"]: set() for p in dados["people"]}
+    for r in dados["relationships"]:
+        if r["nivel"] in PROVADO and r["de"] in viz and r["para"] in viz:
+            viz[r["de"]].add(r["para"])
+            viz[r["para"]].add(r["de"])
+    vistos, saida = set(), []
+    for i in sorted(viz):
+        if i in vistos:
+            continue
+        grupo, fila = [], [i]
+        vistos.add(i)
+        while fila:
+            x = fila.pop()
+            grupo.append(x)
+            novos = viz[x] - vistos
+            vistos |= novos
+            fila += novos
+        saida.append(sorted(grupo))
+    return sorted(saida, key=lambda g: (-len(g), g[0]))
+
+
+def pontes(dados, quem=None):
+    """Linhas com as pistas entre grupos. Só aponta onde procurar: não conclui parentesco."""
+    gente = {p["id"]: p for p in dados["people"]}
+    lista = grupos(dados)
+    de_quem = {i: n for n, g in enumerate(lista) for i in g}
+    alvo = set()
+    if quem:
+        ids = {quem} if quem in gente else {p["id"] for p, _, _ in homonimos(dados, quem)}
+        alvo = {de_quem[i] for i in ids}
+        if not alvo:
+            return [f"Ninguém no arquivo com '{quem}'."]
+    pistas = defaultdict(lambda: defaultdict(set))  # (grupo, grupo) -> tipo de pista -> itens
+
+    def anota(a, b, tipo, item):
+        if a != b and (not alvo or alvo & {a, b}):
+            pistas[tuple(sorted((a, b)))][tipo].add(item)
+
+    for r in dados["relationships"]:
+        if r["nivel"] == "hipotese" and r["de"] in de_quem and r["para"] in de_quem:
+            anota(de_quem[r["de"]], de_quem[r["para"]], 1, f"{r['id']} ({r.get('justificativa', 'sem motivo anotado')})")
+    junto = defaultdict(set)  # pessoa -> grupos com quem divide papel
+    lugares = defaultdict(lambda: defaultdict(set))  # lugar -> grupo -> anos
+    for x in [*dados["evidence"], *(e for e in dados["events"] if e.get("tipo") != "contexto")]:
+        presentes = [i for i in x.get("pessoas", []) if i in de_quem and not gente[i]["vivo"]]
+        gs = {de_quem[i] for i in presentes}
+        for i in presentes:
+            junto[i] |= gs
+        for a in gs:
+            for b in gs:
+                if a < b:
+                    anota(a, b, 0, x["id"])
+            if x.get("lugar") and ano(x.get("data")):
+                lugares[x["lugar"]][a].add(ano(x["data"]))
+    for i, gs in junto.items():
+        for a in gs:
+            for b in gs:
+                if a < b and de_quem[i] not in (a, b):
+                    anota(a, b, 2, f"{i} {gente[i]['nome']}")
+    nomes_lugar = {g["id"]: g["nome"] for g in dados["places"]}
+    for lugar, por in lugares.items():
+        for a in por:
+            for b in por:
+                if a < b and any(abs(x - y) <= PERTO for x in por[a] for y in por[b]):
+                    anota(a, b, 3, nomes_lugar.get(lugar, lugar))
+    sobrenomes = defaultdict(dict)  # forma única -> grupo -> como se escreve
+    for p in dados["people"]:
+        if p["vivo"]:
+            continue
+        for n in [p["nome"], *p.get("variantes", [])]:
+            for s in n.split()[1:]:
+                if limpo(s) not in {"de", "da", "do", "das", "dos", "e", "y", "filho", "junior", "neto", "sobrinho"}:
+                    sobrenomes[chave(s)].setdefault(de_quem[p["id"]], s)
+    for por in sobrenomes.values():
+        for a in por:
+            for b in por:
+                if a < b:
+                    anota(a, b, 4, por[a])
+
+    if not pistas:
+        return [f"{len(lista)} grupos sem ligação provada entre si. Nenhuma pista em comum ainda."]
+    rotulos = ("mesmo papel", "hipótese", "aparece em papéis dos dois", f"mesmo lugar, até {PERTO} anos de diferença", "sobrenome")
+    peso = (16, 8, 4, 2, 1)
+    ordem = sorted(pistas, key=lambda par: (-sum(peso[t] for t in pistas[par]), par))
+    saida = [f"{len(lista)} grupos sem ligação provada entre si. Pista não é parentesco."]
+    for a, b in ordem[:20]:
+        saida.append("")
+        for n in (a, b):
+            g = lista[n]
+            saida.append(f"G{n + 1} ({len(g)}): " + ", ".join(f"{i} {gente[i]['nome']}" for i in g[:4]) + (" e outros" if len(g) > 4 else ""))
+        saida += [f"  {rotulos[t]}: {'; '.join(sorted(pistas[a, b][t]))}" for t in sorted(pistas[a, b])]
+    if len(ordem) > 20:
+        saida += ["", f"Mais {len(ordem) - 20} pares com pistas mais fracas. Peça por uma pessoa para ver os dela."]
     return saida
 
 
@@ -657,7 +762,7 @@ def privacidade(repo, arq=None):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    cmd = {n: sub.add_parser(n) for n in ("iniciar", "registrar", "validar", "homonimos", "ja-pesquisei", "reavaliar", "retomar", "indices", "backup", "privacidade")}
+    cmd = {n: sub.add_parser(n) for n in ("iniciar", "registrar", "validar", "homonimos", "ja-pesquisei", "reavaliar", "retomar", "pontes", "indices", "backup", "privacidade")}
     for n, p in cmd.items():
         p.add_argument("repo" if n == "privacidade" else "arquivo")
     cmd["registrar"].add_argument("tabela", choices=TABELAS)
@@ -667,6 +772,7 @@ def main(argv=None):
     cmd["ja-pesquisei"].add_argument("--onde")
     cmd["privacidade"].add_argument("--arquivo")
     cmd["retomar"].add_argument("quem", nargs="?")
+    cmd["pontes"].add_argument("quem", nargs="?")
     a = ap.parse_args(argv)
 
     if a.cmd == "iniciar":
@@ -694,6 +800,8 @@ def main(argv=None):
         if a.cmd == "homonimos":
             for p, q, motivo in homonimos(dados, a.nome):
                 print(f"{p['id']} {p['nome']}" + (f" | {q['id']} {q['nome']}" if q else "") + f" | {motivo}")
+        elif a.cmd == "pontes":
+            print("\n".join(pontes(dados, a.quem)))
         elif a.cmd == "retomar":
             print("\n".join(retomar(dados, a.quem)))
         elif a.cmd == "ja-pesquisei":
