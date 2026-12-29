@@ -33,10 +33,25 @@ def limpar(texto):
 
 def paginas(texto):
     """Páginas separadas por \\f, ou por linhas "=== p12"."""
-    if re.search(r"(?m)^=== p\d+$", texto):
-        partes = re.split(r"(?m)^=== p(\d+)\n", texto)
+    if re.search(r"(?m)^=== p\d+\r?$", texto):
+        partes = re.split(r"(?m)^=== p(\d+)\r?\n", texto)
         return [(int(n), t) for n, t in zip(partes[1::2], partes[2::2])]
     return list(enumerate(texto.split("\f"), 1))
+
+
+def limpar_regex(padrao):
+    """Remove acentos e deixa minúscula preservando escapes como \\s, \\d e \\w."""
+    saida, i = [], 0
+    while i < len(padrao):
+        if padrao[i] == "\\" and i + 1 < len(padrao):
+            saida.append(padrao[i: i + 2])
+            i += 2
+            continue
+        decomp = unicodedata.normalize("NFD", padrao[i])
+        sem = "".join(c for c in decomp if not unicodedata.combining(c))
+        saida.append(sem.lower())
+        i += 1
+    return "".join(saida)
 
 
 def procurar(texto, padroes, antes=80, depois=130):
@@ -59,20 +74,27 @@ def main():
     ap.add_argument("--max", type=int, default=8, help="trechos por nome e arquivo (padrão: 8)")
     args = ap.parse_args()
 
-    arquivos = [a for a in args.arquivos_e_nomes if a.lower().endswith(".txt")]
-    nomes = [a for a in args.arquivos_e_nomes if a not in arquivos]
+    extensoes = (".txt", ".md", ".tsv", ".csv")
+    arquivos, nomes = [], []
+    for a in args.arquivos_e_nomes:
+        if a.lower().endswith(extensoes):
+            if not Path(a).is_file():
+                ap.error(f"não achei o arquivo: {a}")
+            arquivos.append(a)
+        else:
+            nomes.append(a)
     if args.lista:
         arquivos = [a for a in arquivos if a != args.lista]
         nomes += [x.strip() for x in open(args.lista, encoding="utf-8") if x.strip() and not x.startswith("#")]
     if not arquivos or not (nomes or args.regex):
-        ap.error("diga ao menos um arquivo .txt e um nome")
+        ap.error("diga ao menos um arquivo de texto (.txt, .md, .tsv ou .csv) e um nome")
 
     padroes = {}
     for nome in nomes:
         palavras = [expressao(p) if args.grafias else re.escape(limpar(p)) for p in nome.split()]
         padroes[nome] = re.compile(r"(?<!\w)" + r"\s+(?:d[aeo]s?\s+)?".join(palavras) + r"(?!\w)")
     for r in args.regex:
-        padroes[r] = re.compile(limpar(r) if not re.search(r"\\", r) else r, re.I)
+        padroes[r] = re.compile(limpar_regex(r), re.I)
 
     for arquivo in arquivos:
         texto = open(arquivo, encoding="utf-8", errors="replace").read()

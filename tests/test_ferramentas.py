@@ -1,6 +1,7 @@
 """Do Genealogia Brasil (jotage0410 e colaboradores), licença MIT. Só os testes dos programas trazidos."""
 import re
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -10,6 +11,7 @@ import buscar_texto  # noqa: E402
 import grafias  # noqa: E402
 import indice_apeb  # noqa: E402
 import matricula  # noqa: E402
+import pdf_texto  # noqa: E402
 import processo  # noqa: E402
 
 
@@ -58,6 +60,29 @@ class Certidao(unittest.TestCase):
         for ruim in ("123", "0" * 32, "000000 01 55 1935 9 00012 034 0000567 00"):
             with self.assertRaises(ValueError):
                 matricula.ler(ruim)
+
+
+class Novidades(unittest.TestCase):
+    def test_digito_da_matricula(self):
+        base = "000000 01 55 1935 1 00012 034 0000567"
+        dv = matricula.digito(base)
+        self.assertTrue(matricula.conferir(base + dv)[0])
+        errado = f"{(int(dv) + 1) % 100:02d}"
+        self.assertIn("não bate", matricula.ler(base + errado)["dígito verificador"])
+
+    def test_processo_recusa_campo_fora_da_faixa(self):
+        with self.assertRaises(ValueError):
+            processo.montar(3741, 2019, 0, 0, 0)
+
+    def test_regex_sem_acento_mantem_os_escapes(self):
+        self.assertEqual(buscar_texto.limpar_regex(r"Curió\S+"), r"curio\S+")
+
+    def test_marca_o_numero_real_da_pagina(self):
+        with tempfile.TemporaryDirectory() as d:
+            saida = Path(d) / "t.txt"
+            saida.write_text("um\fdois\f", "utf-8")
+            pdf_texto.marcar_paginas(saida, 10)
+            self.assertEqual([n for n, _ in buscar_texto.paginas(saida.read_text("utf-8"))], [10, 11])
 
 
 class Processo(unittest.TestCase):

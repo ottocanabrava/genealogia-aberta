@@ -1,6 +1,8 @@
 # Mudanças
 
 ## Em andamento
+- Recado escondido para IA: regra para avisar a pessoa e teste que varre o repositório.
+- Programas de apoio atualizados pelo Genealogia Brasil: a matrícula confere o dígito, o PDF aceita intervalo de páginas e foto.
 - `ga.py pontes` mostra os grupos sem ligação provada e as pistas entre eles.
 - Dúvida de leitura em manuscrito: mostrar o recorte e pedir a leitura da pessoa antes de dizer a sua.
 - Guia de Minas Gerais, com fontes novas no catálogo.

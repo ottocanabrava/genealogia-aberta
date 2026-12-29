@@ -2,14 +2,16 @@
 # Do Genealogia Brasil (jotage0410 e colaboradores), licença MIT. Ver reference-project/README.md
 """Diz em que livro, folha e termo está o registro, pela matrícula da certidão.
 
-São 32 números (art. 473 do Provimento 149/2023 do CNJ). Vale para certidão
-de nascimento, casamento e óbito. Não confere o dígito verificador.
+São 32 números (art. 473 do Provimento 149/2023 do CNJ e Anexo IV do
+Provimento 63/2017). Vale para certidão de nascimento, casamento e óbito, e
+confere os dois dígitos verificadores no fim.
 
 Uso:
-  python3 matricula.py "000000 01 55 1935 1 00012 034 0000567 00"
+  python3 matricula.py "000000 01 55 1935 1 00012 034 0000567 17"
 
 Matrícula de pessoa viva é dado pessoal: não publique.
 """
+import datetime
 import re
 import sys
 
@@ -24,6 +26,28 @@ TIPOS = {
 }
 
 
+def digito(base30):
+    """Calcula os dois dígitos verificadores (módulo 11, Provimento 3/2009 e 63/2017 do CNJ)."""
+    b = re.sub(r"\D", "", str(base30))
+    if len(b) != 30:
+        raise ValueError(f"a base da matrícula tem 30 números; aqui há {len(b)}")
+    r1 = sum(int(b[i]) * ((i + 2) % 11) for i in range(30)) % 11
+    d1 = 1 if r1 == 10 else r1
+    s31 = b + str(d1)
+    r2 = sum(int(s31[i]) * ((i + 1) % 11) for i in range(31)) % 11
+    d2 = 1 if r2 == 10 else r2
+    return f"{d1}{d2}"
+
+
+def conferir(matricula):
+    """Devolve (certo?, dígito esperado) para uma matrícula de 32 números."""
+    n = re.sub(r"\D", "", str(matricula))
+    if len(n) != 32:
+        raise ValueError(f"a matrícula tem 32 números; aqui há {len(n)}")
+    esperado = digito(n[:30])
+    return n[30:] == esperado, esperado
+
+
 def ler(matricula):
     n = re.sub(r"\D", "", matricula)
     if len(n) != 32:
@@ -32,14 +56,20 @@ def ler(matricula):
         raise ValueError("os números 9 e 10 deviam ser 55 (registro civil); confira se copiou certo")
     if n[14] not in TIPOS:
         raise ValueError(f"tipo de livro desconhecido: {n[14]}")
+    ano = int(n[10:14])
+    hoje = datetime.date.today().year
+    ano_txt = n[10:14] if 1874 <= ano <= hoje + 1 else f"{n[10:14]} (fora do comum para registro civil; confira)"
+    certo, esperado = conferir(n)
+    dv_txt = f"{n[30:]} (certo)" if certo else f"{n[30:]} (não bate; o certo seria {esperado})"
     return {
         "cartório (código nacional)": n[:6],
         "acervo": "do próprio cartório" if n[6:8] == "01" else f"{n[6:8]}, de cartório incorporado",
-        "ano do registro": n[10:14],
+        "ano do registro": ano_txt,
         "tipo": TIPOS[n[14]],
         "livro": str(int(n[15:20])),
         "folha": str(int(n[20:23])),
         "termo": str(int(n[23:30])),
+        "dígito verificador": dv_txt,
     }
 
 

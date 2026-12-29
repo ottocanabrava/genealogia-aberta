@@ -16,14 +16,30 @@ import re
 import sys
 
 
+def _validar_campos(seq, ano, ramo, tribunal, vara):
+    valores = [
+        ("sequência", int(seq), 0, 9999999),
+        ("ano", int(ano), 1000, 9999),
+        ("ramo da Justiça", int(ramo), 1, 9),
+        ("tribunal", int(tribunal), 0, 99),
+        ("vara", int(vara), 0, 9999),
+    ]
+    for nome, val, minimo, maximo in valores:
+        if not (minimo <= val <= maximo):
+            raise ValueError(f"{nome} fora da faixa ({minimo} a {maximo}): {val}")
+    return tuple(v for _, v, _, _ in valores)
+
+
 def digito(seq, ano, ramo, tribunal, vara):
-    corpo = f"{int(seq):07d}{int(ano):04d}{int(ramo)}{int(tribunal):02d}{int(vara):04d}"
+    s, a, r, tr, o = _validar_campos(seq, ano, ramo, tribunal, vara)
+    corpo = f"{s:07d}{a:04d}{r}{tr:02d}{o:04d}"
     return 98 - int(corpo + "00") % 97
 
 
 def montar(seq, ano, ramo, tribunal, vara):
-    dd = digito(seq, ano, ramo, tribunal, vara)
-    return f"{int(seq):07d}-{dd:02d}.{int(ano):04d}.{int(ramo)}.{int(tribunal):02d}.{int(vara):04d}"
+    s, a, r, tr, o = _validar_campos(seq, ano, ramo, tribunal, vara)
+    dd = digito(s, a, r, tr, o)
+    return f"{s:07d}-{dd:02d}.{a:04d}.{r}.{tr:02d}.{o:04d}"
 
 
 def conferir(numero):
