@@ -1,6 +1,7 @@
 # Mudanças
 
 ## Em andamento
+- 44 fontes novas do Genealogia Brasil, ainda não abertas: arquivos estaduais, tribunais, Portugal e Espanha.
 - Guias de truques do FamilySearch e de quando a linha direta trava.
 - Recado escondido para IA: regra para avisar a pessoa e teste que varre o repositório.
 - Programas de apoio atualizados pelo Genealogia Brasil: a matrícula confere o dígito, o PDF aceita intervalo de páginas e foto.

@@ -40,7 +40,7 @@ python3 scripts/atlas.py comecar ../private-family-archive
 ## What is inside
 - [Methodology](methodology/README.md) based on the Genealogical Proof Standard.
 - [Research guides](research-guides/README.md) for Brazilian civil, church, press, immigration and court records, plus one for [Minas Gerais](research-guides/minas-gerais.md).
-- [Catalog](sources/README.md) of 114 sources, plus the official list of civil registry offices.
+- [Catalog](sources/README.md) of 158 sources, plus the official list of civil registry offices.
 - [Enslaved and freed people](research-guides/escravizados-e-libertos.md) (in Portuguese): step by step, sources in Bahia, Sergipe and Minas Gerais, and how to download.
 - [Eight agents](agents) and [seven skills](skills) for Claude Code. All of it also works without AI.
 

@@ -8,7 +8,7 @@ A família inventada que mostra o Atlas, com jornal, foto de época e naufrágio
 | Parte | Uso aqui |
 |---|---|
 | Seis programas em `scripts/`: `grafias.py`, `buscar_texto.py`, `pdf_texto.py` (com `ocr_mac.swift`), `processo.py`, `matricula.py`, `indice_apeb.py` | copiados, com o crédito no alto do arquivo |
-| Lista de fontes | 75 fontes do catálogo, marcadas `"origin": "genealogia-brasil"`, com a ficha refeita e a situação conferida de novo |
+| Lista de fontes | 80 fontes do catálogo, marcadas `"origin": "genealogia-brasil"`, com a ficha refeita. As que vieram em 29/12/2026 estão como `nao_verificada` |
 | Métodos de busca, leitura e recursos regionais | reescritos nos [guias](../research-guides/README.md) |
 | Regras: gente viva não se pesquisa, zero não é ausência, a imagem vale mais que o índice | mantidas na [metodologia](../methodology/README.md) |
 
