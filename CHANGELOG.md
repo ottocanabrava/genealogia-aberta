@@ -1,6 +1,7 @@
 # Mudanças
 
 ## Em andamento
+- Guia de Minas Gerais, com fontes novas no catálogo.
 - Atlas: árvore em leque, com quatro gerações de antepassados.
 - Atlas: o parente escreve uma lembrança ou correção na página da pessoa e manda a mensagem pronta.
 - `ga.py retomar` junta, por pessoa, o que está em aberto e o próximo passo.

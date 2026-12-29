@@ -13,4 +13,5 @@ Cada guia responde: o que o papel traz, onde procurar, como procurar, o que enga
 - [História oral](historia-oral.md)
 - [Pessoas escravizadas e libertas](escravizados-e-libertos.md)
 - [Leitura de documentos antigos](leitura-de-documentos.md)
+- [Minas Gerais](minas-gerais.md)
 - [Colaborar: indexar e cadastrar o que você achou](colaborar.md)
