@@ -2,7 +2,7 @@
 
 Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não edite à mão. A ficha completa de cada fonte, com restrições e notas, está lá.
 
-232 fontes. Os cartórios de registro civil do país estão em [registry-offices.csv](registry-offices.csv): use `fontes.py cartorios --municipio NOME`.
+233 fontes. Os cartórios de registro civil do país estão em [registry-offices.csv](registry-offices.csv): use `fontes.py cartorios --municipio NOME`.
 
 "Não verificada" quer dizer que ninguém testou a pesquisa. O endereço pode até abrir. "?" é o que não se sabe.
 
@@ -21,7 +21,7 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | Estado | Fontes próprias |
 |---|---|
 | AL | PUB0160 |
-| BA | PUB0010, PUB0011, PUB0012, PUB0015, PUB0056, PUB0099, PUB0102, PUB0103, PUB0105 |
+| BA | PUB0010, PUB0011, PUB0012, PUB0015, PUB0056, PUB0099, PUB0102, PUB0103, PUB0105, PUB0233 |
 | CE | PUB0135, PUB0136, PUB0161, PUB0202 |
 | DF | PUB0115 |
 | ES | PUB0087, PUB0093, PUB0116 |
@@ -52,7 +52,7 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | outra | PUB0006, PUB0018, PUB0019, PUB0023, PUB0030, PUB0034, PUB0039, PUB0048, PUB0050, PUB0051, PUB0055, PUB0060, PUB0062, PUB0066, PUB0072, PUB0073, PUB0075, PUB0100, PUB0101, PUB0106, PUB0109, PUB0110, PUB0113, PUB0114, PUB0126, PUB0129, PUB0132, PUB0134, PUB0135, PUB0137, PUB0144, PUB0146, PUB0148, PUB0150, PUB0154, PUB0157, PUB0159, PUB0170, PUB0178, PUB0179, PUB0180, PUB0181, PUB0182, PUB0183, PUB0184, PUB0185, PUB0186, PUB0187, PUB0188, PUB0190, PUB0191, PUB0192, PUB0193, PUB0197, PUB0201, PUB0202, PUB0203, PUB0206, PUB0210, PUB0211, PUB0212, PUB0214, PUB0217, PUB0219, PUB0220, PUB0225, PUB0226, PUB0229, PUB0230, PUB0231 |
 | plataforma privada | PUB0001, PUB0007, PUB0008, PUB0036, PUB0037, PUB0043, PUB0127, PUB0138, PUB0139, PUB0143, PUB0147, PUB0149, PUB0189, PUB0200 |
 | tribunal | PUB0004, PUB0012, PUB0013, PUB0014, PUB0056, PUB0058, PUB0079, PUB0082, PUB0112, PUB0123, PUB0124, PUB0125, PUB0136, PUB0145, PUB0166, PUB0172 |
-| universidade | PUB0005, PUB0031, PUB0038, PUB0044, PUB0049, PUB0057, PUB0064, PUB0067, PUB0069, PUB0074, PUB0097, PUB0102, PUB0104, PUB0105, PUB0108, PUB0111, PUB0133, PUB0141, PUB0142, PUB0152, PUB0153, PUB0198, PUB0199, PUB0209 |
+| universidade | PUB0005, PUB0031, PUB0038, PUB0044, PUB0049, PUB0057, PUB0064, PUB0067, PUB0069, PUB0074, PUB0097, PUB0102, PUB0104, PUB0105, PUB0108, PUB0111, PUB0133, PUB0141, PUB0142, PUB0152, PUB0153, PUB0198, PUB0199, PUB0209, PUB0233 |
 
 ## Registros civis e religiosos
 
@@ -265,6 +265,7 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | PUB0202 | [Livros de genealogia de famílias cearenses](http://www.familiascearenses.com.br/) | CE | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
 | PUB0209 | [Genealogias de Portugal e Açores, Universidade do Minho](http://www.ghp.ics.uminho.pt/genealogias.html) | Portugal | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
 | PUB0210 | [Instituto de Genealogia de Santa Catarina](http://www.ingesc.org.br/) | SC | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0233 | [Acervos UNEB](https://acervos.uneb.br/) | BA | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
 
 ## Registros profissionais e militares
 

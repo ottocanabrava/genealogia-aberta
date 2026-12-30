@@ -1,6 +1,7 @@
 # Mudanças
 
 ## Em andamento
+- Fonte nova, ainda não conferida: Acervos UNEB.
 - Mais 43 fontes das páginas de links da ASBRAP: livros, arquivos do exterior e sites de pesquisa.
 - 31 fontes tiradas da lista de arquivos brasileiros da ASBRAP, a maioria ainda não aberta.
 - Leitura de manuscrito: `ga.py duvidas`, `ordem` e `mudancas`, e a regra de que duas IAs não provam uma leitura.
