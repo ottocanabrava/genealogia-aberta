@@ -81,6 +81,15 @@ class Caso(unittest.TestCase):
         self.assertNotIn("Teresa", "\n".join(ga.pontes(dados, "P0006")))
         self.assertIn("Ninguém", ga.pontes(dados, "Fulano Inexistente")[0])
 
+    def test_leitura_de_manuscrito(self):
+        self.d["documents"][0]["transcricao"] = "Bento, filho de Rita\nda [Curió/Cunha?] e de [ilegível]"
+        self.valida()
+        self.assertEqual(ga.duvidas(ga.ler(self.arq)[0]), ["D0001 | documents/originals/batismo.txt | [Curió/Cunha?] | da [Curió/Cunha?] e de [ilegível]"])
+        self.assertEqual(ga.ordem("1, 1890-09-02\n2, 1890-11-30\n3, 1890-10-01"), ["a data volta: 2 (1890-11-30) e depois 3 (1890-10-01). Confira as duas na imagem"])
+        self.assertEqual(ga.ordem("7, 1890-12\n1, 1891-01-03\n2, 1891"), [])
+        self.assertIn("o número pula", ga.ordem("1, 1890\n3, 1890")[0])
+        self.assertEqual(ga.mudancas("filho de Bento Curio em 1890 , na vila", "filho de Bento Curió em 1896, numa vila"), [("Curio", "Curió"), ("1890", "1896")])
+
     def test_base_valida(self):
         self.assertEqual(self.valida(), ([], []))
 

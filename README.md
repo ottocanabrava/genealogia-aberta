@@ -123,6 +123,10 @@ Travou numa época antiga? Cadastre também as famílias em volta, com os mesmos
 ```
 python3 scripts/ga.py pontes ../private-family-archive
 ```
+Ficou palavra em dúvida num documento? Este comando lista o que está em aberto, para você olhar a imagem e responder:
+```
+python3 scripts/ga.py duvidas ../private-family-archive
+```
 E ache onde procurar:
 ```
 python3 scripts/fontes.py buscar --uf SP --municipio Santos --tipo obito

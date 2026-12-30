@@ -11,6 +11,9 @@ O arquivo da família fica em OUTRA pasta. Este programa recebe o caminho dela.
   ga.py reavaliar ARQUIVO                    lista as buscas que vale a pena refazer
   ga.py retomar ARQUIVO ["nome ou P0001"]    mostra o que ficou em aberto e o próximo passo
   ga.py pontes ARQUIVO ["nome ou P0001"]     grupos sem ligação provada e as pistas entre eles
+  ga.py duvidas ARQUIVO                      lista as leituras em dúvida nas transcrições
+  ga.py ordem LISTA                          lista "número, data" de um livro: o que sai da ordem
+  ga.py mudancas ANTES DEPOIS                o que uma correção de texto mudou em nome, data ou número
   ga.py indices ARQUIVO                      refaz os índices em indexes/
   ga.py backup ARQUIVO                       cópia compactada em backups/
   ga.py privacidade REPO [--arquivo ARQUIVO] procura dado de família no repo e no histórico Git
@@ -19,6 +22,7 @@ Python 3.9 ou mais novo, sem instalar nada.
 """
 import argparse
 import datetime
+import difflib
 import hashlib
 import json
 import re
@@ -161,6 +165,47 @@ def homonimos(dados, nome=None):
                     motivo = "mesmo nome, sem dado que separe: manter separados até haver prova"
                 saida.append((g[a], g[b], motivo))
     return saida
+
+
+# ---------- leitura de manuscrito ----------
+
+def duvidas(dados):
+    """Cada marca com "?" nas transcrições, como [Curió/Cunha?], com a linha em que está."""
+    return [f"{d['id']} | {d.get('arquivo', '')} | {marca} | {linha.strip()}"
+            for d in dados["documents"] for linha in (d.get("transcricao") or "").splitlines()
+            for marca in re.findall(r"\[[^\]\n]*\?\]", linha)]
+
+
+def ordem(texto):
+    """Linhas "número, data" (1890, 1890-09 ou 1890-09-12), na ordem do livro."""
+    avisos, antes = [], None
+    for linha in filter(str.strip, texto.splitlines()):
+        m = re.fullmatch(r"\s*(\d+)\s*[,;]\s*(\d{4}(?:-\d\d){0,2})\s*", linha)
+        if not m:
+            avisos.append(f"não li: {linha.strip()}")
+            continue
+        n, data = int(m[1]), m[2]
+        if antes:
+            n0, d0 = antes
+            curta = min(len(d0), len(data))  # só compara o que as duas datas dizem
+            if data[:curta] < d0[:curta]:
+                avisos.append(f"a data volta: {n0} ({d0}) e depois {n} ({data}). Confira as duas na imagem")
+            if n != n0 + 1 and not (n == 1 and data[:4] > d0[:4]):
+                avisos.append(f"o número pula ou repete: {n0} e depois {n}")
+        antes = n, data
+    return avisos
+
+
+def mudancas(antes, depois):
+    """Trocas que mexem em número, palavra com maiúscula ou marca de dúvida. Pontuação não conta."""
+    a, b = ([x for p in t.split() if (x := p.strip(".,;:!?()\"'"))] for t in (antes, depois))
+    trocas = []
+    for op, i, j, k, m in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op == "equal":
+            continue
+        pares = zip(a[i:j], b[k:m]) if j - i == m - k else [(" ".join(a[i:j]), " ".join(b[k:m]))]
+        trocas += [(x, y) for x, y in pares if any(c.isdigit() or c.isupper() or c in "[]" for c in x + y)]
+    return trocas
 
 
 # ---------- pontes entre famílias ----------
@@ -762,9 +807,10 @@ def privacidade(repo, arq=None):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    cmd = {n: sub.add_parser(n) for n in ("iniciar", "registrar", "validar", "homonimos", "ja-pesquisei", "reavaliar", "retomar", "pontes", "indices", "backup", "privacidade")}
+    cmd = {n: sub.add_parser(n) for n in ("iniciar", "registrar", "validar", "homonimos", "ja-pesquisei", "reavaliar", "retomar", "pontes", "duvidas", "ordem", "mudancas", "indices", "backup", "privacidade")}
     for n, p in cmd.items():
-        p.add_argument("repo" if n == "privacidade" else "arquivo")
+        p.add_argument({"privacidade": "repo", "ordem": "lista", "mudancas": "antes"}.get(n, "arquivo"))
+    cmd["mudancas"].add_argument("depois")
     cmd["registrar"].add_argument("tabela", choices=TABELAS)
     cmd["registrar"].add_argument("--outra-pessoa", action="store_true")
     cmd["homonimos"].add_argument("--nome")
@@ -784,6 +830,11 @@ def main(argv=None):
         erros, avisos = validar(a.arquivo)
         print("\n".join([f"ERRO  {e}" for e in erros] + [f"aviso {x}" for x in avisos] + [f"{len(erros)} erros, {len(avisos)} avisos"]))
         return bool(erros)
+    elif a.cmd == "ordem":
+        print("\n".join(ordem(Path(a.lista).read_text("utf-8"))) or "Nada fora de ordem. Isso não prova que as datas estão certas.")
+    elif a.cmd == "mudancas":
+        trocas = mudancas(Path(a.antes).read_text("utf-8"), Path(a.depois).read_text("utf-8"))
+        print("\n".join(f"{x!r} virou {y!r}" for x, y in trocas) or "Nenhum nome, data ou número mudou.")
     elif a.cmd == "indices":
         indices(a.arquivo)
         print("Índices refeitos.")
@@ -802,6 +853,8 @@ def main(argv=None):
                 print(f"{p['id']} {p['nome']}" + (f" | {q['id']} {q['nome']}" if q else "") + f" | {motivo}")
         elif a.cmd == "pontes":
             print("\n".join(pontes(dados, a.quem)))
+        elif a.cmd == "duvidas":
+            print("\n".join(duvidas(dados)) or "Nenhuma dúvida marcada.")
         elif a.cmd == "retomar":
             print("\n".join(retomar(dados, a.quem)))
         elif a.cmd == "ja-pesquisei":

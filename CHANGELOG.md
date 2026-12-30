@@ -1,6 +1,7 @@
 # Mudanças
 
 ## Em andamento
+- Leitura de manuscrito: `ga.py duvidas`, `ordem` e `mudancas`, e a regra de que duas IAs não provam uma leitura.
 - 44 fontes novas do Genealogia Brasil, ainda não abertas: arquivos estaduais, tribunais, Portugal e Espanha.
 - Guias de truques do FamilySearch e de quando a linha direta trava.
 - Recado escondido para IA: regra para avisar a pessoa e teste que varre o repositório.

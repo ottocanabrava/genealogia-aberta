@@ -46,6 +46,16 @@ Quem conhece a família reconhece um sobrenome local, um apelido ou uma fazenda 
 
 O recorte é cópia de trabalho: vai para `documents/working-copies/` no arquivo privado, e o original não muda. Sem a imagem em mãos (site com login), peça à pessoa que baixe a página.
 
+## Se ninguém pode responder agora
+Deixe a marca na `transcricao` do documento (`[Curió/Cunha?]`) e siga sem tratar o nome como certo: busque pelas duas grafias. `ga.py duvidas ARQUIVO` lista o que está em aberto, para resolver de uma vez.
+
+## Três cuidados com a leitura
+- Duas IAs que leem igual valem no máximo "provável": as duas podem errar junto. Só uma pessoa ou outro papel decide.
+- No livro, cada data fica entre as vizinhas e o número segue. Copie `número, data` numa lista e rode `ga.py ordem lista.txt`. O aviso é uma pergunta: há registro tardio e escrivão que conta errado.
+- Ao "limpar" uma transcrição ou um OCR, nome, data e número não mudam sozinhos. `ga.py mudancas antes.txt depois.txt` mostra o que mudou.
+
+As duas conferências vêm de ideias do [ethical-genealogy-agent-kit](https://github.com/starl3xx/ethical-genealogy-agent-kit), de starl3xx (MIT).
+
 ## Livro sem índice
 1. Olhe a capa, o termo de abertura e o total de imagens. Procure índice no começo ou no fim.
 2. Veja em que ordem está: data, letra do nome, freguesia. Às vezes a ordem recomeça no meio.
