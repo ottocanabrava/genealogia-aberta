@@ -2,7 +2,7 @@
 
 Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não edite à mão. A ficha completa de cada fonte, com restrições e notas, está lá.
 
-158 fontes. Os cartórios de registro civil do país estão em [registry-offices.csv](registry-offices.csv): use `fontes.py cartorios --municipio NOME`.
+189 fontes. Os cartórios de registro civil do país estão em [registry-offices.csv](registry-offices.csv): use `fontes.py cartorios --municipio NOME`.
 
 "Não verificada" quer dizer que ninguém testou a pesquisa. O endereço pode até abrir. "?" é o que não se sabe.
 
@@ -11,44 +11,47 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | Procuro | Use |
 |---|---|
 | nascimento | PUB0001, PUB0002, PUB0020, PUB0021, PUB0028, PUB0076, PUB0079, PUB0080, PUB0084, PUB0085, PUB0136, PUB0145, PUB0149, PUB0158 |
-| casamento | PUB0001, PUB0002, PUB0020, PUB0025, PUB0026, PUB0027, PUB0028, PUB0076, PUB0080, PUB0084, PUB0085, PUB0101, PUB0136, PUB0145, PUB0149, PUB0150, PUB0151, PUB0153, PUB0156, PUB0158 |
-| obito | PUB0001, PUB0002, PUB0007, PUB0008, PUB0020, PUB0025, PUB0026, PUB0027, PUB0028, PUB0076, PUB0079, PUB0080, PUB0084, PUB0085, PUB0127, PUB0132, PUB0136, PUB0139, PUB0145, PUB0149, PUB0150, PUB0151, PUB0153, PUB0156, PUB0158 |
-| batismo | PUB0001, PUB0025, PUB0026, PUB0027, PUB0101, PUB0149, PUB0150, PUB0151, PUB0153, PUB0156 |
-| imigracao | PUB0001, PUB0016, PUB0017, PUB0020, PUB0021, PUB0023, PUB0025, PUB0026, PUB0027, PUB0029, PUB0030, PUB0031, PUB0087, PUB0095, PUB0116, PUB0118, PUB0119, PUB0130, PUB0131, PUB0151, PUB0152, PUB0154 |
-| judicial | PUB0001, PUB0011, PUB0012, PUB0013, PUB0016, PUB0017, PUB0018, PUB0020, PUB0021, PUB0025, PUB0058, PUB0084, PUB0100, PUB0111, PUB0112, PUB0118, PUB0123, PUB0124, PUB0125, PUB0133, PUB0144, PUB0157 |
+| casamento | PUB0001, PUB0002, PUB0020, PUB0025, PUB0026, PUB0027, PUB0028, PUB0076, PUB0080, PUB0084, PUB0085, PUB0101, PUB0136, PUB0145, PUB0149, PUB0150, PUB0151, PUB0153, PUB0156, PUB0158, PUB0168, PUB0173 |
+| obito | PUB0001, PUB0002, PUB0007, PUB0008, PUB0020, PUB0025, PUB0026, PUB0027, PUB0028, PUB0076, PUB0079, PUB0080, PUB0084, PUB0085, PUB0127, PUB0132, PUB0136, PUB0139, PUB0145, PUB0149, PUB0150, PUB0151, PUB0153, PUB0156, PUB0158, PUB0168, PUB0173, PUB0175, PUB0178, PUB0179, PUB0180, PUB0181, PUB0182, PUB0183, PUB0184, PUB0185, PUB0186, PUB0187, PUB0188, PUB0189 |
+| batismo | PUB0001, PUB0025, PUB0026, PUB0027, PUB0101, PUB0149, PUB0150, PUB0151, PUB0153, PUB0156, PUB0168, PUB0173 |
+| imigracao | PUB0001, PUB0016, PUB0017, PUB0020, PUB0021, PUB0023, PUB0025, PUB0026, PUB0027, PUB0029, PUB0030, PUB0031, PUB0087, PUB0095, PUB0116, PUB0118, PUB0119, PUB0130, PUB0131, PUB0151, PUB0152, PUB0154, PUB0167 |
+| judicial | PUB0001, PUB0011, PUB0012, PUB0013, PUB0016, PUB0017, PUB0018, PUB0020, PUB0021, PUB0025, PUB0058, PUB0084, PUB0100, PUB0111, PUB0112, PUB0118, PUB0123, PUB0124, PUB0125, PUB0133, PUB0144, PUB0157, PUB0166, PUB0172 |
 | notarial | PUB0001, PUB0011, PUB0012, PUB0013, PUB0017, PUB0021, PUB0084, PUB0089, PUB0102, PUB0111, PUB0117, PUB0134 |
 
 | Estado | Fontes próprias |
 |---|---|
+| AL | PUB0160 |
 | BA | PUB0010, PUB0011, PUB0012, PUB0015, PUB0056, PUB0099, PUB0102, PUB0103, PUB0105 |
-| CE | PUB0135, PUB0136 |
+| CE | PUB0135, PUB0136, PUB0161 |
 | DF | PUB0115 |
 | ES | PUB0087, PUB0093, PUB0116 |
-| GO | PUB0125, PUB0126 |
+| GO | PUB0125, PUB0126, PUB0162, PUB0163 |
 | MA | PUB0121 |
-| MG | PUB0016, PUB0018, PUB0049, PUB0074, PUB0080, PUB0090, PUB0091, PUB0092, PUB0097, PUB0111, PUB0112, PUB0113, PUB0114, PUB0122, PUB0138 |
+| MG | PUB0016, PUB0018, PUB0049, PUB0074, PUB0080, PUB0090, PUB0091, PUB0092, PUB0097, PUB0111, PUB0112, PUB0113, PUB0114, PUB0122, PUB0138, PUB0180 |
+| MS | PUB0164, PUB0181 |
 | MT | PUB0120 |
 | PE | PUB0014, PUB0039, PUB0110, PUB0117 |
-| PI | PUB0134 |
-| PR | PUB0071, PUB0088, PUB0118, PUB0124, PUB0127, PUB0128, PUB0129 |
-| RJ | PUB0021, PUB0033, PUB0053, PUB0059, PUB0074, PUB0079, PUB0085, PUB0095, PUB0137 |
+| PI | PUB0134, PUB0165 |
+| PR | PUB0071, PUB0088, PUB0118, PUB0124, PUB0127, PUB0128, PUB0129, PUB0179 |
+| RJ | PUB0021, PUB0033, PUB0053, PUB0059, PUB0074, PUB0079, PUB0085, PUB0095, PUB0137, PUB0168, PUB0169, PUB0170, PUB0171, PUB0172 |
+| RO | PUB0166 |
 | RS | PUB0083, PUB0084, PUB0130, PUB0131, PUB0142 |
-| SC | PUB0119, PUB0123 |
+| SC | PUB0119, PUB0123, PUB0167 |
 | SE | PUB0013, PUB0038, PUB0101, PUB0104 |
-| SP | PUB0009, PUB0017, PUB0018, PUB0022, PUB0036, PUB0037, PUB0071, PUB0076, PUB0077, PUB0078, PUB0082, PUB0086, PUB0094, PUB0100, PUB0132, PUB0133 |
+| SP | PUB0009, PUB0017, PUB0018, PUB0022, PUB0036, PUB0037, PUB0071, PUB0076, PUB0077, PUB0078, PUB0082, PUB0086, PUB0094, PUB0100, PUB0132, PUB0133, PUB0173, PUB0174, PUB0175, PUB0176, PUB0177, PUB0178, PUB0182, PUB0183, PUB0184, PUB0185, PUB0186, PUB0187, PUB0188, PUB0189 |
 
 | Instituição | Fontes |
 |---|---|
-| arquivo estadual | PUB0011, PUB0016, PUB0017, PUB0022, PUB0026, PUB0027, PUB0071, PUB0084, PUB0087, PUB0088, PUB0095, PUB0115, PUB0116, PUB0117, PUB0118, PUB0119, PUB0120, PUB0121, PUB0122, PUB0130, PUB0151, PUB0158 |
-| arquivo municipal | PUB0086, PUB0094, PUB0103, PUB0131 |
+| arquivo estadual | PUB0011, PUB0016, PUB0017, PUB0022, PUB0026, PUB0027, PUB0071, PUB0084, PUB0087, PUB0088, PUB0095, PUB0115, PUB0116, PUB0117, PUB0118, PUB0119, PUB0120, PUB0121, PUB0122, PUB0130, PUB0151, PUB0158, PUB0160, PUB0161, PUB0162, PUB0164, PUB0165 |
+| arquivo municipal | PUB0086, PUB0094, PUB0103, PUB0131, PUB0163, PUB0167, PUB0169, PUB0174, PUB0175, PUB0176, PUB0177 |
 | arquivo nacional | PUB0020, PUB0021, PUB0024, PUB0025, PUB0028, PUB0029, PUB0053, PUB0054, PUB0059, PUB0061, PUB0063, PUB0085, PUB0107, PUB0140, PUB0155 |
 | biblioteca | PUB0015, PUB0032, PUB0033, PUB0035, PUB0040, PUB0041, PUB0042, PUB0045, PUB0046, PUB0047, PUB0052, PUB0065, PUB0068, PUB0070, PUB0096, PUB0098, PUB0099, PUB0128 |
 | cartorio | PUB0076, PUB0077, PUB0078 |
 | central registro civil | PUB0002, PUB0003, PUB0080, PUB0081, PUB0083, PUB0089 |
-| instituicao religiosa | PUB0009, PUB0010, PUB0090, PUB0091, PUB0092, PUB0093, PUB0156 |
-| outra | PUB0006, PUB0018, PUB0019, PUB0023, PUB0030, PUB0034, PUB0039, PUB0048, PUB0050, PUB0051, PUB0055, PUB0060, PUB0062, PUB0066, PUB0072, PUB0073, PUB0075, PUB0100, PUB0101, PUB0106, PUB0109, PUB0110, PUB0113, PUB0114, PUB0126, PUB0129, PUB0132, PUB0134, PUB0135, PUB0137, PUB0144, PUB0146, PUB0148, PUB0150, PUB0154, PUB0157 |
-| plataforma privada | PUB0001, PUB0007, PUB0008, PUB0036, PUB0037, PUB0043, PUB0127, PUB0138, PUB0139, PUB0143, PUB0147, PUB0149 |
-| tribunal | PUB0004, PUB0012, PUB0013, PUB0014, PUB0056, PUB0058, PUB0079, PUB0082, PUB0112, PUB0123, PUB0124, PUB0125, PUB0136, PUB0145 |
+| instituicao religiosa | PUB0009, PUB0010, PUB0090, PUB0091, PUB0092, PUB0093, PUB0156, PUB0168, PUB0171, PUB0173 |
+| outra | PUB0006, PUB0018, PUB0019, PUB0023, PUB0030, PUB0034, PUB0039, PUB0048, PUB0050, PUB0051, PUB0055, PUB0060, PUB0062, PUB0066, PUB0072, PUB0073, PUB0075, PUB0100, PUB0101, PUB0106, PUB0109, PUB0110, PUB0113, PUB0114, PUB0126, PUB0129, PUB0132, PUB0134, PUB0135, PUB0137, PUB0144, PUB0146, PUB0148, PUB0150, PUB0154, PUB0157, PUB0159, PUB0170, PUB0178, PUB0179, PUB0180, PUB0181, PUB0182, PUB0183, PUB0184, PUB0185, PUB0186, PUB0187, PUB0188 |
+| plataforma privada | PUB0001, PUB0007, PUB0008, PUB0036, PUB0037, PUB0043, PUB0127, PUB0138, PUB0139, PUB0143, PUB0147, PUB0149, PUB0189 |
+| tribunal | PUB0004, PUB0012, PUB0013, PUB0014, PUB0056, PUB0058, PUB0079, PUB0082, PUB0112, PUB0123, PUB0124, PUB0125, PUB0136, PUB0145, PUB0166, PUB0172 |
 | universidade | PUB0005, PUB0031, PUB0038, PUB0044, PUB0049, PUB0057, PUB0064, PUB0067, PUB0069, PUB0074, PUB0097, PUB0102, PUB0104, PUB0105, PUB0108, PUB0111, PUB0133, PUB0141, PUB0142, PUB0152, PUB0153 |
 
 ## Registros civis e religiosos
@@ -91,6 +94,21 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | PUB0153 | [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) | Portugal | quase tudo antes de 1912 | pesquisa no site | ? | ? | ? | não verificada |
 | PUB0156 | [Arquivo Diocesano de Zamora](https://www.diocesisdezamora.es/) | Espanha | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
 | PUB0158 | [Livros paroquiais e civis do sul da Ucrânia (МЕТРИКА)](https://archive.od.gov.ua/main/elektronnyj-arhiv-fondy-opysy-dokumenty/proekt-metpyka-metrychni-knygy-on-lajn/) | Ucrânia | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0168 | [Arquivo da Cúria Metropolitana do Rio de Janeiro](https://catedral.com.br/arquivo-da-curia/) | RJ | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0171 | [Mosteiro de São Bento do Rio de Janeiro](https://www.mosteirodesaobentorio.org.br/) | RJ | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0173 | [Arquivo da Cúria Diocesana de Jundiaí](https://dj.org.br/) | SP | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0178 | [Chevra Kadisha de São Paulo, sepultamentos](https://www.chevrakadisha.org.br/localize) | SP | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0179 | [Obituários e sepultamentos de Londrina](https://acesf.londrina.pr.gov.br/index.php/servicos-online/consulta-local-de-sepultamento) | PR | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0180 | [Consulta cemiterial de Uberlândia](http://ciclo7.uberlandia.mg.gov.br/ciclo7/consultasepultosel.do?evento=x&fwPlc=s) | MG | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0181 | [Consulta cemiterial de Campo Grande](http://apl01.pmcg.ms.gov.br/scsweb/search.jsp) | MS | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0182 | [Consulta cemiterial de Araras](https://araras.sp.gov.br/falecimentos/) | SP | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0183 | [Consulta cemiterial de Jaú](http://www.jau.sp.gov.br/cemiterio/) | SP | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0184 | [Consulta cemiterial de Mogi das Cruzes](https://online.mogidascruzes.sp.gov.br/servicos/?page=servicos/pc&p=cemw020&op=sepultado) | SP | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0185 | [Consulta cemiterial de Nova Odessa](http://smarapd.novaodessa.sp.gov.br/smarit/#!/consultafalecido) | SP | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0186 | [Consulta cemiterial de São José dos Campos](https://www.urbam.com.br/falecido) | SP | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0187 | [Consulta cemiterial de Vargem Grande do Sul](https://www.vgsul.sp.gov.br/buscaCemiterio.php) | SP | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0188 | [Livros de sepultamento de Botucatu](https://smarapd.botucatu.sp.gov.br/smarit/#!/consultafalecido) | SP | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0189 | [Obituários de várias cidades paulistas, Funerária Flamboyant](http://www.funerariaflamboyant.com.br/cadastro/grid_obito/) | SP | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
 
 ## Documentos judiciais e cartoriais
 
@@ -122,6 +140,14 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | PUB0133 | [Centro de Memória da Unicamp](https://atom.cmu.unicamp.br/index.php/informationobject/browse) | SP | 1793 a 1990 | pesquisa no site | ? | ? | ? | não verificada |
 | PUB0144 | [BNM Digital](https://bnmdigital.mpf.mp.br) | Brasil | 1964 a 1979 | pesquisa no site | ? | ? | ? | não verificada |
 | PUB0157 | [Inquisição portuguesa, listas de autos da fé](https://www.sephardi.org.uk) | Portugal | 1565 a 1781 | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0160 | [Arquivo Público de Alagoas](http://arquivopublico.al.gov.br/) | AL | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0161 | [Arquivo Público do Ceará](https://www.secult.ce.gov.br/2013/01/02/arquivo-publico/) | CE | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0162 | [Arquivo Histórico do Estado de Goiás](https://www.cultura.go.gov.br/centros-culturais/todas-as-unidades/2241-arquivo-historico-estadual.html) | GO | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0164 | [Arquivo Público de Mato Grosso do Sul](http://www.fundacaodecultura.ms.gov.br/arquivo-publico-estadual-de-mato-grosso-do-sul-ape/) | MS | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0165 | [Arquivo Público do Piauí](http://www.arquivopublico.pi.gov.br/) | PI | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0166 | [Centro de Documentação Histórica de Rondônia](https://sites.google.com/tjro.jus.br/ccdh/p%C3%A1gina-inicial) | RO | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0169 | [Arquivo Geral da Cidade do Rio de Janeiro](http://www.rio.rj.gov.br/web/arquivogeral/principal) | RJ | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0172 | [Museu da Justiça do Rio de Janeiro](http://www4.tjrj.jus.br/acervo/) | RJ | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
 
 ## Imigração e deslocamentos
 
@@ -150,6 +176,7 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | PUB0131 | [Arquivo Histórico Municipal de Caxias do Sul](https://arquivomunicipal.caxias.rs.gov.br/) | RS | 1875 a 1882 | pesquisa no site | ? | ? | ? | não verificada |
 | PUB0152 | [Passaportes do norte de Portugal para o Brasil](https://www.remessas.cepese.pt/remessas/mod/itsdatabase/view.php?n=1&v=1) | Portugal | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
 | PUB0154 | [Índice de passaportes dos Açores](https://saojorgegenealogy.org/resources/passports/) | Portugal | 1832 a 1908 | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0167 | [Listas de imigrantes de Joinville](https://www.joinville.sc.gov.br/publicacoes/listas-de-imigrantes-de-joinville/) | SC | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
 
 ## Imprensa e publicações históricas
 
@@ -167,6 +194,7 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | PUB0126 | [Jornais do IHGG](https://hemeroteca.ihgg.org) | GO | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
 | PUB0127 | [Memória Paraná (Gazeta do Povo)](https://memoriaparana.com.br/) | PR | 1919 a 2017 | pesquisa no site | ? | ? | ? | não verificada |
 | PUB0148 | [Arquivo.pt](https://arquivo.pt/) | Portugal, Brasil | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0175 | [Arquivo Municipal de São José do Rio Preto, jornais](https://www.riopreto.sp.gov.br/arquivomunicipal/) | SP | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
 
 ## Livros e pesquisa acadêmica
 
@@ -211,6 +239,7 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | PUB0057 | [CPDOC](https://cpdoc.fgv.br) | Brasil | a partir de 1930 | pesquisa no site | sim | não | não | não verificada |
 | PUB0142 | [Fichas da Delegacia do Trabalho do RS](https://wp.ufpel.edu.br/acervosdocumentaisndh/delegacia-regional-do-trabalho/) | RS | 1933 a 1968 | pesquisa no site | ? | ? | ? | não verificada |
 | PUB0155 | [Arquivo Geral Militar de Guadalajara](https://patrimoniocultural.defensa.gob.es) | Espanha | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0170 | [Arquivo da Casa de Oswaldo Cruz (Base Arch)](https://www.coc.fiocruz.br/index.php/pt/patrimonio-cultural/acervo-arquivistico) | RJ | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
 
 ## História marítima
 
@@ -244,6 +273,11 @@ Feito por `fontes.py paginas` a partir de [catalog.jsonl](catalog.jsonl). Não e
 | PUB0143 | [ViaCEP](https://viacep.com.br) | Brasil | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
 | PUB0146 | [GCatholic, dioceses do Brasil](https://gcatholic.org/dioceses/country/BR) | Brasil | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
 | PUB0149 | [Record Atlas](https://recordatlas.org) | Brasil | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0159 | [ASBRAP, lista de arquivos brasileiros](https://www.asbrap.org.br/index.php?mpg=03.04.04) | Brasil | desconhecido | pesquisa no site | ? | não | não | funciona |
+| PUB0163 | [Arquivo Histórico Digital de Catalão](https://arquivohistoricodigitalcatalao.com/) | GO | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0174 | [Fundação Pró-Memória de São Carlos](https://www.promemoria.saocarlos.sp.gov.br/index.html) | SP | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0176 | [Arquivo Público e Histórico de Rio Claro](https://aphrioclaro.sp.gov.br/) | SP | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
+| PUB0177 | [Dicionário de Ruas de São Paulo](https://dicionarioderuas.prefeitura.sp.gov.br/) | SP | desconhecido | pesquisa no site | ? | ? | ? | não verificada |
 
 ## História oral
 

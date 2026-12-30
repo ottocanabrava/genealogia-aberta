@@ -170,7 +170,7 @@ Primeiro organizar, depois investigar, por fim contar. O método segue o [padrã
 Para quem usa o Claude. O coordenador divide o trabalho; o documental e o contextual procuram; os dois auditores conferem árvore e fontes; o revisor tenta derrubar a conclusão sem saber qual era; o arquivista guarda; o biógrafo escreve sem inventar. Estão em [agents](agents), e as sete rotinas em [skills](skills).
 
 ### Onde procurar
-O [catálogo](sources/README.md) tem 158 fontes e a lista oficial dos cartórios de registro civil do país, com o que foi testado e o que não foi.
+O [catálogo](sources/README.md) tem 189 fontes e a lista oficial dos cartórios de registro civil do país, com o que foi testado e o que não foi.
 
 Para quem tem antepassados de antes de 1888, há um [guia sobre pessoas escravizadas e libertas](research-guides/escravizados-e-libertos.md): o passo a passo, onde procurar na Bahia, em Sergipe e em Minas Gerais, e como baixar.
 
